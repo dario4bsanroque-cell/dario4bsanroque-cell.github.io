@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="es">
+<head><script src="assets/demo.js?v=1796120584"></script><script>window.TEMA_IMG={};</script><script>(function(){try{var H=document.documentElement,s=localStorage.getItem("estilo")||(document.cookie.match(/(?:^|; )estilo=(\w+)/)||[])[1]||"jarvis";if(s==="gta"||s==="sevilla")H.classList.add("estilo-"+s);var t=localStorage.getItem(s==="gta"||s==="sevilla"?"modo-"+s:"tema")||(s==="gta"?"dark":s==="sevilla"?"light":null);if(t==="dark"||t==="light")H.setAttribute("data-theme",t);if(localStorage.getItem("efectos")==="sobrio")H.classList.add("sobrio");var I=(window.TEMA_IMG||{})[s]||{};for(var k in I){if(k==="personajes")continue;H.classList.add("con-"+k);H.style.setProperty("--img-"+k,"url(\""+I[k]+"\")")}}catch(e){}})()</script><style>:root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}@view-transition{navigation:auto}::view-transition-old(root){animation:.12s ease both vtOut}::view-transition-new(root){animation:.26s cubic-bezier(.2,.8,.2,1) both vtIn}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0;transform:translateY(8px)}}.switch{view-transition-name:barra}::view-transition-group(.asig){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(.asig),::view-transition-new(.asig){height:100%;width:100%;object-fit:cover;animation-duration:.5s}:root.sobrio *{view-transition-name:none!important}main .unit{animation:uIn .28s cubic-bezier(.2,.8,.2,1)}@keyframes uIn{from{opacity:0;transform:translateY(8px)}}.track .fill,.track i,.fbar i{animation:crece .9s cubic-bezier(.2,.8,.2,1) both}@keyframes crece{from{width:0}}.flash{animation:flash 1.4s ease}@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--accent,#4f46e5)}100%{box-shadow:0 0 0 3px transparent}}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}main .unit,.track .fill,.track i,.fbar i,.flash{animation:none}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2º DAW · Animaciones · Demo</title>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#fff; --text:#1b2232; --muted:#667085; --faint:#a3abba; --line:#e5e7ef; --chip:#f0f2f7;
+  --accent:#4f46e5; --ok:#16a34a; --warn:#d97706; --ko:#dc2626; --info:#2563eb;
+  --c:#c3cfe6; --cd:color-mix(in srgb,#c3cfe6 55%,#000);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --bg:#0e1118; --card:#161a24; --text:#e8ebf2; --muted:#a0a9ba; --faint:#5f6879; --line:#262c3a; --chip:#1e2330;
+         --accent:#8b85ff; --ok:#4ade80; --warn:#fbbf24; --ko:#f87171; --info:#60a5fa;
+         --c:color-mix(in srgb,#c3cfe6 70%,#fff); --cd:color-mix(in srgb,#c3cfe6 75%,#fff); }
+}:root[data-theme="dark"]{ --bg:#0e1118; --card:#161a24; --text:#e8ebf2; --muted:#a0a9ba; --faint:#5f6879; --line:#262c3a; --chip:#1e2330;
+         --accent:#8b85ff; --ok:#4ade80; --warn:#fbbf24; --ko:#f87171; --info:#60a5fa;
+         --c:color-mix(in srgb,#c3cfe6 70%,#fff); --cd:color-mix(in srgb,#c3cfe6 75%,#fff); }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12.5px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+/* cabecera de color */
+.hero{background:linear-gradient(135deg,#c3cfe6,color-mix(in srgb,#c3cfe6 40%,var(--bg)));color:#1b1b1b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(135deg,#25345a,var(--bg));color:#fff}}:root[data-theme="dark"] .hero{background:linear-gradient(135deg,#25345a,var(--bg));color:#fff}
+.hero .wrap{padding-top:16px;padding-bottom:22px}
+.switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.switch a{text-decoration:none;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.45);transition:background .15s,transform .15s;white-space:nowrap}
+.switch a:hover{transform:translateY(-1px);background:rgba(255,255,255,.75)}
+.switch a.on{background:#1b1b1b;color:#fff}
+.switch .home{background:transparent!important;padding-left:0;color:inherit!important}
+.switch .home.on{text-decoration:underline;text-underline-offset:4px}
+.switch .sp{flex:0 0 6px}
+.switch .vsbtn{background:#1b1b1b;color:#fff}
+.switch .tema-btn{border:0;cursor:pointer;font-size:14px;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.45);color:inherit}
+.switch .tema-btn:hover{background:rgba(255,255,255,.75)}
+.switch .tema-btn[hidden]{display:none}
+.switch [data-git]{position:relative}
+.git-dot{position:absolute;top:2px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--faint,#999);box-shadow:0 0 0 2px var(--bg,#fff)}
+.git-dot.ok{background:#22c55e}.git-dot.loc{background:#f59e0b}.git-dot.nue{background:#3b82f6}.git-dot.mal{background:#ef4444}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .switch a{background:rgba(255,255,255,.1)}:root:not([data-theme="light"]) .switch a:hover{background:rgba(255,255,255,.2)}:root:not([data-theme="light"]) .switch a.on,:root:not([data-theme="light"]) .switch .vsbtn{background:#fff;color:#111}
+}:root[data-theme="dark"] .switch a{background:rgba(255,255,255,.1)}:root[data-theme="dark"] .switch a:hover{background:rgba(255,255,255,.2)}:root[data-theme="dark"] .switch a.on,:root[data-theme="dark"] .switch .vsbtn{background:#fff;color:#111}
+
+h1{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1}
+.hero p{margin:6px 0 0;opacity:.8}
+.hlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;align-items:center}
+.hlinks>span:first-child{opacity:.8}
+.hlinks a,.hlinks .st{text-decoration:none;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.45);display:inline-flex;align-items:center;gap:6px}
+.hlinks a:hover{background:rgba(255,255,255,.75)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hlinks a,:root:not([data-theme="light"]) .hlinks .st{background:rgba(255,255,255,.1)}:root:not([data-theme="light"]) .hlinks a:hover{background:rgba(255,255,255,.2)}}:root[data-theme="dark"] .hlinks a,:root[data-theme="dark"] .hlinks .st{background:rgba(255,255,255,.1)}:root[data-theme="dark"] .hlinks a:hover{background:rgba(255,255,255,.2)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+/* cifras */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;text-align:left;color:var(--text);text-decoration:none;transition:border-color .15s}
+button.stat:hover,a.stat:hover{border-color:var(--muted)}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat.on{border-color:var(--text)}
+@media (max-width:640px){
+  .hero .wrap{padding-top:12px;padding-bottom:16px}
+  .switch,.hlinks{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+  .switch::-webkit-scrollbar,.hlinks::-webkit-scrollbar{display:none}
+  .switch{margin-bottom:12px}.switch a{flex:none}.hlinks a,.hlinks .st,.hlinks>span{flex:none}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  .stat{padding:7px 8px;border-radius:11px}.stat b{font-size:17px}.stat span{font-size:10.5px;line-height:1.2}.stat span .dot{display:none}
+}
+/* pestañas */
+nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px;color:var(--muted);display:flex;align-items:center;gap:7px}
+nav.tabs a:hover{background:var(--chip);color:var(--text)}
+nav.tabs a.on{background:var(--text);color:var(--bg)}
+nav.tabs a .n{font-size:11.5px;font-weight:700;padding:0 6px;border-radius:99px;background:var(--chip);color:var(--muted)}
+nav.tabs a.on .n{background:rgba(255,255,255,.2);color:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) nav.tabs a.on .n{background:rgba(0,0,0,.15)}}:root[data-theme="dark"] nav.tabs a.on .n{background:rgba(0,0,0,.15)}
+nav.tabs a .n.warn{background:var(--warn);color:#fff}
+nav.tabs a .sw{width:9px;height:9px;border-radius:3px;background:var(--sc)}
+nav.tabs .sep{flex:none;width:1px;align-self:stretch;background:var(--line);margin:4px 6px}
+nav.tabs .q{margin-left:auto;flex:none;width:220px;max-width:45vw;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:7px 11px;font:inherit;font-size:14px}
+main.wrap{padding-top:18px;padding-bottom:18px}
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--cd)}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn.primary{background:var(--cd);border-color:var(--cd);color:#fff;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#111}}:root[data-theme="dark"] .btn.primary{color:#111}
+.btn.pdf{border-color:color-mix(in srgb,var(--ko) 35%,var(--line))}
+.btn.exam{background:var(--ko);border-color:var(--ko);color:#fff;font-weight:700}
+.btn.sol{border-style:dashed}
+.btn.mark{border-style:dashed}
+.btn.marked{background:var(--ok);border-color:var(--ok);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;text-decoration:none;white-space:nowrap}
+a.pill:hover{border-color:var(--cd)}
+footer{color:var(--muted);font-size:13px;padding:10px 0 36px}.grid-fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:22px 0 40px}
+.fxc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;--sc:var(--c)}
+.fxc h3{margin:0;font-size:16.5px}
+.fxc .cuando{font-size:12.5px;color:var(--muted);font-weight:600}
+.fxc p{margin:0;font-size:14px;line-height:1.5}
+.fxc .esc{margin-top:auto;border:1px dashed var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;min-height:62px;flex-wrap:wrap}
+.fxc .esc .mini{display:flex;gap:8px;flex-wrap:wrap}
+.fxc .esc .mini span{background:var(--chip);border-radius:8px;padding:6px 10px;font-size:12.5px}
+.fxc .esc .num{font:800 28px/1 var(--disp,system-ui)}
+.fxc .esc .fbar{flex:1;height:10px;border-radius:9px;background:var(--chip);overflow:hidden;min-width:120px}
+.fxc .esc .fbar i{display:block;height:100%;width:70%;background:var(--c);border-radius:9px}
+.fxc .esc .lg{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2600;font-weight:700}
+.fxc .esc .item{background:var(--chip);border-radius:10px;padding:8px 12px;flex:1}
+.fxc .ver{align-self:flex-start;border:0;background:var(--text);color:var(--bg);font:inherit;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer}
+.fxc .ver:hover{filter:brightness(1.15)}
+.aviso-s{padding:12px 16px;border-radius:12px;background:var(--chip);margin-top:16px}
+.btn-demo{border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;border-radius:10px;padding:7px 12px}
+</style>
+<style id="piel">[data-moodle-sync][data-conectado=si]::after,[data-moodle-sync][data-conectado=no]::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:7px;vertical-align:middle;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+[data-moodle-sync][data-conectado=no]::after{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}
+:root{
+  --bg:#edf0f7; --card:#ffffff; --text:#0b1430; --muted:#55617f; --faint:#98a3bd; --line:#d6dceb; --chip:#eceff7;
+  --accent:#2f55ff; --ok:#0c9a6b; --warn:#c27400; --ko:#e0344a; --info:#2f6bff;
+  --glow:#2f55ff; --tint:#14204a; --velo:rgba(255,255,255,.72); --brillo:rgba(255,255,255,.9); --rejilla:rgba(20,32,74,.07);
+  --disp:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#050812; --card:#0c1222; --text:#e8edfc; --muted:#8e9aba; --faint:#535f7e; --line:#1b2541; --chip:#121a2e;
+    --accent:#7089ff; --ok:#34d8a2; --warn:#ffb84d; --ko:#ff6078; --info:#62aaff;
+    --glow:#4fe3ff; --tint:#ffffff; --velo:rgba(12,18,34,.62); --brillo:rgba(255,255,255,.06); --rejilla:rgba(120,150,255,.09);
+  }
+}:root[data-theme="dark"]{
+    --bg:#050812; --card:#0c1222; --text:#e8edfc; --muted:#8e9aba; --faint:#535f7e; --line:#1b2541; --chip:#121a2e;
+    --accent:#7089ff; --ok:#34d8a2; --warn:#ffb84d; --ko:#ff6078; --info:#62aaff;
+    --glow:#4fe3ff; --tint:#ffffff; --velo:rgba(12,18,34,.62); --brillo:rgba(255,255,255,.06); --rejilla:rgba(120,150,255,.09);
+  }
+
+:root:root body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%) fixed,var(--bg)}
+:root:root ::selection{background:color-mix(in srgb,var(--glow) 35%,transparent)}
+:root:root :focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+/* Cabecera: rejilla, resplandor del color de la asignatura y línea de horizonte */
+:root:root .hero{position:relative;isolation:isolate;overflow:hidden;color:var(--text);border-bottom:1px solid var(--line);
+  background:radial-gradient(880px 340px at 88% -30%,color-mix(in srgb,var(--c) 46%,transparent),transparent 70%),
+             radial-gradient(620px 280px at -5% -20%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%),var(--card)}
+:root:root .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--rejilla) 1px,transparent 1px),linear-gradient(90deg,var(--rejilla) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 92%);mask-image:linear-gradient(180deg,#000 10%,transparent 92%)}
+:root:root .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 70%,var(--tint)) 22%,var(--glow) 58%,transparent)}
+:root:root h1{font-family:var(--disp);font-weight:600;letter-spacing:-.005em;font-size:clamp(30px,5vw,44px)}
+:root:root .hero p{opacity:1;color:var(--muted)}
+:root:root .clock{font-family:var(--disp);font-weight:300;opacity:1;color:var(--muted);letter-spacing:.02em;font-size:clamp(30px,5vw,46px)}
+
+/* Barra de navegación y enlaces de cabecera: teclas en vez de píldoras */
+:root:root .switch a,:root:root .switch .tema-btn,:root:root .hlinks a,:root:root .hlinks .st{
+  background:var(--velo);border:1px solid var(--line);border-radius:8px;color:var(--text);font-weight:600;backdrop-filter:blur(8px);transition:border-color .15s,color .15s,background .15s}
+:root:root .switch a:hover,:root:root .switch .tema-btn:hover,:root:root .hlinks a:hover{background:var(--velo);border-color:var(--glow);color:var(--glow);transform:none}
+:root:root .switch a.on{background:var(--text);border-color:var(--text);color:var(--bg)}
+:root:root .switch .home{border-color:transparent;padding-left:11px;background:transparent!important}
+:root:root .switch .home.on{text-decoration:none;background:var(--text)!important;color:var(--bg)!important}
+:root:root .switch .vsbtn{background:transparent;border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+
+/* Cifras */
+:root:root .stat{background:var(--velo);backdrop-filter:blur(10px);border-radius:12px;padding:12px 15px;box-shadow:inset 0 1px 0 var(--brillo);transition:border-color .15s,box-shadow .15s}
+:root:root .stat b{font:600 30px/1.05 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:.01em;margin-bottom:3px}
+:root:root a.stat:hover,:root:root button.stat:hover{border-color:var(--glow)}
+:root:root .stat.on{border-color:var(--glow);box-shadow:inset 0 1px 0 var(--brillo),0 0 0 1px var(--glow)}
+
+/* Pestañas */
+:root:root nav.tabs{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px)}
+:root:root nav.tabs a{border-radius:8px}
+:root:root nav.tabs a.on{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--glow);border-radius:8px 8px 0 0}
+:root:root nav.tabs a.on .n{background:var(--chip);color:var(--muted)}
+:root:root nav.tabs .q{border-radius:8px}
+:root:root nav.tabs .q:focus{outline:0;border-color:var(--glow);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 22%,transparent)}
+
+/* Títulos de sección: sin mayúsculas gritonas */
+:root:root main>h2,:root:root .toca h2{font:600 19px/1.2 var(--disp);text-transform:none;letter-spacing:.01em;color:var(--text);margin:30px 0 12px}
+:root:root .toca h2{margin-top:0}
+:root:root .sec h3,:root:root .extra h3,:root:root .next small,:root:root .tc-l{text-transform:none;letter-spacing:.01em}
+:root:root .sec h3,:root:root .extra h3{font-size:13px}
+:root:root .unit-head h2,:root:root .card .code,:root:root .exam .cd b{font-family:var(--disp);font-weight:600}
+
+/* Paneles */
+:root:root .now,:root:root .tc,:root:root .card,:root:root .exam,:root:root .unit,:root:root .ent-panel,:root:root .mdl-panel,:root:root .addex form{
+  border-radius:14px;box-shadow:inset 0 1px 0 var(--brillo)}
+:root:root .btn,:root:root .qa,:root:root .offbtn>summary,:root:root .mdlb,:root:root .item,:root:root .day,:root:root .ent,:root:root .tool,:root:root .pill,:root:root .tag,:root:root .mdl-chip{border-radius:8px}
+:root:root .qa:hover,:root:root .btn:hover,:root:root a.tool:hover,:root:root a.pill:hover{border-color:var(--glow);transform:none}
+:root:root .qa.main{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 24px -10px var(--accent)}
+:root:root .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Ahora te toca */
+:root:root .tc{border-top:1px solid var(--line);position:relative;overflow:hidden;padding-top:16px}
+:root:root .tc::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 65%,var(--tint)),transparent 85%)}
+:root:root .tc.urg{box-shadow:inset 0 1px 0 var(--brillo)}
+:root:root .tc.urg::before{background:linear-gradient(90deg,var(--ko),transparent 85%)}
+:root:root .tc-l b{background:transparent;border:1px solid color-mix(in srgb,var(--sc) 60%,var(--tint));color:color-mix(in srgb,var(--sc) 45%,var(--tint));border-radius:6px}
+:root:root .tc-t{font-size:16px}
+:root:root .tc-b a,:root:root .tc-b button{border-radius:8px;background:transparent;color:var(--text);border:1px solid var(--line);transition:border-color .15s,color .15s}
+:root:root .tc-b a:hover,:root:root .tc-b button:hover{border-color:var(--glow);color:var(--glow);transform:none}
+:root:root .tc:first-child .tc-b a,:root:root .tc:first-child .tc-b button{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Franja de clases */
+:root:root .seg{background:color-mix(in srgb,var(--sc) 20%,var(--card));color:var(--text);border:1px solid color-mix(in srgb,var(--sc) 55%,var(--line));border-radius:8px;padding:8px 10px}
+:root:root .seg b{font-family:var(--disp);font-weight:600;font-size:13.5px}
+:root:root .seg .fill{background:color-mix(in srgb,var(--sc) 38%,transparent)}
+:root:root .seg.live{outline:0;border-color:var(--glow);box-shadow:0 0 0 1px var(--glow),0 0 26px -6px var(--glow)}
+:root:root .now .msg .pulse{background:var(--glow)}
+
+/* Tarjetas de asignatura */
+:root:root .card{position:relative}
+:root:root .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 65%,var(--tint)),transparent 90%)}
+:root:root .card .top{background:radial-gradient(260px 120px at 0% 0%,color-mix(in srgb,var(--sc) 24%,transparent),transparent 75%);color:var(--text);border-bottom:1px solid var(--line)}
+:root:root .card .ico{background:color-mix(in srgb,var(--sc) 20%,var(--card));border:1px solid color-mix(in srgb,var(--sc) 55%,var(--line));border-radius:10px}
+:root:root .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--sc) 60%,var(--tint));box-shadow:inset 0 1px 0 var(--brillo),0 18px 44px -24px color-mix(in srgb,var(--sc) 80%,var(--tint))}
+:root:root .card:hover .ico{transform:none}
+:root:root .card .key{border-radius:5px}
+:root:root .track{height:4px;border-radius:2px}
+:root:root .track i,:root:root .track .fill{border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc,var(--c)) 65%,var(--tint)),var(--glow))}
+:root:root .next{border-left-color:color-mix(in srgb,var(--sc,var(--c)) 65%,var(--tint))}
+
+/* Exámenes */
+:root:root .exam{border-left-width:1px;border-left-color:var(--line);position:relative;overflow:hidden}
+:root:root .exam::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--sc) 65%,var(--tint))}
+:root:root .exam .cd b{font-size:34px;font-weight:600}
+:root:root .exam.soon{border-color:var(--ko);box-shadow:inset 0 1px 0 var(--brillo)}
+:root:root .exam.soon::before{background:var(--ko)}
+
+/* Unidades y ejercicios */
+:root:root .unit-head{border-left:0;position:relative}
+:root:root .unit-head::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,var(--tint)),transparent)}
+:root:root .item{border-left-width:2px}
+:root:root .item:hover{transform:none;border-color:var(--line);border-left-color:var(--s)}
+:root:root .ent{border-left-width:2px}
+:root:root .ent-go{border-radius:6px;background:var(--accent)}
+:root:root .ent-go.off{background:transparent}
+
+/* Buscador y avisos */
+:root:root .pal-box{border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,var(--glow) 35%,transparent),0 30px 80px -20px rgba(0,0,0,.6)}
+:root:root .pal-it{border-radius:8px}
+:root:root .pal-it.on{background:color-mix(in srgb,var(--glow) 14%,var(--card));box-shadow:inset 2px 0 0 var(--glow)}
+:root:root .vsc-toast{border-radius:8px;border:1px solid color-mix(in srgb,var(--glow) 40%,transparent)}
+:root:root kbd{border-radius:4px;font-family:var(--disp)}
+:root:root footer{color:var(--faint)}
+
+/* ===== HUD: movimiento ===== */
+/* Fondo: rejilla muy tenue en toda la página (se ve a través de los paneles de cristal) */
+:root:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--rejilla) 1px,transparent 1px),linear-gradient(90deg,var(--rejilla) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000,transparent 75%);opacity:.6}
+/* Paneles de cristal */
+:root:root .now,:root:root .tc,:root:root .card,:root:root .exam,:root:root .unit,:root:root .ent-panel,:root:root .mdl-panel{
+  background-color:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+
+/* Escáner: la tarjeta se inclina hacia el ratón, una línea de luz la recorre y se marcan las esquinas */
+:root:root .card,:root:root .tc{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;will-change:transform}
+:root:root .card,:root:root .tc{opacity:1;animation-fill-mode:backwards}   /* la entrada no «congela» la inclinación */
+:root:root .card:hover,:root:root .tc:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
+:root:root .card::after,:root:root .tc::after{content:"";position:absolute;inset:6px;pointer-events:none;border-radius:10px;opacity:0;transform:scale(1.04);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1);z-index:2;
+  --b:color-mix(in srgb,var(--glow) 85%,transparent);
+  background:
+    linear-gradient(180deg,transparent,color-mix(in srgb,var(--glow) 16%,transparent) 45%,color-mix(in srgb,var(--glow) 34%,transparent) 50%,transparent 55%) 0 -120% / 100% 60% no-repeat,
+    linear-gradient(var(--b),var(--b)) 0 0/14px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 0/2px 14px no-repeat,
+    linear-gradient(var(--b),var(--b)) 100% 0/14px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 14px no-repeat,
+    linear-gradient(var(--b),var(--b)) 0 100%/14px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 14px no-repeat,
+    linear-gradient(var(--b),var(--b)) 100% 100%/14px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 100%/2px 14px no-repeat}
+:root:root .card:hover::after,:root:root .tc:hover::after{opacity:1;transform:none;animation:escaner 1.1s cubic-bezier(.4,0,.2,1) .05s 1 both}
+@keyframes escaner{from{background-position:0 -120%,0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}to{background-position:0 220%,0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}}
+:root:root .tc>*{position:relative;z-index:1}
+
+/* Lo urgente respira (lo demás está quieto) */
+:root:root .tc.urg,:root:root .exam.soon{animation:respira 2.8s ease-in-out infinite}
+@keyframes respira{0%,100%{box-shadow:inset 0 1px 0 var(--brillo),0 0 0 1px color-mix(in srgb,var(--ko) 28%,transparent)}50%{box-shadow:inset 0 1px 0 var(--brillo),0 0 0 1px color-mix(in srgb,var(--ko) 60%,transparent),0 0 28px -8px var(--ko)}}
+
+/* Arranque: solo la primera vez que abres Inicio en la sesión */
+:root.arranque .hero::before{animation:rejillaOn 1.1s cubic-bezier(.4,0,.2,1) both}
+@keyframes rejillaOn{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+:root.arranque .hero::after{animation:horizonte 1.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes horizonte{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+:root.arranque .stats .stat{animation:statOn .55s cubic-bezier(.2,.8,.2,1) both}
+:root.arranque .stats .stat:nth-child(2){animation-delay:.08s}:root.arranque .stats .stat:nth-child(3){animation-delay:.16s}:root.arranque .stats .stat:nth-child(4){animation-delay:.24s}
+@keyframes statOn{from{opacity:0;transform:translateY(10px);box-shadow:0 0 0 1px var(--glow)}}
+:root.arranque .switch a,:root.arranque .switch .tema-btn{animation:teclaOn .35s ease both}
+@keyframes teclaOn{from{opacity:0;transform:translateY(-6px)}}
+[data-teclear].teclea::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.06em;vertical-align:-.08em;background:var(--glow);animation:cursor .6s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+
+/* Buscador: se despliega desde una línea y los resultados entran uno detrás de otro */
+:root:root .pal-box{animation:palLinea .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes palLinea{0%{clip-path:inset(49% 0 49% 0);opacity:.4}45%{clip-path:inset(49% 0 49% 0);opacity:1}100%{clip-path:inset(0)}}
+:root:root .pal-it{animation:palIt .22s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+@keyframes palIt{from{opacity:0;transform:translateX(-8px)}}
+:root:root .pal-foot{display:flex;justify-content:space-between;gap:10px}
+:root:root .pal-foot b{font-weight:600;color:var(--glow)}
+
+/* Marcar hecho: barrido verde y un ✓ que se dibuja */
+.hecho-fx{position:relative;overflow:hidden}
+.hecho-fx::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ok) 32%,transparent),transparent);animation:barrido .9s cubic-bezier(.4,0,.2,1) both}
+@keyframes barrido{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hecho-ok{position:absolute;right:14px;top:50%;width:34px;height:34px;margin-top:-17px;pointer-events:none;z-index:3;animation:hechoFuera .4s ease 1.6s both}
+.hecho-ok circle{fill:none;stroke:var(--ok);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;animation:traza .5s ease-out forwards}
+.hecho-ok path{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:traza .35s ease-out .35s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes hechoFuera{to{opacity:0;transform:scale(.8)}}
+
+/* Arranque: los paneles se despliegan desde el centro */
+:root.arranque .tc,:root.arranque .now,:root.arranque .quick,:root.arranque .ent-panel{animation:panelOn .7s cubic-bezier(.2,.8,.2,1) both}
+:root.arranque .tc:nth-child(2){animation-delay:.1s}:root.arranque .tc:nth-child(3){animation-delay:.2s}:root.arranque .now{animation-delay:.3s}:root.arranque .quick{animation-delay:.38s}:root.arranque .ent-panel{animation-delay:.46s}
+@keyframes panelOn{from{opacity:0;clip-path:inset(0 50% 0 50%)}60%{opacity:1}to{clip-path:inset(0 0 0 0)}}
+/* Reloj de clase: un anillo exterior gira mientras hay clase */
+.reloj:not(.espera) svg{overflow:visible}
+.reloj:not(.espera)::before{content:"";position:absolute;left:-5px;top:50%;width:62px;height:62px;margin-top:-31px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--glow) 60%,transparent);animation:giraR 14s linear infinite;pointer-events:none}
+@keyframes giraR{to{transform:rotate(360deg)}}
+/* Mientras dura el salto al hiperespacio, la página espera */
+:root.esperando .hero,:root.esperando main{opacity:0}
+.hiper{position:fixed;inset:0;z-index:200;background:#03050c;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.hiper canvas{position:absolute;inset:0;width:100%;height:100%}
+.hiper-c{position:relative;text-align:center;color:#e8f9ff;font-family:var(--disp)}
+.hiper-t{font-size:clamp(46px,10vw,96px);font-weight:600;letter-spacing:.08em;text-shadow:0 0 30px rgba(79,227,255,.75),0 0 80px rgba(79,227,255,.35)}
+.hiper-s{font:500 12px/1.4 "Segoe UI",system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#7fb8cc;margin-top:4px}
+.hiper-m{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;min-height:30px}
+.hiper-m span{font:600 13px/1 var(--disp);letter-spacing:.06em;padding:7px 11px;border-radius:6px;border:1px solid var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 16px -2px var(--c);animation:modOn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modOn{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.hiper.sale{animation:hiperSale .42s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes hiperSale{0%{opacity:1;clip-path:circle(150% at 50% 50%)}100%{opacity:1;clip-path:circle(0% at 50% 50%)}}
+/* 🌴 Entrada GTA: titular estrecho con relleno de atardecer, bandas de cine y salida cerrando las bandas */
+.hiper.h-gta{background:#140c26}
+.hiper.h-gta .hiper-c{margin-top:-18vh}
+.hiper.h-gta .hiper-t{font:700 clamp(64px,13vw,150px)/.95 "Bahnschrift Condensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff4e6;text-shadow:0 6px 0 rgba(90,20,80,.55),0 0 40px rgba(255,111,174,.7);animation:hgTit 1s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hgTit{from{opacity:0;letter-spacing:.5em;transform:scale(1.2)}}
+.hiper.h-gta .hiper-s{font:700 14px/1 "Bahnschrift",sans-serif;letter-spacing:.6em;color:#fff;text-shadow:0 0 2px #2a1450,0 2px 0 #2a1450,0 2px 10px rgba(60,10,60,.9);margin-top:12px}
+.hiper.h-gta .hiper-m span{border-radius:999px;background:rgba(30,10,50,.55);backdrop-filter:blur(6px)}
+.hiper-banda{position:absolute;left:0;right:0;height:11vh;background:#05020c;z-index:2;animation:hgBanda .6s cubic-bezier(.7,0,.3,1) both}
+.hiper-banda.a{top:0;--y:-100%}.hiper-banda.b{bottom:0;--y:100%}
+@keyframes hgBanda{from{transform:translateY(var(--y))}}
+.hiper.h-gta.sale{animation:none}
+.hiper.h-gta.sale .hiper-banda{height:50.5vh;transition:height .45s cubic-bezier(.7,0,.3,1)}
+.hiper.h-gta.sale .hiper-c{transition:opacity .25s;opacity:0}
+/* ⚪🔴 Entrada Sevilla: placa blanca con marco de oro y letra clásica, ornamento y salida como un telón */
+.hiper.h-sevilla{background:#1a0407}
+.hiper.h-sevilla .hiper-c{padding:26px 56px 22px;background:rgba(255,255,255,.96);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 8px #c9a24a,inset 0 0 0 11px #fff,inset 0 0 0 12px #c9a24a,0 30px 80px rgba(30,0,5,.6);
+  animation:hsPlaca .7s .2s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hsPlaca{from{opacity:0;transform:scale(.6) translateY(30px)}}
+.hiper.h-sevilla .hiper-t{font:700 clamp(54px,9vw,112px)/1 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.04em;color:#c8102e;text-shadow:none}
+.hiper-orna{display:block;width:160px;height:14px;margin:14px auto 8px;background:var(--orna) center/160px 14px no-repeat}
+.hiper.h-sevilla .hiper-s{font:700 13px/1 "Palatino Linotype",Georgia,serif;letter-spacing:.5em;color:#1a1414;margin-top:4px;padding-left:.5em}
+.hiper.h-sevilla .hiper-m span{border-radius:2px;background:#fff;border:1px solid var(--c);color:#1a1414;box-shadow:inset 0 -3px 0 var(--c)}
+.hiper-img{position:absolute;inset:0;background:var(--hiper-img) center/cover no-repeat;opacity:.38;mix-blend-mode:luminosity;animation:hiImg 2.6s ease-out both}
+.hiper.h-sevilla .hiper-img{mix-blend-mode:normal;opacity:.3}
+@keyframes hiImg{from{transform:scale(1.15)}to{transform:scale(1)}}
+.hiper.h-sevilla.sale{animation:hsSale .6s cubic-bezier(.75,0,.2,1) forwards}
+@keyframes hsSale{to{transform:translateY(-100%)}}
+
+/* Asignatura: sigla gigante de fondo, barrido con su color y paneles que se despliegan */
+:root:root .hero .marca{position:absolute;right:-.06em;top:50%;transform:translateY(-50%);font:700 clamp(120px,22vw,260px)/1 var(--disp);letter-spacing:-.02em;color:transparent;
+  -webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 55%,transparent);opacity:.55;pointer-events:none;z-index:-1;white-space:nowrap}
+:root:root .hero .wrap{position:relative}
+:root.entra-asig .hero .marca{animation:marcaOn 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes marcaOn{from{opacity:0;transform:translate(60px,-50%);letter-spacing:.2em}}
+:root.entra-asig .hero::after{animation:horizonte .9s cubic-bezier(.2,.8,.2,1) .15s both}
+:root.entra-asig .hero::before{animation:barridoAsig 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes barridoAsig{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+:root.entra-asig .hero .stats .stat{animation:statOn .5s cubic-bezier(.2,.8,.2,1) both}
+:root.entra-asig .hero .stats .stat:nth-child(2){animation-delay:.06s}:root.entra-asig .hero .stats .stat:nth-child(3){animation-delay:.12s}:root.entra-asig .hero .stats .stat:nth-child(4){animation-delay:.18s}:root.entra-asig .hero .stats .stat:nth-child(5){animation-delay:.24s}
+:root.entra-asig nav.tabs a{animation:teclaOn .35s ease both}
+:root.entra-asig main .unit{animation:panelOn .7s cubic-bezier(.2,.8,.2,1) .2s both}
+
+/* Faltas: tarjetas que se despliegan, barras que se llenan con un destello y alarma en las apuradas */
+:root.entra-faltas .fc{animation:panelOn .6s cubic-bezier(.2,.8,.2,1) both}
+:root.entra-faltas .fc:nth-child(2){animation-delay:.07s}:root.entra-faltas .fc:nth-child(3){animation-delay:.14s}:root.entra-faltas .fc:nth-child(4){animation-delay:.21s}
+:root.entra-faltas .fc:nth-child(5){animation-delay:.28s}:root.entra-faltas .fc:nth-child(6){animation-delay:.35s}:root.entra-faltas .fc:nth-child(7){animation-delay:.42s}:root.entra-faltas .fc:nth-child(8){animation-delay:.49s}
+:root.entra-faltas .fbar i{animation:crece 1.2s cubic-bezier(.2,.8,.2,1) .4s both}
+:root:root .fbar{position:relative}
+:root.entra-faltas .fbar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:barrido 1s ease 1.3s both;pointer-events:none}
+:root.entra-faltas .fc.limite,:root.entra-faltas .fc.pasado{animation:panelOn .6s cubic-bezier(.2,.8,.2,1) both,alarma .55s ease 1.4s 2}
+@keyframes alarma{50%{box-shadow:0 0 0 2px var(--ko),0 0 34px -4px var(--ko)}}
+:root.entra-faltas .hero .stats .stat{animation:statOn .5s cubic-bezier(.2,.8,.2,1) both}
+
+/* Efectos sobrios (✨): sin escáner, sin respiración, sin inclinación ni arranque */
+:root.sobrio .card,:root.sobrio .tc{transform:none!important}
+:root.sobrio .card::after,:root.sobrio .tc::after{display:none}
+:root.sobrio .tc.urg,:root.sobrio .exam.soon,:root.sobrio .reloj::before{animation:none}
+:root.sobrio #fondo-hud{display:none}
+@media (prefers-reduced-motion:reduce){
+  :root:root .card,:root:root .tc{transform:none!important;transition:none}
+  :root:root .card::after,:root:root .tc::after,:root:root .tc.urg,:root:root .exam.soon,:root.arranque *,:root.arranque *::before,:root.arranque *::after,.reloj::before,
+  :root.entra-asig *,:root.entra-asig *::before,:root.entra-asig *::after,:root.entra-faltas *,:root.entra-faltas *::after,
+  :root:root .pal-box,:root:root .pal-it,.hecho-fx::after,.hecho-ok,.hecho-ok *,.anillo .af{animation:none!important}
+  .hecho-ok circle,.hecho-ok path{stroke-dashoffset:0}
+}</style><style id="estilos">
+/* cinematica.css */
+/*
+ * 🎬 Efectos y cinemáticas de la web (con cualquier tema): los pone en marcha leonida.js.
+ *   - Cinemática de entrada de cada estilo (una vez por sesión): escáner (J.A.R.V.I.S.), bandas de cine (GTA), franjas (Sevilla)
+ *   - Cómo entra el titular en cada estilo y la transición al cambiar de estilo (🎨)
+ *   - Parallax de la cabecera al bajar (el contenido sube más despacio y se desvanece)
+ *   - Barra de arriba fija que se vuelve de cristal al bajar
+ *   - Tarjetas y ejercicios que aparecen subiendo al entrar en pantalla, en cascada
+ * Con «efectos sobrios» o «reducir movimiento» no se mueve nada.
+ */
+
+/* Barra de arriba fija; de cristal al bajar (con los colores del tema que tengas) */
+.switch{position:sticky;top:8px;z-index:30;padding:6px;margin:-6px -6px 18px;border-radius:999px;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+html.leo-baja .switch{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 1px var(--line)}
+
+/* Parallax de la cabecera */
+html.leo-fx .hero .wrap{transform:translateY(calc(var(--par,0px) * .28));opacity:calc(1 - var(--parO,0));will-change:transform}
+
+/* ---------- Cinemáticas de entrada, una por estilo (temas.js pone .leo-entra y crea .leo-cine) ---------- */
+/* J.A.R.V.I.S.: una línea de escáner baja por la pantalla (el titular ya se descifra con fx.js) */
+.leo-cine.jarvis{position:fixed;left:0;right:0;top:0;height:3px;z-index:200;pointer-events:none;background:linear-gradient(90deg,transparent,var(--glow),#fff,var(--glow),transparent);
+  box-shadow:0 0 18px 4px var(--glow);animation:cineScan 1s cubic-bezier(.5,0,.3,1) forwards}
+.leo-cine.jarvis::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:40vh;background:linear-gradient(0deg,color-mix(in srgb,var(--glow) 18%,transparent),transparent)}
+@keyframes cineScan{0%{transform:translateY(0);opacity:1}85%{opacity:1}100%{transform:translateY(100vh);opacity:0}}
+/* GTA: bandas negras de cine que se abren */
+.leo-cine.banda{position:fixed;left:0;right:0;height:14vh;background:#000;z-index:200;pointer-events:none;animation:leoCine 1.1s .15s cubic-bezier(.7,0,.2,1) forwards}
+.leo-cine.arriba{top:0;--y:-100%}.leo-cine.abajo{bottom:0;--y:100%}
+@keyframes leoCine{to{transform:translateY(var(--y))}}
+/* Sevilla: un paño rojo de azulejos sube como un telón, con la cenefa en el filo */
+.leo-cine.azulejos{position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--azulejoB) 0 0/64px 64px,radial-gradient(120% 100% at 30% 0%,#d8143a,#c8102e 50%,#960a22);
+  animation:cineTelon 1.2s .15s cubic-bezier(.75,0,.2,1) forwards}
+.leo-cine.azulejos::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:var(--cenefa) 0 0/40px 18px repeat-x;box-shadow:0 8px 20px rgba(60,0,10,.4)}
+@keyframes cineTelon{to{transform:translateY(calc(-100% - 20px))}}
+
+/* Titular: cómo entra en cada estilo */
+html.leo-fx.leo-entra.estilo-gta .hero h1{animation:leoTit 1s cubic-bezier(.2,.8,.2,1) both}
+html.leo-fx.leo-entra.estilo-gta .hero h1 ~ *{animation:leoSub .8s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes leoTit{0%{opacity:0;letter-spacing:.32em;filter:blur(10px);transform:scale(1.06)}60%{opacity:1}100%{opacity:1;filter:none;transform:none}}
+@keyframes leoSub{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+html.leo-fx.leo-entra.estilo-sevilla .hero h1{animation:svTit .7s cubic-bezier(.2,.8,.2,1) both}
+html.leo-fx.leo-entra.estilo-sevilla .hero h1::after{animation:svRaya .6s .35s cubic-bezier(.2,.8,.2,1) both}
+html.leo-fx.leo-entra.estilo-sevilla .hero::before{animation:svBloque .9s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes svTit{0%{opacity:0;transform:translateY(40px);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes svRaya{from{transform:scaleX(0)}}
+@keyframes svBloque{from{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+
+/* ---------- Al cambiar de estilo (🎨): cortinilla propia de cada uno (temas.js pone .abre a mitad, con la pantalla tapada) ---------- */
+.est-tr{position:fixed;inset:0;z-index:250;pointer-events:none;overflow:hidden}
+.est-tr *{position:absolute;box-sizing:border-box}
+
+/* 🛡️ J.A.R.V.I.S.: iris desde el botón, rejilla hexagonal, anillos que se dibujan, barra de carga y persiana que se abre */
+.est-tr.jarvis .tr-mitad{left:0;right:0;height:50.5%;background:#03070f;clip-path:circle(0 at var(--ox) var(--oy));animation:jIris .55s cubic-bezier(.7,0,.3,1) forwards}
+.est-tr.jarvis .tr-mitad.a{top:0;--oyl:var(--oy)}
+.est-tr.jarvis .tr-mitad.b{bottom:0;clip-path:circle(0 at var(--ox) calc(var(--oy) - 49.5vh))}
+.est-tr.jarvis .tr-mitad.b{animation-name:jIrisB}
+.est-tr.jarvis .tr-mitad.a::after,.est-tr.jarvis .tr-mitad.b::after{content:"";position:absolute;left:0;right:0;height:2px;background:#4fe3ff;box-shadow:0 0 14px #4fe3ff,0 0 40px #4fe3ff;opacity:0}
+.est-tr.jarvis .tr-mitad.a::after{bottom:0}.est-tr.jarvis .tr-mitad.b::after{top:0}
+@keyframes jIris{to{clip-path:circle(160vmax at var(--ox) var(--oy))}}
+@keyframes jIrisB{to{clip-path:circle(160vmax at var(--ox) calc(var(--oy) - 49.5vh))}}
+.est-tr.jarvis .tr-hex{inset:0;opacity:0;background:
+  radial-gradient(circle at 50% 50%,rgba(79,227,255,.18),transparent 55%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16Zm0 64 28 16v32M28 64 0 80v32' fill='none' stroke='%234fe3ff' stroke-opacity='.22'/%3E%3C/svg%3E");
+  animation:jHex 1s .3s ease forwards}
+@keyframes jHex{0%{opacity:0;transform:scale(1.15)}40%{opacity:1}100%{opacity:.8;transform:scale(1)}}
+.est-tr.jarvis .tr-scan{left:0;right:0;top:0;height:22vh;background:linear-gradient(180deg,transparent,rgba(79,227,255,.22) 85%,#4fe3ff 100%);opacity:0;animation:jScan .7s .35s cubic-bezier(.5,0,.5,1) forwards}
+@keyframes jScan{0%{opacity:1;transform:translateY(-25vh)}100%{opacity:0;transform:translateY(105vh)}}
+.est-tr.jarvis .tr-centro{left:50%;top:44%;width:min(36vh,260px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;opacity:0;animation:jCentro .45s .3s ease forwards}
+.est-tr.jarvis .tr-centro svg{inset:0;width:100%;height:100%;overflow:visible}
+.est-tr.jarvis .tr-centro circle,.est-tr.jarvis .tr-centro path{fill:none;stroke:#4fe3ff;transform-origin:100px 100px;filter:drop-shadow(0 0 6px #4fe3ff)}
+.est-tr.jarvis .r1{stroke-width:1.5;stroke-dasharray:578;stroke-dashoffset:578;animation:jDibuja .7s .3s ease-out forwards,jGira 3s linear infinite}
+.est-tr.jarvis .r2{stroke-width:6;opacity:.5;stroke-dasharray:30 10;animation:jGira 1.6s linear infinite reverse}
+.est-tr.jarvis .r3{stroke-width:2;stroke-dasharray:377;stroke-dashoffset:377;animation:jDibuja .6s .45s ease-out forwards,jGira 2.2s linear infinite}
+.est-tr.jarvis .r4{stroke-width:1.5;stroke-dasharray:400;stroke-dashoffset:400;animation:jDibuja .8s .5s ease-out forwards}
+@keyframes jDibuja{to{stroke-dashoffset:0}}@keyframes jGira{to{transform:rotate(360deg)}}
+@keyframes jCentro{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.est-tr.jarvis .tr-centro b{position:relative;font:700 clamp(15px,2.4vh,20px)/1 "Segoe UI Variable Display","Segoe UI",system-ui;letter-spacing:.3em;color:#e9fbff;text-shadow:0 0 14px #4fe3ff;padding-left:.3em}
+.est-tr.jarvis .tr-texto{left:50%;top:calc(44% + min(18vh,130px) + 26px);transform:translateX(-50%);width:min(340px,80vw);text-align:center;color:#bff4ff;opacity:0;animation:jTexto .4s .5s ease forwards}
+.est-tr.jarvis .tr-texto *{position:static;display:block}
+.est-tr.jarvis .tr-texto strong{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.38em}
+.est-tr.jarvis .tr-texto i{position:relative;height:3px;margin:12px 0 10px;background:rgba(79,227,255,.18);overflow:hidden}
+.est-tr.jarvis .tr-texto u{position:absolute;inset:0;background:#4fe3ff;box-shadow:0 0 12px #4fe3ff;transform-origin:left;transform:scaleX(0);animation:jBarra .5s .5s cubic-bezier(.3,0,.2,1) forwards}
+.est-tr.jarvis .tr-texto small{font:10px/1 ui-monospace,Consolas,monospace;letter-spacing:.28em;opacity:.65}
+@keyframes jTexto{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes jBarra{to{transform:scaleX(1)}}
+/* se abre: persiana partida por la mitad con filo de luz */
+.est-tr.jarvis.abre .tr-mitad{animation:none;clip-path:none;transition:transform .75s cubic-bezier(.75,0,.2,1)}
+.est-tr.jarvis.abre .tr-mitad.a{transform:translateY(-101%)}.est-tr.jarvis.abre .tr-mitad.b{transform:translateY(101%)}
+.est-tr.jarvis.abre .tr-mitad::after{opacity:1}
+.est-tr.jarvis.abre .tr-hex,.est-tr.jarvis.abre .tr-centro,.est-tr.jarvis.abre .tr-texto{transition:opacity .25s,transform .45s cubic-bezier(.6,0,.4,1);opacity:0!important}
+.est-tr.jarvis.abre .tr-centro{transform:translate(-50%,-50%) scale(1.8)}
+
+/* 🌴 GTA: bandas de cine que se cierran, atardecer con sol que sube, palmeras y título que se rellena */
+.est-tr.gta .tr-banda{left:0;right:0;height:50.5%;background:#05020c;z-index:3;transition:transform .7s cubic-bezier(.75,0,.2,1)}
+.est-tr.gta .tr-banda.a{top:0;animation:gBandaA .45s cubic-bezier(.7,0,.3,1) both}
+.est-tr.gta .tr-banda.b{bottom:0;animation:gBandaB .45s cubic-bezier(.7,0,.3,1) both}
+@keyframes gBandaA{from{transform:translateY(-100%)}}@keyframes gBandaB{from{transform:translateY(100%)}}
+.est-tr.gta .tr-cielo{inset:0;z-index:4;overflow:hidden;background:linear-gradient(180deg,#2a1450 0%,#6a2a86 30%,#d9468f 58%,#ff8a5c 80%,#ffc477 100%);
+  clip-path:inset(50% 0 50% 0);animation:gCielo .55s .4s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes gCielo{to{clip-path:inset(13% 0 13% 0)}}
+.est-tr.gta .tr-sol{left:50%;bottom:18%;width:min(44vh,360px);aspect-ratio:1;margin-left:calc(min(44vh,360px) / -2);border-radius:50%;
+  background:linear-gradient(180deg,#fff2b3,#ffd27a 45%,#ff8a5c);filter:drop-shadow(0 0 50px rgba(255,170,90,.7));
+  -webkit-mask:linear-gradient(180deg,#000 0 50%,transparent 50% 55%,#000 55% 63%,transparent 63% 68%,#000 68% 76%,transparent 76% 82%,#000 82%);mask:linear-gradient(180deg,#000 0 50%,transparent 50% 55%,#000 55% 63%,transparent 63% 68%,#000 68% 76%,transparent 76% 82%,#000 82%);
+  transform:translateY(60%);animation:gSol 1.1s .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes gSol{to{transform:translateY(0)}}
+.est-tr.gta .tr-mar{left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#3a1660,#140c26);
+  box-shadow:0 -2px 0 rgba(255,200,140,.5)}
+.est-tr.gta .tr-palma{bottom:14%;width:min(30vh,240px);aspect-ratio:3/4;background:var(--palma) center bottom/contain no-repeat;transform-origin:50% 100%;opacity:0;z-index:2}
+.est-tr.gta .tr-palma.p1{left:4%;animation:gPalma .8s .55s cubic-bezier(.2,.8,.2,1) forwards}
+.est-tr.gta .tr-palma.p2{right:6%;width:min(38vh,300px);animation:gPalma .8s .62s cubic-bezier(.2,.8,.2,1) forwards;--s:-1}
+.est-tr.gta .tr-palma.p3{right:22%;width:min(22vh,170px);animation:gPalma .8s .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes gPalma{from{opacity:0;transform:translateY(30%) scaleX(var(--s,1))}to{opacity:1;transform:translateY(0) scaleX(var(--s,1))}}
+.est-tr.gta .tr-titulo{left:0;right:0;top:24%;z-index:5;text-align:center;opacity:0;animation:gTit .7s .6s cubic-bezier(.2,.8,.2,1) forwards}
+.est-tr.gta .tr-titulo *{position:static;display:block}
+.est-tr.gta .tr-titulo b{font:700 clamp(60px,15vw,190px)/.9 "Bahnschrift Condensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.1em;padding-left:.1em;
+  color:transparent;background:linear-gradient(180deg,#fffaf0,#ffe1c2 55%,#ffb38a) 0 100%/100% 0 no-repeat,linear-gradient(rgba(255,241,230,.28),rgba(255,241,230,.28)) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 6px 0 rgba(90,20,80,.4));animation:gRelleno .6s .8s ease-out forwards}
+@keyframes gRelleno{to{background-size:100% 100%,100% 100%}}
+.est-tr.gta .tr-titulo small{margin-top:10px;font:700 clamp(12px,1.6vw,16px)/1 "Bahnschrift",sans-serif;letter-spacing:.55em;color:#fff1e6;text-shadow:0 2px 10px rgba(60,10,60,.6)}
+@keyframes gTit{from{opacity:0;letter-spacing:.4em;transform:scale(1.15)}to{opacity:1;transform:none}}
+/* se abre: el atardecer se aleja y las bandas se retiran */
+.est-tr.gta.abre .tr-banda.a{transform:translateY(-100%)}.est-tr.gta.abre .tr-banda.b{transform:translateY(100%)}
+.est-tr.gta.abre .tr-cielo{animation:none;clip-path:inset(13% 0 13% 0);transition:opacity .55s .1s ease,transform .7s cubic-bezier(.6,0,.3,1),filter .6s;opacity:0;transform:scale(1.25);filter:blur(6px)}
+.est-tr.gta.abre .tr-titulo{transition:opacity .35s,transform .6s;opacity:0!important;transform:translateY(-30px) scale(.9)}
+
+/* Dibujos propios del estilo Sevilla, disponibles siempre (la transición los usa antes de que cambie el estilo) */
+:root{--azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23c8102e'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23c9a24a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23c9a24a' stroke-width='1.6'/%3E%3C/svg%3E");--azulejoB:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23f1d58a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23f1d58a' stroke-width='1.6'/%3E%3C/svg%3E");--cenefa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Crect width='40' height='18' fill='%23c8102e'/%3E%3Crect width='40' height='2' fill='%23c9a24a'/%3E%3Crect y='16' width='40' height='2' fill='%23c9a24a'/%3E%3Cpath d='M20 4l5 5-5 5-5-5z' fill='%23fff'/%3E%3Ccircle cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='40' cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='9' r='1.4' fill='%23c9a24a'/%3E%3C/svg%3E");--arcos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300' preserveAspectRatio='xMaxYMax meet'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M10 300V140A100 100 0 0 1 60.0 53.4A100 100 0 0 1 110 140V300'/%3E%3Cpath d='M130 300V140A100 100 0 0 1 180.0 53.4A100 100 0 0 1 230 140V300'/%3E%3Cpath d='M250 300V140A100 100 0 0 1 300.0 53.4A100 100 0 0 1 350 140V300'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M22 300V140A76 76 0 0 1 60.0 74.2A76 76 0 0 1 98 140V300'/%3E%3Cpath d='M142 300V140A76 76 0 0 1 180.0 74.2A76 76 0 0 1 218 140V300'/%3E%3Cpath d='M262 300V140A76 76 0 0 1 300.0 74.2A76 76 0 0 1 338 140V300'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='104' y='120' width='32' height='180' opacity='.0'/%3E%3C/g%3E%3C/svg%3E");--orna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14' viewBox='0 0 160 14'%3E%3Cpath d='M0 7h66M94 7h66' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M80 1l6 6-6 6-6-6z' fill='%23c9a24a'/%3E%3Ccircle cx='70' cy='7' r='2' fill='%23c9a24a'/%3E%3Ccircle cx='90' cy='7' r='2' fill='%23c9a24a'/%3E%3C/svg%3E")}
+/* ⚪🔴 Sevilla: los azulejos se dan la vuelta uno a uno en diagonal, aparece una placa de cartel con marco de oro y los azulejos vuelven a girar */
+.est-tr.sevilla{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:1fr;perspective:900px}
+.est-tr.sevilla .tr-az{position:relative;background:var(--azulejoB) center/100% 100%,#c8102e;box-shadow:inset 0 0 0 1px rgba(150,10,34,.6);
+  transform:rotateY(-90deg);backface-visibility:hidden;animation:sAz .45s calc(var(--d) * 1ms) cubic-bezier(.3,.7,.3,1) forwards}
+.est-tr.sevilla .tr-az:nth-child(2n){background:var(--azulejoB) center/100% 100%,#b80e2a}
+@keyframes sAz{to{transform:rotateY(0)}}
+.est-tr.sevilla .tr-placa{left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);padding:26px 54px 22px;text-align:center;background:#fff;
+  box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 8px #c9a24a,inset 0 0 0 11px #fff,inset 0 0 0 12px #c9a24a,0 24px 60px rgba(60,0,10,.45);
+  opacity:0;animation:sPlaca .5s .55s cubic-bezier(.2,1.3,.4,1) forwards}
+.est-tr.sevilla .tr-placa *{position:static;display:block}
+.est-tr.sevilla .tr-placa b{white-space:nowrap;font:700 clamp(40px,7vw,86px)/1 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.04em;color:#c8102e}
+.est-tr.sevilla .tr-placa i{height:14px;margin:12px auto 10px;width:160px;background:var(--orna) center/160px 14px no-repeat}
+.est-tr.sevilla .tr-placa small{font:700 13px/1 "Palatino Linotype",Georgia,serif;letter-spacing:.45em;color:#1a1414;padding-left:.45em}
+@keyframes sPlaca{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.est-tr.sevilla.abre .tr-az{animation:sAzSale .45s calc(var(--d2) * 1ms) cubic-bezier(.7,0,.7,.3) forwards;transform:none}
+@keyframes sAzSale{from{transform:rotateX(0)}to{transform:rotateX(90deg)}}
+.est-tr.sevilla.abre .tr-placa{animation:none;opacity:1;transition:opacity .3s,transform .4s cubic-bezier(.6,0,.4,1);opacity:0!important;transform:translate(-50%,-50%) scale(1.15)}
+
+/* Aparecer al entrar en pantalla (leonida.js pone .leo-v) */
+html.leo-fx .leo-r{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--leo-d,0ms)}
+html.leo-fx .leo-r.leo-v{opacity:1;transform:none}
+html.leo-fx .leo-big{clip-path:inset(6% 4% 6% 4% round 18px);transition:clip-path 1s cubic-bezier(.2,.8,.2,1),opacity .7s,transform .8s}
+html.leo-fx .leo-big.leo-v{clip-path:inset(0 0 0 0 round 14px)}
+
+/* Los ejercicios se levantan al pasar el ratón */
+html.leo-fx .item{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+html.leo-fx .item:hover{transform:translateY(-4px);box-shadow:0 16px 34px color-mix(in srgb,var(--c,var(--accent)) 18%,transparent)}
+
+@media (prefers-reduced-motion: reduce){
+  html.leo-fx .leo-r,html.leo-fx .leo-big{opacity:1;transform:none;clip-path:none;transition:none}
+  html.leo-fx .hero .wrap{transform:none;opacity:1}
+  .leo-cine,.est-tr{display:none}
+}
+
+/* ---------- Legibilidad en modo oscuro (J.A.R.V.I.S. oscuro y GTA): textos blancos sobre colores claros y al revés ---------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .nuevo,:root:not([data-theme="light"]) .badge.entrega,:root:not([data-theme="light"]) .tag.entrega,:root:not([data-theme="light"]) nav.tabs a .n.warn{color:#1a1206}
+  :root:not([data-theme="light"]) .tabla td.k,:root:not([data-theme="light"]) .carta .meta b{color:color-mix(in srgb,var(--sd) 35%,#fff)}
+  :root:not([data-theme="light"]) .srv button,:root:not([data-theme="light"]) .caso-h button,:root:not([data-theme="light"]) .barra-p .pri,:root:not([data-theme="light"]) .vsc-new button[type=submit]{color:#07111d}
+}
+:root[data-theme="dark"] .nuevo,:root[data-theme="dark"] .badge.entrega,:root[data-theme="dark"] .tag.entrega,:root[data-theme="dark"] nav.tabs a .n.warn{color:#1a1206}
+:root[data-theme="dark"] .tabla td.k,:root[data-theme="dark"] .carta .meta b{color:color-mix(in srgb,var(--sd) 35%,#fff)}
+:root[data-theme="dark"] .srv button,:root[data-theme="dark"] .caso-h button,:root[data-theme="dark"] .barra-p .pri,:root[data-theme="dark"] .vsc-new button[type=submit]{color:#07111d}
+
+/* ================= 🖼️ Imágenes propias del tema (RECURSOS/temas/<tema>/), temas.js pone .con-fondo/.con-escudo/.con-personaje ================= */
+:root{--img-velo:linear-gradient(90deg,rgba(5,8,18,.93) 0%,rgba(5,8,18,.72) 45%,rgba(5,8,18,.3) 100%)}
+:root[data-theme="light"]:not(.estilo-gta):not(.estilo-sevilla){--img-velo:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,.25) 100%)}
+:root.estilo-gta{--img-velo:linear-gradient(90deg,rgba(27,13,58,.9) 0%,rgba(27,13,58,.6) 50%,rgba(27,13,58,.15) 100%)}
+:root.estilo-gta[data-theme="light"]{--img-velo:linear-gradient(90deg,rgba(255,244,236,.94) 0%,rgba(255,244,236,.65) 50%,rgba(255,244,236,.15) 100%)}
+:root.estilo-sevilla{--img-velo:linear-gradient(90deg,rgba(150,10,34,.95) 0%,rgba(200,16,46,.8) 42%,rgba(200,16,46,.28) 100%)}
+:root.estilo-sevilla[data-theme="dark"]{--img-velo:linear-gradient(90deg,rgba(18,6,8,.95) 0%,rgba(42,7,13,.8) 42%,rgba(42,7,13,.3) 100%)}
+:root:root:root:root:root:root.con-fondo .hero{background:var(--img-velo),var(--img-fondo) center 45%/cover no-repeat!important}
+:root:root:root:root:root:root.con-fondo.estilo-sevilla .hero::before,:root:root:root:root:root:root.con-fondo.estilo-gta .hero::before,:root:root:root:root:root:root.con-fondo.estilo-gta .hero::after{display:none!important}
+.con-fondo .hero,.con-personaje .hero{position:relative;overflow:hidden;isolation:isolate}
+.con-personaje .hero>.wrap,.con-fondo .hero>.wrap{position:relative;z-index:1}
+/* escudo junto al título */
+.hero .t-escudo{display:none}
+.con-escudo .hero .t-escudo{display:inline-block;height:clamp(46px,6vw,78px);width:auto;margin:0 16px 4px 0;vertical-align:bottom;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));animation:tEscudo .8s .15s cubic-bezier(.2,1.3,.4,1) both}
+.con-escudo .hero h1{display:inline-block;vertical-align:bottom}
+@keyframes tEscudo{from{opacity:0;transform:scale(.4) rotate(-12deg)}}
+/* personaje a la derecha de la cabecera, detrás de las cifras */
+.hero .t-personaje{position:absolute;right:max(1vw,calc(50% - 640px));bottom:0;height:min(96%,460px);width:auto;z-index:0;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,#000 78%,transparent);mask:linear-gradient(180deg,#000 78%,transparent);will-change:transform;
+  transform:translateY(calc(var(--par,0px) * -.1));animation:tPers 1s .25s cubic-bezier(.2,.8,.2,1) both}
+.estilo-sevilla .hero .t-personaje{bottom:18px;height:min(calc(96% - 18px),460px)}
+@keyframes tPers{from{opacity:0;transform:translateX(60px)}}
+@media (max-width:900px){.hero .t-personaje{opacity:.28}}
+html.sobrio .hero .t-personaje,html.sobrio .hero .t-escudo{animation:none}
+/* escudo en la transición y en la entrada a 2º DAW */
+.tr-placa .tr-escudo,.hiper-escudo{display:block;height:clamp(70px,11vh,110px);width:auto;margin:0 auto 12px;filter:drop-shadow(0 8px 16px rgba(60,0,10,.35))}
+
+/* estilo-gta.css */
+/*
+ * 🌴 Estilo «GTA VI · Leonida» (:root:root:root:root.estilo-gta): cielo de atardecer, sol retro, palmeras (dibujos propios),
+ * titulares estrechos en mayúsculas, tarjetas redondas y botones en pastilla rosa-melocotón.
+ * Se elige con 🎨 en la barra de arriba (RECURSOS/temas.js). Lo inyecta tema_html() con más prioridad que la piel.
+ */
+:root:root:root:root.estilo-gta{
+  --bg:#140c26; --card:#1f1438; --text:#fff1e6; --muted:#c9b3d9; --faint:#8a74a3; --line:rgba(255,190,220,.16); --chip:rgba(255,255,255,.07);
+  --accent:#ff6fae; --ok:#5ff0c0; --warn:#ffc46b; --ko:#ff6b7f; --info:#7fd3ff;
+  --sol1:#ffcf7a; --sol2:#ff8a5c; --sol3:#ff5fa2; --sol4:#8a4dff; --noche:#140c26;
+  --tit:"Bahnschrift Condensed","Bahnschrift","Arial Narrow","Segoe UI",sans-serif;
+  --glow:#ff6fae; --tint:#fff1e6; --velo:rgba(30,14,56,.6); --brillo:rgba(255,255,255,.07); --rejilla:rgba(255,140,200,.07); --disp:var(--tit);
+  --fx1:#ff6fae; --fx2:#ffb36b; --fx3:#ff4d6d; --fx4:#ffd166; --fx5:#5ff0c0; --fx-nombre:"LEONIDA";
+  color-scheme:dark;
+}
+:root:root:root:root.estilo-gta body{background:
+  radial-gradient(1200px 520px at 80% -120px,rgba(255,111,174,.22),transparent 70%),
+  radial-gradient(900px 480px at -10% 40%,rgba(138,77,255,.16),transparent 70%),
+  linear-gradient(180deg,#1b1036 0,#140c26 600px) fixed!important;color:var(--text)!important}
+
+/* ---------- Cabecera: cielo de atardecer con sol, palmeras y titular enorme ---------- */
+:root:root:root:root.estilo-gta .hero{position:relative;overflow:hidden;color:#fff7ef;isolation:isolate;
+  background:linear-gradient(180deg,#2a1450 0%,#6a2a86 30%,#d9468f 58%,#ff8a5c 80%,#ffc477 100%)!important}
+:root:root:root:root.estilo-gta .hero::before{   /* el sol, con sus franjas */
+  right:auto!important;bottom:auto!important;height:auto!important;animation:none!important;transform:none!important;mix-blend-mode:normal!important;
+  content:"";position:absolute!important;z-index:-1!important;left:auto!important;right:clamp(90px,16vw,230px)!important;top:calc(14% + var(--par,0px) * .35)!important;width:min(30vw,280px)!important;aspect-ratio:1!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#fff2b3 0%,#ffd27a 45%,#ff8a5c 100%)!important;
+  --franjas:linear-gradient(180deg,#000 0 50%,transparent 50% 54%,#000 54% 62%,transparent 62% 67%,#000 67% 74%,transparent 74% 80%,#000 80% 85%,transparent 85% 91%,#000 91%);
+  -webkit-mask:var(--franjas)!important;mask:var(--franjas)!important;
+opacity:.9!important;filter:drop-shadow(0 0 40px rgba(255,170,90,.55))!important}
+:root:root:root:root.estilo-gta .hero::after{   /* horizonte con palmeras (dibujo propio) */
+  top:auto!important;width:auto!important;animation:none!important;opacity:1!important;mix-blend-mode:normal!important;box-shadow:none!important;
+  content:""!important;position:absolute!important;z-index:-1!important;left:0!important;right:0!important;bottom:-2px!important;height:min(70%,300px)!important;
+  transform:translateY(calc(var(--par,0px) * -.12))!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Cg fill='%23140c26'%3E%3Cpath d='M250 220 Q244.0 137.5 220 70' stroke='%23140c26' stroke-width='8.0' fill='none' stroke-linecap='round'/%3E%3Cpath d='M220.0 70.0 Q193.6 37.3 153.0 70.6 Q193.6 48.6 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q217.9 21.2 177.1 42.2 Q217.9 32.5 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q236.1 25.7 215.6 37.3 Q236.1 37.0 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q214.8 17.9 253.3 35.6 Q214.8 29.2 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q244.6 34.0 286.7 64.7 Q244.6 45.2 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q252.2 57.5 278.9 101.3 Q252.2 68.8 220.0 70.0Z'/%3E%3Cpath d='M220.0 70.0 Q188.9 57.3 163.4 100.1 Q188.9 68.6 220.0 70.0Z'/%3E%3Cpath d='M330 220 Q333.6 154.0 348 100' stroke='%23140c26' stroke-width='6.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M348.0 100.0 Q326.2 73.0 292.7 100.5 Q326.2 82.3 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q346.3 59.7 312.6 77.1 Q346.3 69.0 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q361.3 63.4 344.4 73.0 Q361.3 72.7 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q343.7 57.0 375.6 71.6 Q343.7 66.3 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q368.3 70.2 403.1 95.6 Q368.3 79.6 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q374.6 89.7 396.6 125.9 Q374.6 99.0 348.0 100.0Z'/%3E%3Cpath d='M348.0 100.0 Q322.3 89.5 301.2 124.9 Q322.3 98.8 348.0 100.0Z'/%3E%3Cpath d='M372 220 Q374.0 176.0 382 140' stroke='%23140c26' stroke-width='4.9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M382.0 140.0 Q365.9 120.1 341.2 140.3 Q365.9 127.0 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q380.7 110.3 355.9 123.1 Q380.7 117.2 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q391.8 113.0 379.3 120.1 Q391.8 119.9 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q378.8 108.3 402.3 119.0 Q378.8 115.1 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q397.0 118.1 422.6 136.7 Q397.0 124.9 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q401.6 132.4 417.8 159.1 Q401.6 139.2 382.0 140.0Z'/%3E%3Cpath d='M382.0 140.0 Q363.1 132.3 347.5 158.3 Q363.1 139.1 382.0 140.0Z'/%3E%3C/g%3E%3C/svg%3E") right bottom/auto 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q300 18 600 34 T1200 28 V60 H0Z' fill='%23140c26'/%3E%3C/svg%3E") left bottom/100% 22% no-repeat!important}
+:root:root:root:root.estilo-gta .hero .wrap{position:relative;padding-top:18px;padding-bottom:clamp(70px,12vw,150px);}
+:root:root:root:root.estilo-gta .hero h1{font-family:var(--tit);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:.95;
+  font-size:clamp(38px,7.4vw,84px);margin-top:clamp(18px,4vw,48px);
+  background:linear-gradient(180deg,#fffaf0 0%,#ffe1c2 55%,#ffb38a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 4px 0 rgba(90,20,80,.35)) drop-shadow(0 18px 30px rgba(60,10,60,.35))}
+:root:root:root:root.estilo-gta .hero p{opacity:.95;font-size:15.5px;max-width:62ch;text-shadow:0 1px 8px rgba(60,10,60,.5)}
+:root:root:root:root.estilo-gta .hero .hlinks a,:root:root:root:root.estilo-gta .hero .hlinks .st,:root:root:root:root.estilo-gta .switch a,:root:root:root:root.estilo-gta .switch .tema-btn{background:rgba(20,8,40,.32);color:#fff7ef;backdrop-filter:blur(6px)}
+:root:root:root:root.estilo-gta .hero .hlinks a:hover,:root:root:root:root.estilo-gta .switch a:hover{background:rgba(20,8,40,.55)}
+:root:root:root:root.estilo-gta .switch a.on,:root:root:root:root.estilo-gta .switch .vsbtn{background:#fff1e6;color:#2a1450}
+
+
+/* ---------- Títulos y tarjetas ---------- */
+:root:root:root:root.estilo-gta h2{font-family:var(--tit);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+:root:root:root:root.estilo-gta h3{letter-spacing:.01em}
+:root:root:root:root.estilo-gta .unit,:root:root:root:root.estilo-gta .caja,:root:root:root:root.estilo-gta details.ud,:root:root:root:root.estilo-gta .bibp,:root:root:root:root.estilo-gta .item,:root:root:root:root.estilo-gta .stat{border-radius:22px;border-color:var(--line)}
+:root:root:root:root.estilo-gta .unit,:root:root:root:root.estilo-gta .caja{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:0 20px 50px rgba(0,0,0,.28)}
+:root:root:root:root.estilo-gta .item{background:linear-gradient(160deg,#25183f,#1c1233);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+:root:root:root:root.estilo-gta .item:hover{border-color:rgba(255,111,174,.45);box-shadow:0 16px 36px rgba(255,95,162,.16),0 0 0 1px rgba(255,111,174,.25)}
+:root:root:root:root.estilo-gta .stat{background:linear-gradient(160deg,#2a1a4a,#1d1336)}
+:root:root:root:root.estilo-gta .stat b{font-family:var(--tit);font-size:30px;letter-spacing:.02em}
+:root:root:root:root.estilo-gta .btn{border-radius:999px}
+:root:root:root:root.estilo-gta .btn.primary,:root:root:root:root.estilo-gta .btn.exam,:root:root:root:root.estilo-gta button.pri,:root:root:root:root.estilo-gta .botones button:not(.sec){background:linear-gradient(90deg,#ffb3d4,#ffc9a8);color:#2a1450;border:0;font-weight:700}
+:root:root:root:root.estilo-gta .tabs{background:rgba(20,10,40,.78);backdrop-filter:blur(14px)}
+:root:root:root:root.estilo-gta .tabs a[aria-current],:root:root:root:root.estilo-gta .tabs a.on{color:#fff1e6}
+
+
+
+
+/* Dentro de la cabecera: textos claros y tarjetas de cristal sobre el atardecer */
+:root:root:root:root.estilo-gta .hero{--muted:rgba(255,240,230,.86);--faint:rgba(255,240,230,.6);--text:#fff7ef;--card:rgba(30,10,50,.34);--line:rgba(255,220,240,.28)}
+:root:root:root:root.estilo-gta .hero .stat{background:rgba(30,10,50,.34)!important;backdrop-filter:blur(12px) saturate(1.3);border-color:rgba(255,220,240,.28)!important;box-shadow:0 12px 30px rgba(40,5,40,.25)}
+:root:root:root:root.estilo-gta .hero .stat b{color:#fff7ef;text-shadow:0 2px 14px rgba(255,120,170,.45)}
+
+@media (prefers-reduced-motion: reduce){:root:root:root:root.estilo-gta .hero::before,:root:root:root:root.estilo-gta .hero::after{transform:none!important}}
+
+/* Lo que la piel pinta con rejilla: aquí, cielo */
+:root:root:root:root.estilo-gta body::before{background:radial-gradient(800px 400px at 85% 0,rgba(255,111,174,.12),transparent 70%)!important}
+:root:root:root:root.estilo-gta .card,:root:root:root:root.estilo-gta .tc,:root:root:root:root.estilo-gta .now,:root:root:root:root.estilo-gta .exam,:root:root:root:root.estilo-gta .unit{border-radius:22px}
+:root:root:root:root.estilo-gta .clock{font-family:var(--tit);color:#fff7ef}
+:root:root:root:root.estilo-gta #fondo-hud{opacity:.35}
+
+/* ================= ☀ Vice City de día (modo claro): cielo azul, arena y neón rosa ================= */
+:root:root:root:root.estilo-gta[data-theme="light"]{
+  --bg:#fff4ec; --card:#ffffff; --text:#2a1450; --muted:#6b4f80; --faint:#9682a8; --line:rgba(138,77,255,.18); --chip:rgba(138,77,255,.08);
+  --accent:#d92f78; --ok:#0c9c6e; --warn:#b86a00; --ko:#d63a55; --info:#1f7fbf;
+  --glow:#d92f78; --tint:#2a1450; --velo:rgba(255,248,242,.75); --brillo:rgba(255,255,255,.8); --rejilla:rgba(217,47,120,.06);
+  color-scheme:light;
+}
+:root:root:root:root.estilo-gta[data-theme="light"] body{background:
+  radial-gradient(1200px 520px at 80% -120px,rgba(255,111,174,.18),transparent 70%),
+  radial-gradient(900px 480px at -10% 40%,rgba(95,220,230,.18),transparent 70%),
+  linear-gradient(180deg,#fff7f0 0,#fff1e6 600px) fixed!important;color:var(--text)!important}
+:root:root:root:root.estilo-gta[data-theme="light"] body::before{background:radial-gradient(800px 400px at 85% 0,rgba(255,111,174,.1),transparent 70%)!important}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero{background:linear-gradient(180deg,#5cc8f5 0%,#8fdcf7 32%,#ffd0e4 66%,#ffe2b8 100%)!important;color:#2a1450;
+  --muted:#4a2f66;--faint:#6b4f80;--text:#2a1450;--card:rgba(255,255,255,.5);--line:rgba(42,20,80,.16)}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero::before{background:linear-gradient(180deg,#fffbe0 0%,#ffe48a 50%,#ffb36b 100%)!important;opacity:1!important;filter:drop-shadow(0 0 40px rgba(255,220,120,.7))!important}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero h1{background:linear-gradient(180deg,#3a1670 0%,#7a2a9a 55%,#d92f78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,255,255,.7))}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero p{text-shadow:0 1px 6px rgba(255,255,255,.6)}
+:root:root:root:root.estilo-gta[data-theme="light"] .clock{color:#2a1450}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero .hlinks a,:root:root:root:root.estilo-gta[data-theme="light"] .hero .hlinks .st,:root:root:root:root.estilo-gta[data-theme="light"] .switch a,:root:root:root:root.estilo-gta[data-theme="light"] .switch .tema-btn{background:rgba(255,255,255,.62);color:#2a1450}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero .hlinks a:hover,:root:root:root:root.estilo-gta[data-theme="light"] .switch a:hover{background:rgba(255,255,255,.9)}
+:root:root:root:root.estilo-gta[data-theme="light"] .switch a.on,:root:root:root:root.estilo-gta[data-theme="light"] .switch .vsbtn{background:#2a1450;color:#fff1e6}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero .stat{background:rgba(255,255,255,.55)!important;border-color:rgba(255,255,255,.7)!important;box-shadow:0 12px 30px rgba(120,40,120,.12)}
+:root:root:root:root.estilo-gta[data-theme="light"] .hero .stat b{color:#2a1450;text-shadow:none}
+:root:root:root:root.estilo-gta[data-theme="light"] .unit,:root:root:root:root.estilo-gta[data-theme="light"] .caja{background:#fff;box-shadow:0 18px 40px rgba(120,40,120,.08)}
+:root:root:root:root.estilo-gta[data-theme="light"] .item{background:linear-gradient(160deg,#ffffff,#fff6f0)}
+:root:root:root:root.estilo-gta[data-theme="light"] .item:hover{box-shadow:0 16px 36px rgba(217,47,120,.14),0 0 0 1px rgba(217,47,120,.25)}
+:root:root:root:root.estilo-gta[data-theme="light"] .stat{background:#fff}
+:root:root:root:root.estilo-gta[data-theme="light"] .tabs{background:rgba(255,246,240,.86)}
+:root:root:root:root.estilo-gta[data-theme="light"] .tabs a[aria-current],:root:root:root:root.estilo-gta[data-theme="light"] .tabs a.on{color:#2a1450}
+:root:root:root:root.estilo-gta[data-theme="light"] .srv button,:root:root:root:root.estilo-gta[data-theme="light"] .caso-h button,:root:root:root:root.estilo-gta[data-theme="light"] .barra-p .pri,:root:root:root:root.estilo-gta[data-theme="light"] .vsc-new button[type=submit]{background:#d92f78!important;color:#fff!important}
+
+/* estilo-sevilla.css */
+/*
+ * ⚪🔴 Estilo «Sevilla FC» (:root:root:root:root.estilo-sevilla). Inspirado en la identidad visual del club (2020): «inspirada en Sevilla,
+ * sus calles, sus monumentos, su cultura y su historia» → rojo, blanco y oro; cenefas de azulejo que enmarcan las calles;
+ * arcos góticos del Alcázar; composición de cartel de feria y letra con carácter clásico.
+ * Todo son dibujos propios (azulejo, cenefa, arcos): sin escudos ni imágenes oficiales. Se elige con 🎨 (RECURSOS/temas.js).
+ */
+:root:root:root:root.estilo-sevilla{
+  --rojo:#c8102e; --rojo2:#960a22; --oro:#c9a24a; --oro2:#f1d58a; --negro:#1a1414;
+  --bg:#f5f2ed; --card:#ffffff; --text:#1a1414; --muted:#5e5555; --faint:#857a7a; --line:#e4dcd4; --chip:#f1ebe4;
+  --accent:#c8102e; --ok:#0b8a4c; --warn:#a85f00; --ko:#c8102e; --info:#1f5fd6;
+  --glow:#c8102e; --tint:#1a1414; --velo:rgba(255,255,255,.88); --brillo:#fff; --rejilla:transparent;
+  --tit:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif; --disp:var(--tit);
+  --fx1:#c8102e; --fx2:#c9a24a; --fx3:#ffffff; --fx4:#960a22; --fx5:#0f9d58; --fx-nombre:"SEVILLA FC";
+  --cd:color-mix(in srgb,var(--c) 45%,#000);
+  --azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23c8102e'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23c9a24a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23c9a24a' stroke-width='1.6'/%3E%3C/svg%3E"); --azulejoB:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23f1d58a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23f1d58a' stroke-width='1.6'/%3E%3C/svg%3E"); --cenefa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Crect width='40' height='18' fill='%23c8102e'/%3E%3Crect width='40' height='2' fill='%23c9a24a'/%3E%3Crect y='16' width='40' height='2' fill='%23c9a24a'/%3E%3Cpath d='M20 4l5 5-5 5-5-5z' fill='%23fff'/%3E%3Ccircle cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='40' cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='9' r='1.4' fill='%23c9a24a'/%3E%3C/svg%3E"); --arcos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300' preserveAspectRatio='xMaxYMax meet'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M10 300V140A100 100 0 0 1 60.0 53.4A100 100 0 0 1 110 140V300'/%3E%3Cpath d='M130 300V140A100 100 0 0 1 180.0 53.4A100 100 0 0 1 230 140V300'/%3E%3Cpath d='M250 300V140A100 100 0 0 1 300.0 53.4A100 100 0 0 1 350 140V300'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M22 300V140A76 76 0 0 1 60.0 74.2A76 76 0 0 1 98 140V300'/%3E%3Cpath d='M142 300V140A76 76 0 0 1 180.0 74.2A76 76 0 0 1 218 140V300'/%3E%3Cpath d='M262 300V140A76 76 0 0 1 300.0 74.2A76 76 0 0 1 338 140V300'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='104' y='120' width='32' height='180' opacity='.0'/%3E%3C/g%3E%3C/svg%3E"); --orna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14' viewBox='0 0 160 14'%3E%3Cpath d='M0 7h66M94 7h66' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M80 1l6 6-6 6-6-6z' fill='%23c9a24a'/%3E%3Ccircle cx='70' cy='7' r='2' fill='%23c9a24a'/%3E%3Ccircle cx='90' cy='7' r='2' fill='%23c9a24a'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+:root:root:root:root.estilo-sevilla body{background:linear-gradient(rgba(245,242,237,.955),rgba(245,242,237,.955)),var(--azulejo) 0 0/64px 64px!important;color:var(--text)}
+:root:root:root:root.estilo-sevilla body::before{display:none!important}
+:root:root:root:root.estilo-sevilla #fondo-hud{opacity:.22}
+
+/* ---------- Cabecera: cartel rojo con marco de oro, arcada del Alcázar y cenefa de azulejo abajo ---------- */
+:root:root:root:root.estilo-sevilla .hero{position:relative;overflow:hidden;isolation:isolate;color:#fff!important;border-bottom:0!important;
+  --marco:linear-gradient(rgba(241,213,138,.6),rgba(241,213,138,.6));
+  background:var(--marco) 10px 10px/calc(100% - 20px) 1px no-repeat,var(--marco) 10px calc(100% - 28px)/calc(100% - 20px) 1px no-repeat,
+    var(--marco) 10px 10px/1px calc(100% - 38px) no-repeat,var(--marco) calc(100% - 10px) 10px/1px calc(100% - 38px) no-repeat,
+    radial-gradient(120% 140% at 15% 0%,#d8143a 0%,var(--rojo) 45%,var(--rojo2) 100%)!important;
+  box-shadow:none!important;padding-bottom:18px;
+  --text:#fff;--muted:rgba(255,255,255,.86);--faint:rgba(255,255,255,.68);--line:rgba(255,255,255,.3)}
+:root:root:root:root.estilo-sevilla .hero::before{content:""!important;position:absolute!important;inset:0 0 18px auto!important;width:min(52%,620px)!important;z-index:-1!important;
+  background:var(--arcos) right bottom/auto 92% no-repeat!important;opacity:.2!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;
+  transform:translateY(calc(var(--par,0px) * .18))!important;animation:none;filter:none!important}
+:root:root:root:root.estilo-sevilla .hero::after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;height:18px!important;
+  background:var(--cenefa) 0 0/40px 18px repeat-x!important;opacity:1!important;animation:none!important;transform:none!important;box-shadow:0 -1px 0 rgba(0,0,0,.15)}
+:root:root:root:root.estilo-sevilla .hero h1{font-family:var(--tit)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.04em!important;line-height:1;
+  font-size:clamp(34px,5.8vw,66px)!important;color:#fff!important;-webkit-text-fill-color:currentColor;background:none!important;filter:none!important;
+  text-shadow:0 3px 0 rgba(80,0,10,.35)!important;position:relative;display:inline-block;padding-bottom:22px}
+:root:root:root:root.estilo-sevilla .hero h1::after{content:"";position:absolute;left:0;bottom:0;height:14px;width:160px;background:var(--orna) 0 0/160px 14px no-repeat;transform-origin:left}
+:root:root:root:root.estilo-sevilla .hero p{color:rgba(255,255,255,.86)!important}
+:root:root:root:root.estilo-sevilla .clock{font-family:var(--tit)!important;font-weight:700!important;color:var(--oro2)!important;text-shadow:0 2px 0 rgba(80,0,10,.35)}
+
+/* Barra de arriba sobre el cartel: teclas con filo blanco; la activa, blanca con letra roja */
+:root:root:root:root.estilo-sevilla .switch a,:root:root:root:root.estilo-sevilla .switch .tema-btn,:root:root:root:root.estilo-sevilla .switch .est-btn,:root:root:root:root.estilo-sevilla .hlinks a,:root:root:root:root.estilo-sevilla .hlinks .st,:root:root:root:root.estilo-sevilla .switch summary{
+  background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:3px!important;
+  font-family:var(--tit);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+:root:root:root:root.estilo-sevilla .switch a:hover,:root:root:root:root.estilo-sevilla .hlinks a:hover,:root:root:root:root.estilo-sevilla .switch .tema-btn:hover{background:rgba(255,255,255,.22)!important;border-color:var(--oro2)!important;color:#fff!important}
+:root:root:root:root.estilo-sevilla .switch a.on,:root:root:root:root.estilo-sevilla .switch .home.on{background:#fff!important;border-color:#fff!important;color:var(--rojo)!important;box-shadow:inset 0 -3px 0 var(--oro)}
+:root:root:root:root.estilo-sevilla.leo-baja .switch{background:color-mix(in srgb,var(--rojo2) 94%,transparent)!important;box-shadow:0 10px 30px rgba(60,0,10,.3),inset 0 -2px 0 var(--oro)!important}
+
+/* Cifras de la cabecera: placas blancas con filo de oro */
+:root:root:root:root.estilo-sevilla .stat{background:#fff!important;border:0!important;border-radius:2px!important;backdrop-filter:none!important;
+  box-shadow:inset 0 3px 0 var(--oro),0 10px 24px rgba(60,0,10,.22)!important;--muted:#5e5555;--text:#1a1414}
+:root:root:root:root.estilo-sevilla .stat b{font-family:var(--tit)!important;font-weight:700!important;color:var(--rojo)!important;font-size:34px!important;text-shadow:none!important}
+:root:root:root:root.estilo-sevilla .stat span,:root:root:root:root.estilo-sevilla .stat small{color:#5e5555!important}
+
+/* ---------- Títulos: letra clásica, azulejo delante y filete de oro ---------- */
+:root:root:root:root.estilo-sevilla h2,:root:root:root:root.estilo-sevilla main>h2,:root:root:root:root.estilo-sevilla .unit-head h2,:root:root:root:root.estilo-sevilla .toca h2{font-family:var(--tit)!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+:root:root:root:root.estilo-sevilla main>h2,:root:root:root:root.estilo-sevilla .toca h2{color:var(--rojo)!important}
+:root:root:root:root.estilo-sevilla main>h2::before,:root:root:root:root.estilo-sevilla .toca h2::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;
+  background:var(--azulejo) center/36px 36px;box-shadow:0 0 0 1.5px var(--oro);border-radius:1px}
+:root:root:root:root.estilo-sevilla .sec h3,:root:root:root:root.estilo-sevilla .extra h3{font-family:var(--tit);text-transform:uppercase;letter-spacing:.06em;color:var(--negro);font-size:14px!important}
+
+/* ---------- Paneles y tarjetas: blancos, esquinas casi vivas, filete rojo y oro arriba ---------- */
+:root:root:root:root.estilo-sevilla .now,:root:root:root:root.estilo-sevilla .tc,:root:root:root:root.estilo-sevilla .card,:root:root:root:root.estilo-sevilla .exam,:root:root:root:root.estilo-sevilla .unit,:root:root:root:root.estilo-sevilla .ent-panel,:root:root:root:root.estilo-sevilla .mdl-panel,
+:root:root:root:root.estilo-sevilla .caja,:root:root:root:root.estilo-sevilla details.ud,:root:root:root:root.estilo-sevilla .bibp,:root:root:root:root.estilo-sevilla .item,:root:root:root:root.estilo-sevilla .next{
+  background:#fff!important;border-radius:3px!important;backdrop-filter:none!important;box-shadow:0 8px 22px rgba(60,20,20,.06)!important;border-color:var(--line)!important}
+:root:root:root:root.estilo-sevilla .card::before,:root:root:root:root.estilo-sevilla .tc::before{background:linear-gradient(var(--rojo) 0 3px,#fff 3px 4px,var(--oro) 4px 5px)!important;height:5px!important}
+:root:root:root:root.estilo-sevilla .unit,:root:root:root:root.estilo-sevilla .caja,:root:root:root:root.estilo-sevilla .now,:root:root:root:root.estilo-sevilla .exam{box-shadow:inset 0 3px 0 var(--rojo),0 8px 22px rgba(60,20,20,.06)!important}
+:root:root:root:root.estilo-sevilla .item{border-left:4px solid var(--s,var(--rojo))!important}
+:root:root:root:root.estilo-sevilla .item:hover{border-color:var(--oro)!important;border-left-color:var(--rojo)!important}
+:root:root:root:root.estilo-sevilla .unit-head::before{background:var(--rojo)!important;width:5px!important}
+:root:root:root:root.estilo-sevilla .card .top{background:linear-gradient(135deg,#fff 55%,rgba(201,162,74,.12))!important}
+:root:root:root:root.estilo-sevilla .card::after,:root:root:root:root.estilo-sevilla .tc::after{--b:var(--rojo)}
+:root:root:root:root.estilo-sevilla .next{border-left:5px solid var(--rojo)!important}
+:root:root:root:root.estilo-sevilla .next-when,:root:root:root:root.estilo-sevilla .next .tag{color:var(--rojo)!important}
+
+/* ---------- Botones: rojos con letra clásica; el foco, de oro ---------- */
+:root:root:root:root.estilo-sevilla .btn,:root:root:root:root.estilo-sevilla .qa,:root:root:root:root.estilo-sevilla .tc-b a,:root:root:root:root.estilo-sevilla .tc-b button{border-radius:3px!important;font-weight:700;letter-spacing:.02em}
+:root:root:root:root.estilo-sevilla .btn.primary,:root:root:root:root.estilo-sevilla .qa.main,:root:root:root:root.estilo-sevilla .tc:first-child .tc-b a,:root:root:root:root.estilo-sevilla .tc:first-child .tc-b button,:root:root:root:root.estilo-sevilla .btn.exam,:root:root:root:root.estilo-sevilla .botones button:not(.sec),
+:root:root:root:root.estilo-sevilla .srv button,:root:root:root:root.estilo-sevilla .caso-h button,:root:root:root:root.estilo-sevilla .barra-p .pri,:root:root:root:root.estilo-sevilla button.primary{
+  background:var(--rojo)!important;border-color:var(--rojo)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(150,10,34,.7),inset 0 -2px 0 rgba(0,0,0,.15)!important}
+:root:root:root:root.estilo-sevilla .btn:hover,:root:root:root:root.estilo-sevilla .qa:hover{border-color:var(--rojo)!important;color:var(--rojo)}
+:root:root:root:root.estilo-sevilla .btn.primary:hover{color:#fff!important;background:var(--rojo2)!important}
+:root:root:root:root.estilo-sevilla :focus-visible{outline:2px solid var(--oro)!important;outline-offset:2px}
+
+/* ---------- Pestañas, barras y selección ---------- */
+:root:root:root:root.estilo-sevilla nav.tabs{background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--line)}
+:root:root:root:root.estilo-sevilla nav.tabs a{font-family:var(--tit);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+:root:root:root:root.estilo-sevilla nav.tabs a.on{box-shadow:inset 0 -3px 0 var(--rojo),inset 0 -5px 0 var(--oro)!important;color:var(--rojo)!important}
+:root:root:root:root.estilo-sevilla .track .fill,:root:root:root:root.estilo-sevilla .track i{background:var(--rojo)!important}
+:root:root:root:root.estilo-sevilla .seg{border-radius:3px!important}
+:root:root:root:root.estilo-sevilla .seg.live{border-color:var(--rojo)!important;box-shadow:0 0 0 2px var(--oro)!important}
+:root:root:root:root.estilo-sevilla ::selection{background:rgba(201,162,74,.35)}
+
+/* ================= 🌙 Sevilla de noche (modo oscuro): negro, rojo y oro ================= */
+:root:root:root:root.estilo-sevilla[data-theme="dark"]{
+  --bg:#100b0c; --card:#1b1415; --text:#f5efe8; --muted:#bdb0aa; --faint:#8f8380; --line:#33282a; --chip:#251d1e;
+  --accent:#ff3b55; --ok:#2fd486; --warn:#ffb347; --ko:#ff4a5f; --info:#6ea8ff;
+  --glow:#ff3b55; --tint:#f5efe8; --velo:rgba(16,11,12,.88); --brillo:rgba(255,255,255,.06); --negro:#f5efe8;
+  --cd:color-mix(in srgb,var(--c) 55%,#fff);
+  color-scheme:dark;
+}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] body{background:linear-gradient(rgba(16,11,12,.965),rgba(16,11,12,.965)),var(--azulejo) 0 0/64px 64px!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero{background:var(--marco) 10px 10px/calc(100% - 20px) 1px no-repeat,var(--marco) 10px calc(100% - 28px)/calc(100% - 20px) 1px no-repeat,var(--marco) 10px 10px/1px calc(100% - 38px) no-repeat,var(--marco) calc(100% - 10px) 10px/1px calc(100% - 38px) no-repeat,radial-gradient(120% 140% at 15% 0%,#5a0716 0%,#2a070d 55%,#120607 100%)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero::before{opacity:.16!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .stat{background:#1b1415!important;--muted:#bdb0aa;--text:#f5efe8;box-shadow:inset 0 3px 0 var(--oro),0 10px 24px rgba(0,0,0,.45)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .stat b{color:#ff3b55!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .stat span,:root:root:root:root.estilo-sevilla[data-theme="dark"] .stat small{color:#bdb0aa!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] main>h2,:root:root:root:root.estilo-sevilla[data-theme="dark"] .toca h2{color:#ff3b55!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .now,:root:root:root:root.estilo-sevilla[data-theme="dark"] .tc,:root:root:root:root.estilo-sevilla[data-theme="dark"] .card,:root:root:root:root.estilo-sevilla[data-theme="dark"] .exam,:root:root:root:root.estilo-sevilla[data-theme="dark"] .unit,
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .ent-panel,:root:root:root:root.estilo-sevilla[data-theme="dark"] .mdl-panel,:root:root:root:root.estilo-sevilla[data-theme="dark"] .caja,:root:root:root:root.estilo-sevilla[data-theme="dark"] details.ud,
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .bibp,:root:root:root:root.estilo-sevilla[data-theme="dark"] .item,:root:root:root:root.estilo-sevilla[data-theme="dark"] .next{background:#1b1415!important;border-color:#33282a!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .unit,:root:root:root:root.estilo-sevilla[data-theme="dark"] .caja,:root:root:root:root.estilo-sevilla[data-theme="dark"] .now,:root:root:root:root.estilo-sevilla[data-theme="dark"] .exam{box-shadow:inset 0 3px 0 var(--rojo),0 8px 24px rgba(0,0,0,.35)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .card::before,:root:root:root:root.estilo-sevilla[data-theme="dark"] .tc::before{background:linear-gradient(var(--rojo) 0 3px,#1b1415 3px 4px,var(--oro) 4px 5px)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .item{border-left-color:var(--s,var(--rojo))!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .card .top{background:linear-gradient(135deg,#1b1415 55%,rgba(201,162,74,.14))!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .next-when,:root:root:root:root.estilo-sevilla[data-theme="dark"] .next .tag{color:#ff3b55!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] nav.tabs{background:rgba(16,11,12,.94)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] nav.tabs a.on{color:#ff3b55!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"].leo-baja .switch{background:rgba(42,7,13,.94)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .btn:hover,:root:root:root:root.estilo-sevilla[data-theme="dark"] .qa:hover{color:#ff3b55}
+:root:root:root:root.estilo-sevilla .switch .asigs{background:rgba(80,0,12,.22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .switch .asigs{background:rgba(0,0,0,.3)!important}
+/* Controles blancos dentro de la cabecera roja (filtros, «Día sin clase», barra de Probar…): vuelven a letra oscura */
+:root:root:root:root.estilo-sevilla .hero :is(.filtros,.offrow,.barra-p,.offbtn,.chips,form){--text:#1a1414;--muted:#5e5555;--faint:#857a7a;--line:#e4dcd4}
+:root:root:root:root.estilo-sevilla .hero :is(.filtros,.barra-p) a:not(.on):not(.pri),:root:root:root:root.estilo-sevilla .hero .offbtn summary,:root:root:root:root.estilo-sevilla .hero .offbtn :is(label,legend,span){color:#1a1414}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero :is(.filtros,.offrow,.barra-p,.offbtn,.chips,form){--text:#f5efe8;--muted:#bdb0aa;--faint:#8f8380;--line:#33282a}
+:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero :is(.filtros,.barra-p) a:not(.on):not(.pri),:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero .offbtn summary,:root:root:root:root.estilo-sevilla[data-theme="dark"] .hero .offbtn :is(label,legend,span){color:#f5efe8}
+</style></head>
+<body>
+<header class="hero" style="--c2:#25345a">
+  <div class="wrap">
+    <nav class="switch" aria-label="Navegación" data-pagina="ANIM"><a href="menu.html" title="Menú principal: 2º DAW o Forja Gym">☰ Apps</a><a class="home" href="index.html" title="La portada: lo que te toca hoy">🏠 Inicio</a><span class="asigs" aria-label="Asignaturas"><a href="dwes.html" title="Desarrollo web en entorno servidor" data-k="DWES" data-c="#d9d2a6">DWES</a><a href="dwec.html" title="Desarrollo web en entorno cliente" data-k="DWEC" data-c="#cbc5e6">DWEC</a><a href="diw.html" title="Diseño de interfaces web" data-k="DIW" data-c="#a9dbe6">DIW</a><a href="ctop.html" title="Python (optativa)" data-k="CTOP" data-c="#a39a5a">CTOP</a><a href="daweb.html" title="Despliegue de aplicaciones web" data-k="DAWEB" data-c="#d9692c">DAWEB</a><a href="pi.html" title="Proyecto intermodular" data-k="PI" data-c="#e8a2a6">PI</a></span><span class="sp"></span><details class="menu"><summary class="">📚 Estudiar <i aria-hidden="true">▾</i></summary><div class="mp"><a class="tile" href="agenda.html"><span class="ti">📅</span><b>Agenda</b><small>Qué toca cada día: tareas, entregas y exámenes</small></a><a class="tile" href="plan.html"><span class="ti">📋</span><b>¿Me da tiempo?</b><small>Reparte lo pendiente en tus horas libres</small></a><a class="tile" href="#" data-demo="accion"><span class="ti">🎯</span><b>Repasar un examen</b><small>Todo lo que entra en cada examen, en una página</small></a><a class="tile" href="tarjetas.html"><span class="ti">🃏</span><b>Tarjetas</b><small>Preguntas cortas que vuelven justo antes de olvidarlas</small></a><a class="tile" href="apuntes.html"><span class="ti">📝</span><b>Mis apuntes</b><small>Tu nota de cada unidad</small></a><a class="tile" href="biblioteca.html"><span class="ti">📚</span><b>Biblioteca</b><small>Apuntes, actividades, exámenes, simulacros, ZIP… de cada unidad</small></a><a class="tile" href="#" data-demo="accion"><span class="ti">📁</span><b>Carpeta</b><small>Los archivos del curso, como en el explorador</small></a></div></details><details class="menu"><summary class="">📈 Mi progreso <i aria-hidden="true">▾</i></summary><div class="mp"><a class="tile" href="#" data-demo="privado"><span class="ti">🎓</span><b>Notas</b><small>Tu media y lo que necesitas sacar</small></a><a class="tile" href="#" data-demo="privado"><span class="ti">📉</span><b>Faltas</b><small>Cuántas llevas y cuántas te quedan</small></a><a class="tile" href="semana.html"><span class="ti">📊</span><b>Mi semana</b><small>Lo hecho, lo que viene, constancia y logros</small></a></div></details><details class="menu"><summary class="">🛠 Herramientas <i aria-hidden="true">▾</i></summary><div class="mp"><a class="tile" href="#" data-demo="vscode" data-ws title="Abre VS Code con todas las carpetas de todas las asignaturas"><span class="ti">🧩</span><b>VS Code</b><small>Abre todas tus carpetas del curso</small></a><button type="button" class="tile solo-app" data-git hidden><span class="ti">⇅<i class="git-dot"></i></span><b>GitHub</b><small>Pasar tus cambios entre casa y clase</small></button><button type="button" class="tile solo-app" data-mini hidden><span class="ti">🪟</span><b>Botón de la barra</b><small>Ponerlo o quitarlo de la barra de Windows</small></button><button type="button" class="tile solo-app" data-voz hidden><span class="ti">🎙</span><b>Voz</b><small>Pregúntale: «qué me toca» (Alt+V)</small></button><a class="tile" href="#" data-demo="accion"><span class="ti">📱</span><b>Al móvil</b><small>Exámenes y entregas en tu calendario</small></a><button type="button" class="tile" data-efectos><span class="ti">✨</span><b>Animaciones</b><small>Completas o sobrias (más rápido)</small></button><a class="tile on" aria-current="page" href="animaciones.html"><span class="ti">🎬</span><b>Ver las animaciones</b><small>Todas las animaciones de la app, para probarlas</small></a></div></details><button type="button" class="tema-btn buscar-btn" data-buscar title="Buscar cualquier cosa (Ctrl+K)" aria-label="Buscar">🔍 <span>Buscar</span></button><button type="button" class="tema-btn" data-ayuda title="Qué es esta página y cómo se usa" aria-label="Ayuda">❓ <span>Ayuda</span></button><button type="button" class="tema-btn" data-tema title="Modo claro / oscuro" aria-label="Modo claro u oscuro">🌓</button></nav>    <h1>🎬 Las animaciones de la app</h1>
+    <p>Cada cosa que haces en 2º DAW tiene su animación. Aquí puedes verlas todas: pulsa <b>▶ Ver</b> en cualquiera.</p>
+    <p class="aviso-s" id="sobrio" hidden>Ahora tienes las animaciones en modo <b>sobrio</b> y no se mueve nada. Cámbialo en 🛠 Herramientas → ✨ Animaciones.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid-fx" id="grid"></div>
+</main>
+<canvas id="fondo-hud" aria-hidden="true"></canvas>
+<script src="assets/hud.js?v=1796120584"></script>
+<script src="assets/iconos.js?v=1796120584"></script>
+<script src="assets/fx.js?v=1796120584"></script>
+<script src="assets/temas.js?v=1796120584"></script>
+<style>
+#fondo-hud{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+.vsc-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:99;background:#1b2232;color:#fff;padding:10px 16px;border-radius:12px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.25s;pointer-events:none;max-width:92vw}
+.vsc-toast.on{opacity:1;transform:translate(-50%,0)}
+.pal{position:fixed;inset:0;z-index:120;background:rgba(10,14,24,.45);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 0;animation:palF .15s ease}
+@keyframes palF{from{opacity:0}}
+.pal-box{width:min(640px,100%);background:var(--card,#fff);color:var(--text,#1b2232);border:1px solid var(--line,#ccd);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;animation:palB .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes palB{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.pal-box input{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line,#ccd);background:transparent;color:inherit;font:16px/1.4 system-ui,sans-serif;padding:15px 18px;outline:0}
+.pal-list{max-height:min(52vh,430px);overflow:auto;padding:6px}
+.pal-it{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;cursor:pointer;font:14px/1.35 system-ui,sans-serif}
+.pal-it.on{background:var(--chip,#eef)}
+.pal-it b{flex:none;min-width:52px;font-size:11.5px;font-weight:800;color:var(--muted,#667)}
+.pal-it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-it small{flex:none;font-size:12px;color:var(--faint,#99a)}
+.pal-foot{padding:8px 14px;border-top:1px solid var(--line,#ccd);font:12px system-ui,sans-serif;color:var(--muted,#667)}
+.pal-vacio{padding:18px;text-align:center;color:var(--muted,#667);font:14px system-ui,sans-serif}
+.vsc-new{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px dashed var(--line,#ccd);border-radius:12px;background:var(--card,#fff);font-size:13.5px}
+.vsc-new .vsc-where{display:flex;gap:6px;align-items:baseline;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vsc-new .vsc-where small{color:var(--muted,#667);overflow:hidden;text-overflow:ellipsis}
+.vsc-new input[type=text]{flex:1;min-width:180px;border:1px solid var(--line,#ccd);background:var(--bg,#fff);color:inherit;border-radius:8px;padding:6px 10px;font:inherit;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.vsc-new button{border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;background:var(--cd,var(--accent,#4f46e5));color:#fff;cursor:pointer}
+.vsc-new .vsc-msg{flex-basis:100%;font-size:12.5px;color:var(--muted,#667)}
+.vsc-new .vsc-msg:empty{display:none}
+.vsc-new.flash{outline:2px solid var(--cd,var(--accent,#4f46e5))}
+.en-examen .is-sol{display:none!important}
+.exbar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:8px 14px;background:#b91c1c;color:#fff;font:600 14px/1.3 system-ui,sans-serif}
+.exbar b{font-variant-numeric:tabular-nums;font-size:16px}
+.exbar a{color:#fff;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;text-decoration:none}
+.exbar.tarde{background:#7c2d12}
+.tema-flot{position:fixed;left:14px;bottom:14px;z-index:90;width:40px;height:40px;border-radius:50%;border:1px solid var(--line,#ccd);background:var(--card,#fff);font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+</style>
+<script>
+(function () {
+  const WS = "vscode://file/C:/xampp/htdocs/2DAW.code-workspace";
+  const KEY = 'vsc-ws-abierto';
+  const yaAbierto = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const marcar = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+  let t;
+  function toast(msg) {
+    let el = document.querySelector('.vsc-toast');
+    if (!el) { el = document.createElement('div'); el.className = 'vsc-toast'; document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), 3500);
+  }
+  // Dentro de la app de escritorio, los vscode:// los abre Windows (la app los pasa); en el navegador, el navegador
+  const enApp = () => !!(window.pywebview && window.pywebview.api && window.pywebview.api.abrir);
+  // Al abrir la app, la conexión con Python tarda un momento: se espera (hasta 5 s) antes de decir que no estás en la app
+  const apiLista = () => enApp() ? Promise.resolve(true) : new Promise(res => {
+    const t = setTimeout(() => res(enApp()), 5000);
+    window.addEventListener('pywebviewready', () => { clearTimeout(t); res(enApp()); }, {once: true});
+  });
+  const ir = u => { if (enApp()) window.pywebview.api.abrir(u); else location.href = u; };
+  // Abre un archivo en VS Code; la primera vez abre antes el área de trabajo con todo 2º DAW
+  function abrir(url) {
+    if (yaAbierto()) { ir(url); return; }
+    marcar();
+    toast('Abriendo VS Code con todas las carpetas de 2º DAW…');
+    ir(WS);
+    setTimeout(() => { ir(url); }, 2500);
+  }
+  window.vscAbrir = abrir;
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[href^="vscode:"]');
+    if (!a) return;
+    if (a.hasAttribute('data-ws')) { marcar(); toast('Abriendo VS Code con todas las carpetas de 2º DAW…'); if (enApp()) { ev.preventDefault(); ir(a.href); } return; }
+    ev.preventDefault();
+    abrir(a.href);
+  });
+  // Modo claro / oscuro (se guarda en este navegador o en la app)
+  const temaActual = () => document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function pintarTema() {
+    const osc = temaActual() === 'dark';
+    document.querySelectorAll('[data-tema]').forEach(b => { b.textContent = osc ? '☀️' : '🌙'; b.title = osc ? 'Pasar a modo claro' : 'Pasar a modo oscuro'; b.setAttribute('aria-label', b.title); });
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-tema]');
+    if (!b) return;
+    const nuevo = temaActual() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nuevo);
+    // Cada estilo (J.A.R.V.I.S., GTA, Sevilla) guarda su propio modo
+    if (window.ESTILO && ESTILO.guardarModo) ESTILO.guardarModo(ESTILO.actual(), nuevo);
+    else { try { localStorage.setItem('tema', nuevo); } catch (e) {} }
+    pintarTema();
+  });
+  if (!document.querySelector('[data-tema]')) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tema-flot'; b.setAttribute('data-tema', '');
+    document.body.appendChild(b);
+  }
+  addEventListener('modo', pintarTema);
+  pintarTema();
+  // 🔁 Se actualiza sola: si cambia la web (una mejora nueva), la página se recarga sin perder dónde estabas
+  (function () {
+    const pagina = location.pathname === '/' ? '/index.php' : location.pathname;
+    let base = null;
+    try { const y = sessionStorage.getItem('scroll:' + location.href); if (y) { sessionStorage.removeItem('scroll:' + location.href); requestAnimationFrame(() => scrollTo(0, +y)); } } catch (e) {}
+    try { if (sessionStorage.getItem('recien-actualizada')) { sessionStorage.removeItem('recien-actualizada'); setTimeout(() => toast('🔁 J.A.R.V.I.S.: app actualizada a la última versión'), 600); } } catch (e) {}
+    const ocupado = () => { const a = document.activeElement; return a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.value; };
+    async function mirar() {
+      if (document.hidden) return;
+      try {
+        const j = await (await fetch('/RECURSOS/version.php?p=' + encodeURIComponent(pagina), {cache: 'no-store'})).json();
+        if (base === null) { base = j.v; return; }
+        if (j.v > base && !ocupado() && !document.querySelector('.sx, .fx-cuenta, dialog[open]')) {
+          try { sessionStorage.setItem('scroll:' + location.href, String(scrollY)); sessionStorage.setItem('recien-actualizada', '1'); } catch (e) {}
+          location.reload();
+        }
+      } catch (e) {}
+    }
+    mirar(); setInterval(mirar, 4000);
+  })();
+  // 🟢 Moodle siempre conectado: un puntito en el botón «🔄 Moodle» (verde = conectado, rojo = pide entrar)
+  apiLista().then(ok => {
+    if (!ok || !window.pywebview.api.moodle_estado) return;
+    const pinta = () => window.pywebview.api.moodle_estado().then(e => {
+      document.querySelectorAll('[data-moodle-sync]').forEach(b => {
+        b.dataset.conectado = e.conectado === true ? 'si' : e.conectado === false ? 'no' : '';
+        if (e.conectado === true) b.title = 'Moodle conectado (comprobado a las ' + e.hora + '). Pulsa para traer lo nuevo.';
+        if (e.conectado === false) b.title = 'Moodle te pide entrar otra vez: pulsa y entra con tu usuario de PASEN';
+      });
+    }).catch(() => {});
+    pinta(); setInterval(pinta, 60000);
+  });
+  // Botón «🔄 Moodle»: solo funciona dentro de la app de escritorio
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-moodle-sync]');
+    if (!b) return;
+    ev.preventDefault();
+    if (!(await apiLista())) {
+      toast('La sincronización con Moodle va desde la app «2º DAW» del escritorio (el acceso directo con el birrete).');
+      return;
+    }
+    const api = window.pywebview.api;
+    const hx = window.HUD && HUD.sincro('moodle');
+    if (hx) hx.botones([['Ver la ventana de Moodle', () => api.ver_moodle()]]);
+    if (hx) hx.linea('Iniciando enlace con educacionadistancia.juntadeandalucia.es');
+    await api.sincronizar();
+    let vistas = 0;
+    const t = setInterval(async () => {
+      const p = await api.progreso();
+      const log = p.log || [];
+      if (hx) { log.slice(vistas).forEach(l => hx.linea(l, /error|no he podido|falla/i.test(l) ? 'ko' : (/✓|listo|hecho|descargad/i.test(l) ? 'ok' : ''))); vistas = log.length; }
+      if (!p.corriendo && p.fin) {
+        clearInterval(t);
+        const ir = () => { location.href = 'index.html?sync=1#novedades'; };
+        if (!hx) { ir(); return; }
+        hx.fin(!!p.ok, p.ok ? 'Moodle al día. Abriendo las novedades…' : 'La sincronización no ha terminado bien. Mira el registro o abre la ventana de Moodle.',
+          p.ok ? [['Ver lo nuevo', ir, true]] : [['Ver la ventana de Moodle', () => api.ver_moodle(), true]]);
+        if (p.ok) setTimeout(ir, 2600);
+      }
+    }, 800);
+  });
+  // 📤 Entregar: la app prepara el archivo (o un zip) y abre la entrega en Moodle. El «Enviar» lo pulsas tú.
+  function aviso(titulo, texto, botones) {
+    const m = document.createElement('div'); m.className = 'mdl-modal';
+    m.innerHTML = '<div class="mdl-box" role="dialog"><h3></h3><div class="mdl-log" style="min-height:0"></div><div class="row2"></div></div>';
+    m.querySelector('h3').textContent = titulo; m.querySelector('.mdl-log').textContent = texto;
+    const fila = m.querySelector('.row2');
+    (botones || []).concat([['Cerrar', () => m.remove()]]).forEach(([t, f], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (i === 0 && botones && botones.length) b.className = 'pri'; b.onclick = f; fila.appendChild(b); });
+    m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+    document.body.appendChild(m);
+    return m;
+  }
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-entregar]');
+    if (!b) return;
+    ev.preventDefault();
+    if (!(await apiLista())) { toast('📤 Entregar va desde la app «2º DAW» del escritorio.'); return; }
+    const txt = b.textContent; b.disabled = true; b.textContent = '⏳ Preparando…';
+    try {
+      const r = await window.pywebview.api.preparar_entrega(b.dataset.entregar);
+      aviso(r.ok ? '📤 Entrega preparada' : '⚠️ No he podido prepararla', r.msg || '', r.ok ? [['Ver Moodle', () => window.pywebview.api.ver_moodle()]] : []);
+    } catch (e) { aviso('⚠️ Error', String(e && e.message || e)); }
+    b.disabled = false; b.textContent = txt;
+  });
+  // 🔄 Traer de iPasen (página Faltas): la app abre iPasen, entras tú y lee tus faltas
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-ipasen-sync]');
+    if (!b) return;
+    ev.preventDefault();
+    if (!(await apiLista()) || !window.pywebview.api.faltas_ipasen) { toast('«Traer de iPasen» va desde la app «2º DAW» del escritorio.'); return; }
+    const txt = b.textContent; b.disabled = true; b.textContent = '⏳ Leyendo iPasen…';
+    const hx = window.HUD && HUD.sincro('ipasen');
+    if (hx) { hx.linea('Abriendo iPasen en su ventana'); hx.linea('Si te pide entrar, inicia sesión tú en la ventana de iPasen: sigo yo solo'); }
+    else toast('Si se abre la ventana de iPasen, entra con tu usuario de PASEN: sigo yo solo.');
+    try {
+      const r = await window.pywebview.api.faltas_ipasen();
+      if (r.ok) {
+        if (hx) {
+          hx.linea('Sesión verificada · leyendo «Faltas de asistencia»', 'ok');
+          hx.linea(r.n + ' registros leídos', 'ok');
+          (r.cambios.length ? r.cambios : ['Sin cambios desde la última vez']).forEach(c => hx.linea(c));
+          hx.fin(true, r.n + ' registros leídos · ' + (r.cambios.length ? r.cambios.length + ' cambios' : 'nada nuevo'), [['Ver mis faltas', () => location.reload(), true]]);
+        } else aviso('✅ Faltas copiadas de iPasen', r.n + ' registros leídos.\n' + (r.cambios.length ? 'Cambios: ' + r.cambios.join(' · ') : 'No había nada nuevo.'), [['Ver', () => location.reload()]]);
+      } else {
+        if (hx) { hx.linea(r.msg || 'No he podido leer iPasen', 'ko'); hx.fin(false, r.msg || 'No he podido leer iPasen'); }
+        else aviso('⚠️ No he podido leer iPasen', r.msg || '');
+      }
+    } catch (e) { if (hx) { hx.linea(String(e && e.message || e), 'ko'); hx.fin(false, String(e && e.message || e)); } else aviso('⚠️ Error', String(e && e.message || e)); }
+    b.disabled = false; b.textContent = txt;
+  });
+  // Enlaces externos (Meet…): dentro de la app se abren en tu navegador
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-externo]');
+    if (!a || !enApp()) return;
+    ev.preventDefault();
+    window.pywebview.api.abrir(a.href);
+  });
+  // ---------- Dinamismo ----------
+  // Al pulsar un botón que guarda (marcar hecho, día sin clase…), la página vuelve al mismo sitio en vez de saltar arriba
+  document.addEventListener('submit', ev => {
+    const f = ev.target;
+    if (ev.defaultPrevented || (f.getAttribute('method') || '').toLowerCase() !== 'post') return;
+    try { sessionStorage.setItem('volver', JSON.stringify({y: scrollY, t: Date.now(), p: location.pathname})); } catch (e) {}
+  });
+  try {
+    const v = JSON.parse(sessionStorage.getItem('volver') || 'null');
+    sessionStorage.removeItem('volver');
+    if (v && Date.now() - v.t < 8000) window.__volvio = true;   // vuelves de guardar algo: sin animación de entrada
+    if (v && Date.now() - v.t < 8000 && v.p === location.pathname) {
+      const html = document.documentElement;
+      html.style.scrollBehavior = 'auto';
+      scrollTo(0, v.y);
+      const fijar = () => scrollTo(0, v.y);   // el navegador intenta saltar al #ancla al terminar de cargar: se vuelve a poner
+      requestAnimationFrame(fijar);
+      window.addEventListener('load', () => { fijar(); setTimeout(() => { fijar(); html.style.scrollBehavior = ''; }, 60); });
+      const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && el.querySelector('.btn.marked') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.classList.add('hecho-fx');
+        el.insertAdjacentHTML('beforeend', '<svg class="hecho-ok" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" pathLength="100"/><path d="M10 17.5l4.5 4.5 9.5-10" pathLength="100"/></svg>');
+        setTimeout(() => { el.classList.remove('hecho-fx'); const k = el.querySelector('.hecho-ok'); if (k) k.remove(); }, 2200);
+      } else if (el) el.classList.add('flash');
+    }
+  } catch (e) {}
+  // Cuentas atrás vivas: lo que cierra o empieza en menos de 48 h se ve como «en 3 h 20 min»
+  function cuentas() {
+    document.querySelectorAll('[data-until]').forEach(el => {
+      const ms = new Date(el.dataset.until) - Date.now();
+      if (!(ms > 0) || ms > 48 * 3600000) return;
+      const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+      el.textContent = (el.dataset.pre || '') + ' en ' + (h >= 24 ? '1 día y ' + (h - 24) + ' h' : (h ? h + ' h ' : '') + m + ' min');
+      if (h < 24) el.classList.add('urg');
+    });
+  }
+  cuentas();
+  setInterval(cuentas, 30000);
+
+  // ---------- HUD ----------
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Arranque: la primera vez que abres Inicio en la sesión (cualquier tecla o clic lo salta)
+  (function () {
+    const h1 = document.querySelector('[data-teclear]');
+    let ya = true, desdeMenu = false;
+    try { ya = !!sessionStorage.getItem('arranque'); sessionStorage.setItem('arranque', '1'); desdeMenu = !!sessionStorage.getItem('entrarDaw'); sessionStorage.removeItem('entrarDaw'); } catch (e) {}
+    if (!h1 || (ya && !desdeMenu) || quieto || document.documentElement.classList.contains('sobrio')) return;
+    if (desdeMenu && window.HUD) {
+      const asigs = [...document.querySelectorAll('.switch a[data-k]')].map(a => ({k: a.dataset.k, c: a.dataset.c}));
+      document.documentElement.classList.add('esperando');
+      HUD.hiperespacio(asigs).then(() => { document.documentElement.classList.remove('esperando'); arrancar(); });
+      return;
+    }
+    arrancar();
+    function arrancar() {
+    const html = document.documentElement;
+    html.classList.add('arranque');
+    const texto = h1.textContent, letras = Array.from(texto);
+    const cifras = [...document.querySelectorAll('.stats .stat b')].map(b => ({b, t: b.textContent}));
+    let fin = false, n = 0;
+    const acabar = () => {
+      if (fin) return; fin = true;
+      h1.textContent = texto; h1.classList.remove('teclea');
+      cifras.forEach(c => c.b.textContent = c.t);
+      setTimeout(() => html.classList.remove('arranque'), 1300);
+      removeEventListener('keydown', acabar, true); removeEventListener('pointerdown', acabar, true);
+    };
+    addEventListener('keydown', acabar, true); addEventListener('pointerdown', acabar, true);
+    if (window.HUD) HUD.descifrar(h1, texto, 1000); else h1.textContent = texto;
+    const t0 = performance.now(), dur = 950;
+    (function contar(t) {
+      if (fin) return;
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      cifras.forEach(c => c.b.textContent = c.t.replace(/\d+/g, d => String(Math.round(+d * e))));
+      if (k < 1) requestAnimationFrame(contar); else acabar();
+    })(t0);
+    }
+  })();
+
+  // Entrada a una asignatura o a Faltas (no al recargar ni al volver de guardar algo)
+  (function () {
+    const html = document.documentElement;
+    if (quieto || html.classList.contains('sobrio') || window.__volvio) return;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return;
+    let misma = false;
+    try { const r = new URL(document.referrer); misma = r.pathname === location.pathname && (r.searchParams.get('a') || '') === (new URLSearchParams(location.search).get('a') || ''); } catch (e) {}
+    if (misma) return;
+    const contar = (els, dur) => {
+      const xs = [...els].map(b => ({b, t: b.textContent})), t0 = performance.now();
+      (function paso(t) {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        xs.forEach(x => x.b.textContent = x.t.replace(/\d+/g, d => String(Math.round(+d * e))));
+        if (k < 1) requestAnimationFrame(paso);
+      })(t0);
+    };
+    if (document.querySelector('.hero .marca')) {   // asignatura o DWES
+      html.classList.add('entra-asig');
+      const h1 = document.querySelector('.hero h1');
+      if (h1 && window.HUD) HUD.descifrar(h1, h1.textContent, 650);
+      contar(document.querySelectorAll('.hero .stats .stat b'), 800);
+      setTimeout(() => html.classList.remove('entra-asig'), 1600);
+    } else if (location.pathname === '/faltas.php') {
+      html.classList.add('entra-faltas');
+      contar(document.querySelectorAll('.hero .stats .stat b, .fc .big b'), 1000);
+      setTimeout(() => html.classList.remove('entra-faltas'), 2200);
+    }
+  })();
+  // Las tarjetas se inclinan un poco hacia el ratón
+  // Fondo vivo de partículas (con el color de la página)
+  if (window.HUD && !document.documentElement.classList.contains('sobrio')) HUD.particulas(document.getElementById('fondo-hud'));
+  // ✨ Efectos completos / sobrios
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-efectos]'); if (!b) return;
+    let s = false; try { s = localStorage.getItem('efectos') === 'sobrio'; localStorage.setItem('efectos', s ? 'completos' : 'sobrio'); } catch (e) {}
+    location.reload();
+  });
+  document.querySelectorAll('[data-efectos]').forEach(b => {
+    const s = document.documentElement.classList.contains('sobrio');
+    b.style.opacity = s ? '.55' : ''; b.title = s ? 'Efectos sobrios (pulsa para completos)' : 'Efectos completos (pulsa para sobrios)';
+  });
+  if (!quieto && !document.documentElement.classList.contains('sobrio') && matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', ev => {
+      const c = ev.target.closest && ev.target.closest('.card, .tc');
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      c.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+    });
+    document.addEventListener('pointerout', ev => {
+      const c = ev.target.closest && ev.target.closest('.card, .tc');
+      if (c && !c.contains(ev.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
+    });
+  }
+  // ---------- Buscador (Ctrl+K o «/») ----------
+  const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let pal = null, indice = null, res = [], sel = 0;
+  function cerrarPal() { if (pal) { pal.remove(); pal = null; } }
+  function irA(it) {
+    cerrarPal();
+    if (!it) return;
+    if (/^https?:/.test(it.u)) { if (enApp()) window.pywebview.api.abrir(it.u); else window.open(it.u, '_blank'); return; }
+    location.href = it.u;
+  }
+  function pintarPal() {
+    const q = norm(pal.querySelector('input').value).split(/\s+/).filter(Boolean);
+    const lista = pal.querySelector('.pal-list');
+    res = (indice || []).map(it => {
+      const txt = it.n || (it.n = norm(it.t + ' ' + it.s + ' ' + it.k));
+      if (!q.every(p => txt.includes(p))) return null;
+      return {it, p: (q.length && norm(it.t).startsWith(q[0]) ? 0 : 1) + (it.o || 0)};
+    }).filter(Boolean).sort((a, b) => a.p - b.p).slice(0, 12).map(x => x.it);
+    sel = Math.min(sel, Math.max(0, res.length - 1));
+    lista.textContent = '';
+    if (!indice) { lista.innerHTML = '<div class="pal-vacio">Cargando…</div>'; return; }
+    if (!res.length) { lista.innerHTML = '<div class="pal-vacio">No encuentro nada con eso.</div>'; return; }
+    res.forEach((it, i) => {
+      const d = document.createElement('div'); d.className = 'pal-it' + (i === sel ? ' on' : ''); d.style.setProperty('--i', i);
+      const b = document.createElement('b'); b.textContent = it.s;
+      const sp = document.createElement('span'); sp.textContent = it.t;
+      const sm = document.createElement('small'); sm.textContent = it.k;
+      d.append(b, sp, sm);
+      d.addEventListener('click', () => irA(it));
+      d.addEventListener('mousemove', () => { if (sel !== i) { sel = i; lista.querySelectorAll('.pal-it').forEach((x, j) => x.classList.toggle('on', j === i)); } });
+      lista.appendChild(d);
+    });
+    const on = lista.querySelector('.on'); if (on) on.scrollIntoView({block: 'nearest'});
+  }
+  async function abrirPal() {
+    if (pal) { cerrarPal(); return; }
+    pal = document.createElement('div'); pal.className = 'pal';
+    pal.innerHTML = '<div class="pal-box"><input type="text" placeholder="Busca un ejercicio, una entrega, un examen o una página…" autocomplete="off" spellcheck="false"><div class="pal-list"></div><div class="pal-foot"><span>↑ ↓ para moverte · Enter para abrir · Esc para cerrar</span><span class="pal-n"></span></div></div>';
+    document.body.appendChild(pal);
+    const inp = pal.querySelector('input');
+    inp.focus();
+    sel = 0;
+    inp.addEventListener('input', () => { sel = 0; pintarPal(); });
+    inp.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = Math.min(sel + 1, res.length - 1); pintarPal(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = Math.max(sel - 1, 0); pintarPal(); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); irA(res[sel]); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); cerrarPal(); }
+      ev.stopPropagation();
+    });
+    pal.addEventListener('mousedown', ev => { if (ev.target === pal) cerrarPal(); });
+    pintarPal();
+    if (!indice) {
+      try { indice = await (await fetch('/buscar.php')).json(); } catch (e) { indice = []; }
+      if (pal) { const pn = pal.querySelector('.pal-n'); if (pn) pn.innerHTML = '<b>' + indice.length + '</b> elementos indexados'; }
+      if (pal) pintarPal();
+    }
+  }
+  document.addEventListener('keydown', ev => {
+    const campo = /input|textarea|select/i.test(ev.target.tagName) || ev.target.isContentEditable;
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); abrirPal(); }
+    else if (ev.key === '/' && !campo && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { ev.preventDefault(); abrirPal(); }
+  });
+  document.addEventListener('click', ev => { if (ev.target.closest('[data-buscar]')) { ev.preventDefault(); abrirPal(); } });
+
+  // 🔔 Avisos de Windows (solo en la app): enlace para probarlos
+  apiLista().then(ok => {
+    const a = document.querySelector('[data-probar-aviso]');
+    if (!a || !ok || !window.pywebview.api.probar_aviso) return;
+    a.hidden = false;
+    a.addEventListener('click', async ev => {
+      ev.preventDefault();
+      const r = await window.pywebview.api.probar_aviso();
+      toast(r && r.ok ? '🔔 Enviado: tiene que salirte un aviso de Windows abajo a la derecha.' : '⚠️ Windows no ha dejado enviar el aviso' + (r && r.msg ? ': ' + r.msg : ''));
+    });
+  });
+  // 💡 Pista: copia tu código + el enunciado con «no me des la solución» y abre Claude para pegarlo
+  async function copiar(t) {
+    if (enApp() && window.pywebview.api.copiar) return window.pywebview.api.copiar(t);
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-pista]');
+    if (!b) return;
+    ev.preventDefault();
+    const [a, id] = b.dataset.pista.split('|');
+    const win = enApp() ? null : window.open('about:blank', '_blank');
+    try {
+      const r = await (await fetch('/pista.php?a=' + encodeURIComponent(a) + '&id=' + encodeURIComponent(id))).json();
+      if (!r.ok) { if (win) win.close(); toast('⚠️ ' + (r.msg || 'No he podido preparar la pista')); return; }
+      await copiar(r.texto);
+      if (win) win.location = 'https://claude.ai/new'; else window.pywebview.api.abrir('https://claude.ai/new');
+      toast('💡 Copiado. En Claude pulsa Ctrl+V y Enter: te dará solo el siguiente paso.');
+    } catch (e) { if (win) win.close(); toast('⚠️ ' + (e && e.message || e)); }
+  });
+  // Botones «＋» que cambian la carpeta donde se crea
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-crear-en]');
+    if (!b) return;
+    ev.preventDefault();
+    const f = document.querySelector(b.dataset.form || '.vsc-new');
+    if (!f) return;
+    f.elements['dir'].value = b.dataset.crearEn;
+    const w = f.querySelector('.vsc-where');
+    const parts = b.dataset.crearEn.split('/');
+    w.innerHTML = '';
+    const bb = document.createElement('b'); bb.textContent = '📂 ' + parts[parts.length - 1];
+    const sm = document.createElement('small'); sm.textContent = parts.slice(1).join(' › ');
+    w.append(bb, ' ', sm);
+    f.scrollIntoView({block: 'center', behavior: 'smooth'});
+    f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 900);
+    f.elements['name'].focus();
+  });
+  // Crear archivo: lo crea en el servidor y lo abre en VS Code
+  document.addEventListener('submit', async ev => {
+    const f = ev.target.closest('.vsc-new');
+    if (!f) return;
+    ev.preventDefault();
+    const msg = f.querySelector('.vsc-msg');
+    msg.textContent = 'Creando…';
+    try {
+      const r = await fetch('/crear.php', {method: 'POST', body: new FormData(f), headers: {'Accept': 'application/json'}});
+      const j = await r.json();
+      msg.textContent = j.msg;
+      if (!j.ok) return;
+      f.elements['name'].value = '';
+      if (j.vscode) abrir(j.vscode);
+      setTimeout(() => location.reload(), j.vscode ? 4000 : 800);
+    } catch (e) {
+      msg.textContent = 'No se ha podido crear (¿está Apache encendido?).';
+    }
+  });
+  // Buscador de los árboles de carpetas
+  document.addEventListener('input', ev => {
+    const q = ev.target.closest('.tree-q');
+    if (!q) return;
+    const tree = q.parentElement.querySelector('.tree');
+    if (!tree) return;
+    const t = q.value.trim().toLowerCase();
+    tree.querySelectorAll('.tfile').forEach(f => f.classList.toggle('hidden-q', !!t && !f.textContent.toLowerCase().includes(t)));
+    tree.querySelectorAll('details').forEach(d => {
+      if (!t) { d.classList.remove('hidden-q'); if (d.dataset.wasOpen !== undefined) { d.open = d.dataset.wasOpen === '1'; delete d.dataset.wasOpen; } return; }
+      if (d.dataset.wasOpen === undefined) d.dataset.wasOpen = d.open ? '1' : '0';
+      const hit = d.querySelector('summary .tn').textContent.toLowerCase().includes(t) || [...d.querySelectorAll('.tfile')].some(f => !f.classList.contains('hidden-q'));
+      d.classList.toggle('hidden-q', !hit);
+      d.open = hit;
+    });
+  });
+  // Modo examen: barra con el tiempo y soluciones ocultas en todas las páginas
+  window.vscExamen = () => { try { const x = JSON.parse(localStorage.getItem('examen') || 'null'); return x && !x.fin ? x : null; } catch (e) { return null; } };
+  function barra() {
+    const x = window.vscExamen();
+    document.documentElement.classList.toggle('en-examen', !!x);
+    let b = document.querySelector('.exbar');
+    if (!x) { if (b) b.remove(); return; }
+    if (location.pathname === '/examen.php') return;
+    if (!b) {
+      b = document.createElement('div'); b.className = 'exbar';
+      b.innerHTML = '<span>⏱ Simulacro en curso: <span class="exn"></span></span><b class="ext"></b><span>Soluciones ocultas</span><a class="exv">Volver al examen</a>';
+      document.body.prepend(b);
+    }
+    b.querySelector('.exn').textContent = x.name;
+    b.querySelector('.exv').href = x.url;
+    const left = x.start + x.dur * 60000 - Date.now();
+    const s = Math.abs(Math.round(left / 1000));
+    const hms = (left < 0 ? '+' : '') + Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    b.querySelector('.ext').textContent = left < 0 ? 'Tiempo cumplido ' + hms : hms;
+    b.classList.toggle('tarde', left < 0);
+  }
+  barra();
+  setInterval(barra, 1000);
+  window.addEventListener('storage', barra);
+})();
+</script><script>window.__comprobador=[];</script><style>
+.gx-modal{position:fixed;inset:0;z-index:130;background:rgba(6,10,20,.5);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 0;animation:palF .15s}
+.gx-box{width:min(520px,100%);background:var(--card,#fff);color:var(--text,#1b2232);border:1px solid var(--line,#ccd);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px 20px;font:14px/1.5 system-ui,sans-serif;animation:palB .2s cubic-bezier(.2,.8,.2,1)}
+.gx-box h3{margin:0 0 12px;font-size:17px}
+.gx-repo{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--chip,#eef);margin-bottom:8px}
+.gx-repo .git-dot{position:static;flex:none;margin-top:6px;box-shadow:none}
+.gx-repo b{display:block}
+.gx-repo small{color:var(--muted,#667);display:block;white-space:pre-line}
+.gx-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.gx-row button{border:1px solid var(--line,#ccd);background:var(--card,#fff);color:inherit;border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer}
+.gx-row button.pri{background:var(--accent,#4f46e5);border-color:transparent;color:#fff;font-weight:600}
+.gx-row button:disabled{opacity:.6;cursor:progress}
+.gx-row label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted,#667);margin-right:auto}
+.gx-nota{font-size:12.5px;color:var(--muted,#667);margin:10px 0 0}
+.voz-pill{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:140;display:flex;gap:10px;align-items:center;padding:10px 18px;border-radius:999px;background:#0b1424;color:#e6f3ff;border:1px solid rgba(79,227,255,.45);box-shadow:0 0 0 6px rgba(79,227,255,.08),0 12px 30px rgba(0,0,0,.35);font:14px/1.3 system-ui,sans-serif;max-width:92vw}
+.voz-pill .ondas{display:flex;gap:3px;align-items:center;height:18px}
+.voz-pill .ondas i{width:3px;border-radius:2px;background:#4fe3ff;height:30%;animation:onda .9s ease-in-out infinite}
+.voz-pill .ondas i:nth-child(2){animation-delay:.15s}.voz-pill .ondas i:nth-child(3){animation-delay:.3s}.voz-pill .ondas i:nth-child(4){animation-delay:.45s}
+.voz-pill.listo .ondas{display:none}
+@keyframes onda{50%{height:100%}}
+.comp{position:fixed;right:16px;bottom:16px;z-index:95;width:min(380px,calc(100vw - 32px));background:var(--card,#fff);color:var(--text,#1b2232);border:1px solid color-mix(in srgb,var(--ko,#dc2626) 45%,var(--line,#ccd));border-left:4px solid var(--ko,#dc2626);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:12px 14px;font:13.5px/1.45 system-ui,sans-serif;animation:palB .25s}
+.comp h4{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}
+.comp h4 button{margin-left:auto;border:0;background:none;color:var(--muted,#667);font-size:15px;cursor:pointer}
+.comp .e{padding:6px 0;border-top:1px solid var(--line,#ccd)}
+.comp .e:first-of-type{border-top:0}
+.comp code{display:block;white-space:pre-wrap;word-break:break-word;font-size:12px;margin:3px 0 4px;color:var(--ko,#dc2626);background:none;padding:0}
+.comp a{font-size:12.5px}
+@media (prefers-reduced-motion: reduce){.voz-pill .ondas i{animation:none;height:70%}}
+</style>
+<script>
+(function () {
+  const api = () => window.pywebview && window.pywebview.api;
+  const lista = () => (api() && api().git_estado) ? Promise.resolve(true) : new Promise(res => {
+    const t = setTimeout(() => res(!!(api() && api().git_estado)), 5000);
+    window.addEventListener('pywebviewready', () => { clearTimeout(t); res(!!(api() && api().git_estado)); }, {once: true});
+  });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+  // ---------- Comprobador: errores de sintaxis en tus ejercicios ----------
+  const errs = window.__comprobador || [];
+  let callado = '';
+  try { callado = sessionStorage.getItem('comp-callado') || ''; } catch (e) {}
+  const firma = errs.map(x => x.f + x.at).join('|');
+  if (errs.length && firma !== callado && location.pathname !== '/mini.php') {
+    const d = document.createElement('div'); d.className = 'comp'; d.setAttribute('role', 'status');
+    d.innerHTML = '<h4>⚠️ ' + (errs.length === 1 ? 'Un archivo tuyo tiene un error' : errs.length + ' archivos tuyos tienen errores') + '<button type="button" aria-label="Ocultar">✕</button></h4>' +
+      errs.map(x => '<div class="e"><b>' + esc(x.f) + '</b> <small>' + esc(x.at.slice(11)) + '</small><code>' + esc(x.msg) + '</code><a href="#" data-demo="accion">Abrir en VS Code</a></div>').join('') ;
+    d.querySelector('button').onclick = () => { d.remove(); try { sessionStorage.setItem('comp-callado', firma); } catch (e) {} };
+    document.body.appendChild(d);
+  }
+
+  // ---------- Botones de la app ----------
+  function modal(html) {
+    const m = document.createElement('div'); m.className = 'gx-modal';
+    m.innerHTML = '<div class="gx-box" role="dialog">' + html + '</div>';
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-cerrar]')) m.remove(); });
+    document.body.appendChild(m);
+    return m;
+  }
+  const clase = r => !r.existe ? '' : (r.mezcla || r.error) ? 'mal' : (r.cambios && r.cambios.length) ? 'loc' : r.behind ? 'nue' : r.ahead ? 'loc' : 'ok';
+  const texto = r => {
+    if (!r.existe) return 'No está en este PC';
+    if (r.mezcla) return 'Hay una mezcla de Git a medias: hay que resolverla en VS Code';
+    const p = [];
+    if (r.cambios && r.cambios.length) p.push(r.cambios.length + (r.cambios.length === 1 ? ' cambio' : ' cambios') + ' de este PC sin subir');
+    if (r.ahead) p.push(r.ahead + ' guardado' + (r.ahead === 1 ? '' : 's') + ' sin subir');
+    if (r.behind) p.push(r.behind + ' novedad' + (r.behind === 1 ? '' : 'es') + ' en GitHub (del otro PC)');
+    if (r.error) p.push(r.error);
+    return p.length ? p.join('\n') : 'Al día con GitHub';
+  };
+  let estado = null;
+  async function pedirEstado() {
+    try {
+      estado = await api().git_estado();
+      const peor = ['mal', 'nue', 'loc', 'ok'].find(c => estado.repos.some(r => clase(r) === c)) || '';
+      document.querySelectorAll('[data-git] .git-dot').forEach(d => d.className = 'git-dot ' + peor);
+      document.querySelectorAll('[data-git]').forEach(b => b.title = 'GitHub · ' + estado.repos.filter(r => r.existe).map(r => r.nombre + ': ' + texto(r).split('\n')[0]).join(' · '));
+    } catch (e) {}
+    return estado;
+  }
+  async function abrirGit() {
+    const m = modal('<h3>⇅ GitHub</h3><div class="gx-l">Mirando…</div><div class="gx-row"><label><input type="checkbox" class="gx-cerrar"> Subir lo de este PC al cerrar la app</label><button type="button" class="pri gx-sinc">Sincronizar ahora</button><button type="button" data-cerrar>Cerrar</button></div><p class="gx-nota">Sincronizar = guardar lo de este PC, traer lo del otro PC y subirlo todo. Si algo choca no mezclo nada y te aviso.</p>');
+    const pintar = st => {
+      if (!st.hayGit) { m.querySelector('.gx-l').innerHTML = '<p>No encuentro Git en este PC. Instálalo desde git-scm.com y vuelve a abrir la app.</p>'; m.querySelector('.gx-sinc').disabled = true; return; }
+      m.querySelector('.gx-l').innerHTML = st.repos.map(r => '<div class="gx-repo"><i class="git-dot ' + clase(r) + '"></i><div><b>' + esc(r.nombre) + '</b><small>' + esc(r.pasos ? r.pasos.join('\n') : texto(r)) + '</small></div></div>').join('');
+    };
+    const st = await pedirEstado();
+    if (!st || st.error) { m.querySelector('.gx-l').textContent = 'No he podido mirar el estado de Git' + (st && st.error ? ': ' + st.error : '.'); return; }
+    pintar(st);
+    const cb = m.querySelector('.gx-cerrar'); cb.checked = st.cerrar !== false;
+    cb.onchange = () => api().git_al_cerrar(cb.checked);
+    m.querySelector('.gx-sinc').onclick = async ev => {
+      const b = ev.currentTarget; b.disabled = true; b.textContent = '⏳ Sincronizando…';
+      const hx = window.HUD && HUD.sincro('github');
+      if (hx) {
+        m.style.visibility = 'hidden';
+        hx.linea('Conectando con github.com');
+        (estado && estado.repos || []).filter(x => x.existe).forEach(x => hx.linea(x.nombre + ' · ' + texto(x).split('\n')[0]));
+        hx.linea('Guardando cambios · trayendo del otro PC · subiendo');
+      }
+      try {
+        const r = await api().git_sincronizar();
+        if (r.error) throw new Error(r.error);
+        if (hx) {
+          r.repos.forEach(x => { hx.linea('▸ ' + x.nombre, x.ok ? 'ok' : 'ko'); (x.pasos || []).forEach(p => hx.linea('  ' + p, x.ok ? '' : 'ko')); });
+          const trajo = r.repos.some(x => x.trajo);
+          hx.fin(r.ok, r.ok ? 'Todo subido y al día' + (trajo ? ' · hay cosas nuevas del otro PC' : '') : 'Algo no se ha podido sincronizar: mira el registro',
+            trajo ? [['Recargar la página', () => location.reload(), true]] : []);
+          m.remove();
+        }
+        pintar({hayGit: true, repos: r.repos.map(x => Object.assign({existe: true}, x, {mezcla: !x.ok && !!x.conflicto}))});
+        m.querySelector('h3').textContent = r.ok ? '✅ Sincronizado' : '⚠️ No se ha podido sincronizar todo';
+        b.textContent = 'Hecho';
+        if (r.repos.some(x => x.trajo)) { b.textContent = 'Recargar la página'; b.disabled = false; b.onclick = () => location.reload(); }
+      } catch (e) {
+        if (hx) { hx.linea(String(e && e.message || e), 'ko'); hx.fin(false, String(e && e.message || e)); m.remove(); }
+        else { m.querySelector('h3').textContent = '⚠️ Error'; m.querySelector('.gx-l').textContent = String(e && e.message || e); b.textContent = 'Reintentar'; b.disabled = false; }
+      }
+      pedirEstado();
+    };
+  }
+
+  // ---------- Voz ----------
+  let escuchando = false;
+  async function voz() {
+    if (escuchando || !api() || !api().escuchar) return;
+    escuchando = true;
+    const p = document.createElement('div'); p.className = 'voz-pill'; p.setAttribute('role', 'status');
+    p.innerHTML = '<span class="ondas"><i></i><i></i><i></i><i></i></span><span class="vt">Te escucho… («qué me toca», «próximo examen», «abre DIW»)</span>';
+    document.body.appendChild(p);
+    const fin = (t, ms) => { p.classList.add('listo'); p.querySelector('.vt').textContent = t; setTimeout(() => p.remove(), ms || 3500); escuchando = false; };
+    try {
+      const r = await api().escuchar();
+      if (r.error) return fin('🎙 ' + r.error, 7000);
+      p.querySelector('.vt').textContent = '«' + r.texto + '»';
+      const a = await (await fetch('/voz.php?q=' + encodeURIComponent(r.texto))).json();
+      fin('«' + r.texto + '» → ' + a.decir, 5000);
+      if (a.decir) api().decir(a.decir);
+      if (a.accion === 'git') setTimeout(abrirGit, 300);
+      if (a.accion === 'moodle') { const b = document.querySelector('[data-moodle-sync]'); if (b) b.click(); else location.href = 'index.html'; }
+      if (a.ir && a.ir !== location.pathname + location.search) setTimeout(() => { location.href = a.ir; }, 1600);
+    } catch (e) { fin('🎙 No he podido escuchar: ' + (e && e.message || e), 5000); }
+  }
+
+  document.addEventListener('click', ev => {
+    if (ev.target.closest('[data-git]')) { ev.preventDefault(); abrirGit(); }
+    else if (ev.target.closest('[data-voz]')) { ev.preventDefault(); voz(); }
+    else if (ev.target.closest('[data-mini]')) { ev.preventDefault(); api().mini(); }
+  });
+  addEventListener('keydown', ev => { if (ev.altKey && (ev.key === 'v' || ev.key === 'V')) { ev.preventDefault(); voz(); } });
+
+  lista().then(ok => {
+    if (!ok) return;
+    document.documentElement.classList.add('en-app');
+    document.querySelectorAll('.solo-app').forEach(b => b.hidden = false);
+    pedirEstado();
+  });
+})();
+</script><style>
+/* ---- Barra: asignaturas juntas y menús desplegables con explicación ---- */
+:root:root:root .switch{gap:6px}
+:root:root:root .switch .asigs{display:inline-flex;gap:4px;flex-wrap:wrap;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--card) 35%,transparent)}
+.switch details.menu{position:relative}
+@media (max-width:640px){:root:root:root .switch .asigs{flex:1 1 100%;order:5;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+:root:root:root .switch details.menu>summary{list-style:none;cursor:pointer;user-select:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--velo,rgba(255,255,255,.45));color:var(--text);backdrop-filter:blur(8px);white-space:nowrap}
+.switch details.menu>summary::-webkit-details-marker{display:none}
+.switch details.menu>summary i{font-style:normal;font-size:10px;opacity:.6;margin-left:2px;display:inline-block;transition:transform .2s}
+.switch details.menu[open]>summary i{transform:rotate(180deg)}
+:root:root:root .switch details.menu>summary:hover,:root:root:root .switch details.menu[open]>summary{border-color:var(--glow,var(--accent));color:var(--glow,var(--accent))}
+:root:root:root .switch details.menu>summary.on{background:var(--text);border-color:var(--text);color:var(--bg)}
+.switch .mp{display:none}
+.mp.flota{display:grid;position:fixed;z-index:120;width:min(560px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.22);animation:mpIn .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes mpIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:640px){.mp.flota{left:16px!important;right:16px!important;width:auto;grid-template-columns:1fr}}
+:root:root:root .mp.flota .tile{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px;border-radius:10px;border:1px solid transparent;background:none;color:var(--text);text-decoration:none;font:inherit;backdrop-filter:none;white-space:normal}
+:root:root:root .mp.flota .tile:hover,:root:root:root .mp.flota .tile:focus-visible{background:var(--chip);border-color:var(--line);color:var(--text)}
+:root:root:root .mp.flota .tile.on{background:color-mix(in srgb,var(--accent) 12%,var(--chip));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.mp.flota .tile[hidden]{display:none!important}
+.mp.flota .ti{grid-row:1/3;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--chip);position:relative}
+.mp.flota .tile b{font-size:14px;font-weight:600}
+.mp.flota .tile small{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.35}
+.mp.flota .ti .git-dot{top:-2px;right:-2px}
+.switch .buscar-btn span,.switch [data-ayuda] span{font-size:13px;font-weight:600}
+@media (max-width:760px){.switch .buscar-btn span,.switch [data-ayuda] span{display:none}}
+/* ---- ❓ Ayuda ---- */
+.ay-fondo{position:fixed;inset:0;z-index:150;background:rgba(6,10,20,.45);backdrop-filter:blur(3px);animation:palF .2s}
+.ay{position:fixed;z-index:151;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);color:var(--text);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.25);
+  display:flex;flex-direction:column;animation:ayIn .28s cubic-bezier(.2,.8,.2,1);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+@keyframes ayIn{from{transform:translateX(40px);opacity:0}}
+.ay-h{display:flex;align-items:center;gap:12px;padding:18px 20px 12px}
+.ay-h .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:var(--chip)}
+:root:root:root .ay-h h2{margin:0;font-size:19px;flex:1;text-transform:none;letter-spacing:normal;color:var(--text)}
+.ay-h button{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;width:34px;height:34px;border-radius:8px}
+.ay-h button:hover{background:var(--chip)}
+.ay-b{flex:1;overflow:auto;padding:0 20px 20px}
+.ay-b .para{margin:0 0 16px;color:var(--muted)}
+.ay-b ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:10px}
+.ay-b ol li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.ay-b ol li::before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+.ay-b .tip{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 10%,var(--chip));font-size:14px;margin-bottom:14px}
+.ay-p{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ay-p a,.ay-p button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.ay-p .pri{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+@media (prefers-reduced-motion: reduce){.ay,.switch .mp{transition:none;animation:none}}
+</style>
+<script>
+(function () {
+  // ---------- Menús: solo uno abierto, y se cierran al pinchar fuera o con Esc ----------
+  // El panel se lleva al <body> mientras está abierto: así no lo tapa ni lo recorta la cabecera
+  const menus = [...document.querySelectorAll('.switch details.menu')];
+  const colocar = m => {
+    const p = m._mp, r = m.querySelector('summary').getBoundingClientRect();
+    p.style.top = r.bottom + 8 + 'px';
+    const w = p.offsetWidth;
+    p.style.left = Math.max(16, Math.min(r.left, innerWidth - w - 16)) + 'px';
+  };
+  menus.forEach(m => {
+    m._mp = m.querySelector('.mp');
+    m.addEventListener('toggle', () => {
+      if (m.open) {
+        menus.forEach(o => { if (o !== m) o.open = false; });
+        m._mp.classList.add('flota'); document.body.appendChild(m._mp); colocar(m);
+      } else { m._mp.classList.remove('flota'); m.appendChild(m._mp); }
+    });
+  });
+  addEventListener('resize', () => menus.forEach(m => { if (m.open) colocar(m); }));
+  addEventListener('scroll', () => menus.forEach(m => { if (m.open) colocar(m); }), {passive: true});
+  document.addEventListener('click', e => {
+    if (e.target.closest('.mp.flota .tile')) { setTimeout(() => menus.forEach(m => { m.open = false; }), 0); return; }
+    if (!e.target.closest('.switch details.menu') && !e.target.closest('.mp.flota')) menus.forEach(m => { m.open = false; });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => { m.open = false; }); });
+
+  // ---------- ❓ Ayuda de cada página ----------
+  const AY = {
+    'index': ['🏠', 'Inicio', 'La portada: de un vistazo, lo que tienes que hacer ahora.', [
+      '<b>Ahora te toca</b> te dice lo más urgente: el ejercicio que llevas más atrasado, la entrega más cercana y el próximo examen.',
+      'Debajo ves <b>tus clases de hoy</b> y la que está en marcha, con los minutos que quedan.',
+      'Pulsa <b>🔄 Moodle</b> para traer lo nuevo del aula virtual (entregas, archivos, notas y avisos).',
+      'Abajo están <b>tus asignaturas</b>: el anillo dice cuánto llevas hecho. Pincha una para ver sus ejercicios.']],
+    'agenda': ['📅', 'Agenda', 'Todo lo que toca, día a día: tareas, entregas y exámenes.', [
+      'Cada día tiene sus tareas. Cuando termines una, márcala con <b>✓</b>.',
+      'Lo que pasa de fecha sin hacer sale como <b>atrasado</b>.',
+      'Si un día no hay clase, usa <b>«Día sin clase»</b> en Inicio y las tareas se mueven solas a la siguiente clase.',
+      '<b>📱 Pasar al móvil</b> te lleva exámenes y entregas a tu calendario.']],
+    'plan': ['📋', '¿Me da tiempo?', 'Coge lo pendiente y lo reparte en tus horas libres, para saber si llegas a todo.', [
+      'Arriba ves si <b>te da tiempo</b> esta semana: horas que necesitas frente a horas que tienes.',
+      'Cada columna es un día con lo que te toca. Pincha un bloque para ir a esa tarea.',
+      'Abajo puedes cambiar <b>los minutos</b> que crees que tardas en cada cosa y <b>tus horas libres</b> de cada día.',
+      'Si algo con fecha no cabe, sale en <b>rojo</b>: sube horas, baja minutos o quítalo con ✕.']],
+    'repaso': ['🎯', 'Repasar un examen', 'Elige un examen y tienes en una página todo lo que entra.', [
+      'Arriba, la <b>cuenta atrás</b> hasta el examen.',
+      '<b>Para estudiar</b>: apuntes, boletines y hojas de apoyo de esa unidad.',
+      'Los <b>ejercicios</b> de la unidad, con los que ya has hecho marcados.',
+      'A la derecha, <b>tu lista de repaso</b>: táchala según avances.']],
+    'tarjetas': ['🃏', 'Tarjetas de repaso', 'Preguntas cortas que vuelven justo cuando las ibas a olvidar. 5 minutos al día.', [
+      'Lee la pregunta y piensa la respuesta.',
+      'Pulsa <b>Mostrar respuesta</b> (o la barra espaciadora).',
+      'Di cómo te ha ido: <b>Otra vez</b>, <b>Difícil</b>, <b>Bien</b> o <b>Fácil</b> (teclas 1 a 4). Cuanto mejor, más tarda en volver.',
+      'Abajo puedes <b>crear tus propias tarjetas</b>.']],
+    'pdfs': ['📄', 'Los PDF del curso', 'Todos los apuntes, prácticas, simulacros y hojas de apoyo, por asignatura y unidad.', [
+      'Arriba eliges la <b>asignatura</b>, o «Todas». Cada unidad se abre y se cierra pulsando su nombre.',
+      'Pulsa un PDF para abrirlo en otra pestaña. Los que tienen <b>Nuevo</b> han llegado esta semana.',
+      'Escribe en el <b>buscador</b> (o pulsa <b>/</b>) para encontrar uno por su nombre, por ejemplo «simulacro».',
+      'Al pulsar <b>🔄 Moodle</b>, lo nuevo aparece aquí solo, y si empieza una unidad nueva se crea su carpeta.']],
+    'apuntes': ['📝', 'Mis apuntes', 'Una nota tuya por cada unidad: lo que te cuesta, lo que dijo el profe, trucos.', [
+      'Elige la unidad en la lista de la izquierda.',
+      'Escribe: <b>se guarda solo</b>.',
+      'Pulsa <b>👁 Ver</b> para verlo con formato (# títulos, - listas, `código`).']],
+    'carpeta': ['📁', 'Carpeta', 'Los archivos del curso, ordenados como en tu ordenador.', [
+      'Entra en una asignatura y en una unidad.',
+      'Pincha un archivo para abrirlo, o <b>🧩</b> para abrirlo en VS Code.']],
+    'calificaciones': ['🎓', 'Notas', 'Apunta tus notas y te dice tu media y lo que necesitas sacar en lo que queda.', [
+      'Cada fila es un examen o una práctica: pon <b>cuánto cuenta (%)</b> y <b>la nota</b>.',
+      'Las filas sin nota son lo que te queda: sobre ellas te dice <b>«necesitas un X»</b> para aprobar y para tu objetivo.',
+      'Si sale <b>📥 En Moodle</b>, pulsa «Pasar a mis notas» y se rellenan solas.']],
+    'faltas': ['📉', 'Faltas', 'Cuántas faltas llevas en cada asignatura y cuántas te quedan antes de perder la evaluación continua.', [
+      'Verde: vas bien. Naranja: ojo. Rojo: al límite.',
+      'Pulsa <b>🔄 Traer de iPasen</b> para actualizarlas (entras tú con tu usuario en la ventana de iPasen).']],
+    'semana': ['📊', 'Mi semana', 'El resumen de tu semana y de todo el curso.', [
+      'Lo que has hecho, lo que viene y lo que está fuera de plazo.',
+      'El <b>tiempo de estudio</b> de cada asignatura (con el modo foco).',
+      'Tus <b>logros</b> y la <b>constancia</b>: cada cuadro verde es un día que trabajaste.']],
+    'dwes': ['🖥', 'Asignatura: DWES', 'Todos los ejercicios de Servidor, por unidades, con sus enunciados.', [
+      'Cada ejercicio tiene su estado: hecho, pendiente o atrasado. Márcalo con <b>✓ Marcar hecho</b>.',
+      '<b>💡 Pista</b>: te da solo el siguiente paso, nunca la solución.',
+      '<b>🔍 Revisar</b>: te dice qué apartados del enunciado te faltan.',
+      '<b>🧪 Probar</b>: ejecuta tu PHP como lo haría el profe.']],
+    'asignatura': ['📘', 'Asignatura', 'Los ejercicios, apuntes y exámenes de la asignatura, por unidades.', [
+      'La unidad que estás dando sale abierta.',
+      'Marca cada ejercicio con <b>✓</b> cuando lo termines.',
+      '<b>＋</b> crea el archivo del ejercicio en su carpeta y lo abre en VS Code.',
+      '<b>💡 Pista</b> y <b>🔍 Revisar</b> te ayudan sin darte la solución.']],
+    'revisar': ['🔍', 'Revisar antes de entregar', 'Compara tu código con el enunciado y te dice qué falta, sin darte la solución.', [
+      'Cada apartado del enunciado sale con ✅ si tu código tiene lo que pide, o ❌ y lo que falta.',
+      'A la derecha: sintaxis, comentarios, nombres de archivo y el estilo del profe.',
+      '<b>🤖 Revisión a fondo</b> copia un mensaje para Claude que pide no darte la solución.']],
+    'probar': ['🧪', 'Probar como el profe', 'Ejecuta tu PHP de verdad con varios casos y te enseña qué sale.', [
+      'Pulsa <b>▶ Probar todo</b>: primera visita, formulario vacío, datos mal, datos bien y volver a entrar.',
+      'Cambia los datos de un caso si hace falta (un usuario y contraseña de verdad) y pulsa <b>▶ Ejecutar</b>.',
+      '<b>💾 Guardar como prueba</b>: se repite sola cada vez que guardes el archivo.']],
+    'calendario': ['📱', 'Al móvil', 'Tus exámenes y entregas en el calendario del móvil, con avisos.', [
+      'Descarga el archivo .ics.',
+      'Impórtalo en Google Calendar (o ábrelo en el iPhone).',
+      'Cuando haya cosas nuevas, vuelve a descargarlo e importarlo.']],
+  };
+  const pagina = () => {
+    const f = (location.pathname.split('/').pop() || 'index.php').replace('.php', '') || 'index';
+    if (AY[f]) return f;
+    return 'index';
+  };
+  function ayuda() {
+    const k = pagina(), [ic, tit, para, pasos, tip] = AY[k];
+    const fondo = document.createElement('div'); fondo.className = 'ay-fondo';
+    const d = document.createElement('aside'); d.className = 'ay'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Ayuda: ' + tit);
+    d.innerHTML = '<div class="ay-h"><span class="ic">' + ic + '</span><h2>' + tit + '</h2><button type="button" aria-label="Cerrar">✕</button></div>' +
+      '<div class="ay-b"><p class="para">' + para + '</p><ol>' + pasos.map(p => '<li><span>' + p + '</span></li>').join('') + '</ol>' + (tip ? '<div class="tip">💡 ' + tip + '</div>' : '') + '</div>' +
+      '';
+    const cerrar = () => { fondo.remove(); d.remove(); removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') cerrar(); };
+    fondo.onclick = cerrar; d.querySelector('.ay-h button').onclick = cerrar; addEventListener('keydown', esc);
+    document.body.append(fondo, d); d.querySelector('.ay-h button').focus();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-ayuda]')) { e.preventDefault(); menus.forEach(m => { m.open = false; }); ayuda(); } });
+
+})();
+</script><script>
+(function () {
+  if (!window.FX) return;
+  if (FX.sobrio()) document.getElementById('sobrio').hidden = false;
+  const grid = document.getElementById('grid');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  // Lo que se ve en cada tarjeta para lanzar la animación encima
+  const escena = {
+    hecho: '<div class="item"><b>4.1</b> Contador de visitas</div><button class="btn-demo" data-o>✓ Marcar hecho</button>',
+    deshacer: '<div class="item"><b>4.1</b> Contador de visitas</div><button class="btn-demo marked" data-o>✓ Hecho</button>',
+    crear: '<div class="item">practica1.php</div><button class="btn-demo" data-o>＋ Crear archivo</button>',
+    vscode: '<button class="btn-demo" data-o>✎ VS Code</button>',
+    pestana: '<div class="mini" data-o><span>UD5</span><span>P1</span><span>P2</span><span>R1</span><span>A1</span><span>5.1</span></div>',
+    tema: '<button class="btn-demo" data-o>🌓 Cambiar tema</button>',
+    navegar: '<button class="btn-demo" data-o>Ir a otra página</button>',
+    pdf: '<button class="btn-demo" data-o>📖 PDF · pág. 3</button>',
+    probarBien: '<div class="item" data-o><b>✅ HTTP 200</b> · 12 ms</div>',
+    probarMal: '<div class="item" data-o><b>❌ Warning: Undefined variable $nombre</b></div>',
+    radar: '<div class="item" data-o>revisando login.php…</div>',
+    hallazgos: '<div class="mini" data-o><span>✓ session_start()</span><span>⚠️ falta isset()</span><span>✓ password_verify</span></div>',
+    tarjetaVuelta: '<div class="item" data-o>¿Qué hace session_start()?</div>',
+    tarjetaBien: '<div class="item" data-o>¿Qué hace session_start()?</div>',
+    tarjetaMal: '<div class="item" data-o>¿Qué hace session_start()?</div>',
+    tarjetasFin: '<div class="item" data-o>✅ Hecho por hoy</div>',
+    guardado: '<span data-o>✓ Guardado 10:42</span>',
+    sello: '<span class="num" data-o>🟢 Te da tiempo</span>',
+    cifras: '<span class="num" data-o>71</span><span class="num" data-o>13</span><span class="num" data-o>26 h</span>',
+    barras: '<div class="fbar"><i data-o></i></div>',
+    racha: '<span class="num" data-o>12</span><span>días de racha</span>',
+    logro: '<div class="lg" data-o>🏆 10 ejercicios</div>',
+    moodle: '<button class="btn-demo" data-o>🔄 Moodle</button>',
+    foco: '<button class="btn-demo" data-o>🎯 Empezar foco</button>',
+    focoFin: '<div class="item" data-o>25 min de DWES</div>',
+    sincro: '<button class="btn-demo" data-o>🔄 Moodle</button>',
+  };
+  FX.lista.forEach(([id, titulo, cuando, que]) => {
+    const d = document.createElement('section');
+    d.className = 'fxc';
+    d.innerHTML = '<h3>' + esc(titulo) + '</h3><div class="cuando">Cuándo: ' + esc(cuando) + '</div><p>' + esc(que) + '</p>' +
+      '<div class="esc">' + (escena[id] || '<span data-o>✨</span>') + '</div><button class="ver" type="button">▶ Ver</button>';
+    grid.appendChild(d);
+    d.querySelector('.ver').onclick = () => ver(id, d);
+    d.querySelectorAll('.esc button').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ver(id, d); }));
+  });
+  function ver(id, d) {
+    if (FX.sobrio()) { alert('Las animaciones están en modo sobrio: cámbialo en 🛠 Herramientas → ✨ Animaciones.'); return; }
+    const o = d.querySelector('[data-o]');
+    if (id === 'tema') { const b = document.querySelector('[data-tema]'); if (b) b.click(); return; }
+    if (id === 'cifras') { d.querySelectorAll('[data-o]').forEach(x => { delete x.dataset.fxContado; }); }
+    if (id === 'cifras' || id === 'barras') {   // estas van a toda la página: aquí solo a la tarjeta
+      if (id === 'barras') { o.classList.remove('fx-llena'); void o.offsetWidth; o.classList.add('fx-llena'); return; }
+      d.querySelectorAll('[data-o]').forEach(x => {
+        const m = x.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+        const fin = +m[2], t0 = performance.now();
+        const paso = t => { const k = Math.min(1, (t - t0) / 900); x.textContent = m[1] + Math.round(fin * (1 - Math.pow(1 - k, 3))) + m[3]; if (k < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      });
+      return;
+    }
+    if (id === 'navegar') { FX.play('navegar', o); setTimeout(() => { const h = document.querySelector('.fx-hilo'); if (h) { h.style.width = '100%'; setTimeout(() => { h.style.opacity = 0; }, 250); } }, 1100); return; }
+    if (id === 'radar') { const off = FX.play('radar', o); setTimeout(() => off && off(), 2200); return; }
+    if (id === 'racha') { o.classList.remove('fx-llama'); FX.play('racha', o); return; }
+    if (id === 'sincro') {
+      const s = window.HUD && HUD.sincro('moodle'); if (!s) return;
+      const pasos = ['Conectando con Moodle…', 'DWES: 3 archivos nuevos', 'DIW: 1 tarea', 'Buscando ejercicios en los PDF…'];
+      pasos.forEach((t, i) => setTimeout(() => s.linea && s.linea(t), 500 + i * 700));
+      setTimeout(() => s.fin && s.fin(true, 'Demo: así se ve al sincronizar', [['Cerrar', () => {}]]), 3600);
+      return;
+    }
+    if (['tarjetaBien', 'tarjetaMal'].includes(id)) { FX.play(id, o); setTimeout(() => { o.style.cssText = ''; o.className = 'item'; }, 1000); return; }
+    FX.play(id, o, {color: getComputedStyle(document.documentElement).getPropertyValue('--c')});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es" class="estilo-jarvis modo-dark oscuro es-panel stark">
+<head><script src="assets/demo.js?v=1796120584"></script>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="300">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2DAW panel barra · Demo</title>
+<style>
+/* Colores de Windows 11 (claro / oscuro según la barra de tareas) */
+:root{--w-text:#1a1a1a;--w-sub:#5f5f5f;--w-hover:rgba(255,255,255,.62);--w-hover-b:rgba(0,0,0,.07);--w-press:rgba(255,255,255,.4);--w-pista:rgba(0,0,0,.12);
+  --w-acento:#005fb8;--w-card:#f9f9f9;--w-card2:rgba(255,255,255,.7);--w-borde:rgba(0,0,0,.09);--w-ko:#c42b1c;--w-warn:#9d5d00;--w-ok:#0f7b0f}
+:root.oscuro{--w-text:#fff;--w-sub:#cfcfcf;--w-hover:rgba(255,255,255,.075);--w-hover-b:rgba(255,255,255,.06);--w-press:rgba(255,255,255,.045);--w-pista:rgba(255,255,255,.18);
+  --w-acento:#60cdff;--w-card:#2c2c2c;--w-card2:rgba(255,255,255,.05);--w-borde:rgba(255,255,255,.08);--w-ko:#ff99a4;--w-warn:#fce100;--w-ok:#6ccb5f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent;overflow:hidden;user-select:none;cursor:default}
+body{font:12px/16px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--w-text);-webkit-font-smoothing:antialiased}
+.anillo{position:relative;flex:none}
+.anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo circle{fill:none}
+.anillo .a0{stroke:var(--w-pista)}
+.anillo .a1{stroke:var(--sc,var(--w-acento));stroke-linecap:round;stroke-dasharray:var(--p,0) 100;transition:stroke-dasharray .8s}
+.anillo b{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---- Botón de la barra ---- */
+html.es-boton,.es-boton body{background:var(--w-fondo,transparent)}
+.es-boton body{display:flex;align-items:center;padding:4px 2px;height:100vh}
+.btn{position:relative;flex:1;min-width:0;height:40px;display:flex;align-items:center;gap:8px;padding:0 10px 0 8px;border-radius:4px;border:1px solid transparent;transition:background .1s,border-color .1s}
+.btn:hover,.btn.abierto{background:var(--w-hover);border-color:var(--w-hover-b)}
+.btn:active{background:var(--w-press)}
+.btn:active .tx,.btn:active .anillo{opacity:.8}
+.btn .anillo{width:24px;height:24px}
+.btn .anillo circle{stroke-width:4}
+.btn .anillo b{font-size:9px}
+.tx{min-width:0;flex:1}
+/* Ancha (hasta el botón de Inicio): las clases de hoy en una tira */
+.linea{display:none}
+@media (min-width:300px){
+  .tx{flex:0 1 170px}
+  .linea{flex:1;min-width:0;display:flex;gap:3px;align-items:stretch;height:30px;margin-left:6px}
+  .seg{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:1px 0 0}
+  .seg b{font-size:11px;line-height:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:clip;color:var(--c)}
+  .oscuro .seg b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+  .seg i{font-style:normal;font-size:10.5px;line-height:12px;color:var(--w-sub);white-space:nowrap;overflow:hidden}
+  .seg u{display:block;height:3px;border-radius:2px;background:color-mix(in srgb,var(--c) 28%,transparent);overflow:hidden;text-decoration:none}
+  .seg u::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--c);border-radius:2px}
+  .seg.pasada{opacity:.45}.seg.pasada u::after{width:100%}
+  .seg.ya u{height:4px}
+  .sinclases{flex:1;align-self:center;color:var(--w-sub);font-size:12px;margin-left:6px}
+}
+.l1,.l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2{color:var(--w-sub);transition:opacity .25s}
+.l2.ko{color:var(--w-ko)}.l2.warn{color:var(--w-warn)}
+.l2.fuera{opacity:0}
+.marca{position:absolute;left:50%;bottom:1px;width:6px;height:3px;border-radius:3px;background:var(--w-sub);transform:translateX(-50%);opacity:0;transition:width .2s,opacity .2s,background .2s}
+.btn.abierto .marca{opacity:1;width:16px;background:var(--w-acento)}
+
+/* ---- Panel ---- */
+html.es-panel,.es-panel body{background:var(--w-card)}
+.panel{height:100%;display:flex;flex-direction:column;background:var(--w-card);overflow:hidden;animation:sube .22s cubic-bezier(.1,.9,.2,1)}
+@keyframes sube{from{transform:translateY(16px);opacity:0}}
+.p-cab{display:flex;align-items:center;gap:8px;padding:14px 16px 6px;font-size:12px;color:var(--w-sub)}
+.p-cab b{color:var(--w-text);font-size:14px;font-weight:600;margin-right:auto}
+.ahora{display:flex;align-items:center;gap:14px;margin:6px 12px 10px;padding:12px 14px;background:var(--w-card2);border:1px solid var(--w-borde);border-radius:6px}
+.ahora .anillo{width:52px;height:52px}
+.ahora .anillo circle{stroke-width:3}
+.ahora .anillo b{font-size:16px}
+.ahora .t1{font:600 20px/26px "Segoe UI Variable Display","Segoe UI",system-ui;color:var(--sc,var(--w-text))}
+.oscuro .ahora .t1{color:color-mix(in srgb,var(--sc,#fff) 55%,#fff)}
+.ahora .t2{color:var(--w-sub)}
+.sec{padding:4px 16px 2px;font-size:12px;font-weight:600;color:var(--w-sub)}
+.dia{display:flex;gap:4px;padding:4px 12px 10px}
+.dia span{flex:1;min-width:0;padding:5px 6px;border-radius:4px;background:var(--w-card2);border:1px solid var(--w-borde);font-size:11px;line-height:14px;overflow:hidden}
+.dia span b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c)}
+.oscuro .dia span b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.dia span i{font-style:normal;color:var(--w-sub)}
+.dia span.pasada{opacity:.45}
+.dia span.ya{border-color:var(--c);box-shadow:inset 0 -2px 0 var(--c)}
+.lista{flex:1;min-height:0;overflow:hidden;padding:0 8px}
+.it{display:flex;gap:10px;align-items:center;padding:7px 8px;border-radius:4px}
+.it:hover{background:var(--w-hover-b)}
+.it .ic{width:28px;height:28px;flex:none;border-radius:6px;display:grid;place-items:center;font-size:14px;background:var(--w-card2);border:1px solid var(--w-borde)}
+.it .q{min-width:0;flex:1}
+.it .q div,.it .q small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .q small{color:var(--w-sub);font-size:12px}
+.it .cu{font-size:12px;color:var(--w-sub);flex:none}
+.it .cu.warn{color:var(--w-warn)}.it .cu.ko{color:var(--w-ko)}
+.pie{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 10px 10px;border-top:1px solid var(--w-borde);background:var(--w-card2)}
+.pie button{border:1px solid transparent;background:none;color:var(--w-text);font:inherit;font-size:11px;border-radius:4px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pie button span{font-size:16px;line-height:20px}
+.pie button:hover{background:var(--w-hover-b)}
+.pie button:active{opacity:.7}
+/* Modo foco */
+.btn.foco .anillo .a1{stroke:var(--w-foco)}
+:root{--w-foco:#d13438;--w-desc:#0f7b0f}:root.oscuro{--w-foco:#ff6b6b;--w-desc:#6ccb5f}
+.btn.descanso .anillo .a1{stroke:var(--w-desc)}
+.foco-p{margin:0 12px 10px;padding:10px 12px;background:var(--w-card2);border:1px solid var(--w-borde);border-radius:6px}
+.foco-p .fh{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600}
+.foco-p .fh small{margin-left:auto;font-weight:400;color:var(--w-sub)}
+.chips-f{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.chips-f button{border:1px solid var(--w-borde);background:none;color:var(--w-text);font:inherit;font-size:11.5px;border-radius:4px;padding:3px 7px;cursor:pointer}
+.chips-f button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);font-weight:600}
+.f-acc{display:flex;gap:6px;align-items:center}
+.f-acc button{border:1px solid var(--w-borde);background:var(--w-card);color:var(--w-text);font:inherit;font-size:12px;border-radius:4px;padding:5px 10px;cursor:pointer}
+.f-acc button.on{border-color:var(--w-acento);color:var(--w-acento);font-weight:600}
+.f-acc .go{margin-left:auto;background:var(--w-acento);border-color:transparent;color:#fff;font-weight:600}
+.oscuro .f-acc .go{color:#000}
+.f-run{display:flex;align-items:center;gap:10px}
+.f-run b{font:600 22px/1 "Segoe UI Variable Display","Segoe UI",system-ui;font-variant-numeric:tabular-nums}
+.f-run span{flex:1;color:var(--w-sub)}
+.f-run button{border:1px solid var(--w-borde);background:var(--w-card);color:var(--w-text);border-radius:4px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.f-barra{height:4px;border-radius:2px;background:var(--w-pista);overflow:hidden;margin-top:8px}
+.f-barra i{display:block;height:100%;width:var(--p,0%);background:var(--w-foco);transition:width 1s linear}
+.f-barra.desc i{background:var(--w-desc)}
+.ajustes{display:flex;flex-direction:column;gap:2px;padding:4px 16px 8px;font-size:12px;color:var(--w-sub)}
+.ajustes label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.ajustes input{accent-color:var(--w-acento)}
+@media (prefers-reduced-motion: reduce){.panel{animation:none}.anillo .a1{transition:none}}
+/* ================= HUD de Tony Stark (panel) ================= */
+html.stark{--w-text:#dff6ff;--w-sub:#7fa9bb;--w-acento:#3fd8ff;--w-card:#020b14;--w-card2:rgba(63,216,255,.045);--w-borde:rgba(63,216,255,.2);
+  --w-hover-b:rgba(63,216,255,.1);--w-pista:rgba(63,216,255,.14);--w-ko:#ff5f73;--w-warn:#ffc34d;--w-ok:#5dffb6;--w-foco:#ff5f73;--w-desc:#5dffb6;
+  --hud:#3fd8ff;--hud-d:rgba(63,216,255,.35);--hud-f:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+html.stark,.stark body{background:#020a12}
+.stark .panel{background:
+  radial-gradient(120% 60% at 88% -6%,rgba(63,216,255,.17),transparent 60%),
+  radial-gradient(90% 50% at -10% 108%,rgba(255,150,60,.07),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0 28 8.1v16.2L14 32.3 0 24.3V8.1zM14 32.3v16.2' fill='none' stroke='%233fd8ff' stroke-opacity='.06' stroke-width='.8'/%3E%3C/svg%3E"),
+  #020a12}
+.stark .panel{position:relative;animation:none}
+/* Esquinas de mira */
+.stark .esq{position:absolute;width:16px;height:16px;border:0 solid var(--hud);filter:drop-shadow(0 0 4px var(--hud));z-index:3;pointer-events:none}
+.stark .esq.a{top:5px;left:5px;border-width:2px 0 0 2px}.stark .esq.b{top:5px;right:5px;border-width:2px 2px 0 0}
+.stark .esq.c{bottom:5px;left:5px;border-width:0 0 2px 2px}.stark .esq.d{bottom:5px;right:5px;border-width:0 2px 2px 0}
+/* Líneas de escáner y barrido lento */
+.stark .panel::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(63,216,255,.035) 0 1px,transparent 1px 3px),
+  linear-gradient(180deg,transparent 0 46%,rgba(63,216,255,.07) 50%,transparent 54% 100%);
+  background-size:auto,100% 260%;animation:barrido 7s linear infinite}
+@keyframes barrido{from{background-position:0 0,0 130%}to{background-position:0 0,0 -130%}}
+.stark .p-cab{padding:16px 18px 6px;font-family:var(--hud-f);letter-spacing:.04em}
+.stark .p-cab b{font:600 15px/1 var(--hud-f);letter-spacing:.16em;color:var(--hud);text-shadow:0 0 10px var(--hud-d)}
+.stark .p-cab .online{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.12em;color:var(--w-ok)}
+.stark .p-cab .online::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.25}}
+/* Tarjetas con las esquinas cortadas */
+.stark .ahora,.stark .foco-p{border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  background:linear-gradient(135deg,rgba(63,216,255,.1),rgba(63,216,255,.02) 60%);border-color:var(--hud-d);box-shadow:inset 0 0 24px rgba(63,216,255,.08)}
+.stark .ahora{margin:8px 14px 12px;padding:14px 16px}
+.stark .ahora .t1{font:600 21px/26px var(--hud-f);letter-spacing:.02em;text-shadow:0 0 14px color-mix(in srgb,var(--sc,var(--hud)) 45%,transparent)}
+.stark .ahora .anillo b{font-family:var(--hud-f);color:var(--hud);text-shadow:0 0 8px var(--hud-d)}
+.stark .ahora .anillo .a1{stroke:var(--sc,var(--hud));filter:drop-shadow(0 0 3px var(--sc,var(--hud)))}
+/* Anillos del reactor alrededor del círculo */
+.stark .ahora .anillo::before,.stark .ahora .anillo::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.stark .ahora .anillo::before{inset:-7px;border:1px dashed var(--hud-d);animation:gira 14s linear infinite}
+.stark .ahora .anillo::after{inset:-3px;background:conic-gradient(var(--hud) 0 8%,transparent 8% 33%,var(--hud) 33% 41%,transparent 41% 66%,var(--hud) 66% 74%,transparent 74%);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.5px));opacity:.55;animation:gira 6s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.stark .sec{display:flex;align-items:center;gap:8px;padding:6px 18px 4px;font:600 11px/1 var(--hud-f);letter-spacing:.14em;color:color-mix(in srgb,var(--hud) 75%,#fff)}
+.stark .sec::before{content:"";width:5px;height:5px;background:var(--hud);transform:rotate(45deg);box-shadow:0 0 6px var(--hud)}
+.stark .sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hud-d),transparent)}
+.stark .dia{padding:4px 14px 10px}
+.stark .dia span{border-radius:0;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px);border-color:rgba(63,216,255,.14);font-family:var(--hud-f)}
+.stark .dia span.ya{box-shadow:inset 0 -2px 0 var(--c),0 0 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.stark .lista{padding:0 10px}
+.stark .it{border-radius:0;transition:background .15s,box-shadow .15s}
+.stark .it:hover{background:linear-gradient(90deg,rgba(63,216,255,.14),transparent 80%);box-shadow:inset 2px 0 0 var(--hud)}
+.stark .it .ic{border:0;border-radius:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:rgba(63,216,255,.13)}
+.stark .it .cu{font-family:var(--hud-f);letter-spacing:.03em}
+.stark .pie{border-top:0;background:linear-gradient(0deg,rgba(63,216,255,.07),transparent);position:relative}
+.stark .pie::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--hud),transparent);opacity:.6}
+.stark .pie button{border-radius:0;font-family:var(--hud-f);letter-spacing:.04em;color:var(--w-sub)}
+.stark .pie button:hover{background:rgba(63,216,255,.09);color:var(--hud);text-shadow:0 0 8px var(--hud-d)}
+.stark .f-acc button,.stark .chips-f button,.stark .f-run button{border-radius:0}
+.stark .f-acc .go{background:var(--hud);color:#00131f;box-shadow:0 0 14px var(--hud-d)}
+.stark .f-run b{font-family:var(--hud-f);color:var(--hud);text-shadow:0 0 10px var(--hud-d)}
+.stark .ajustes{padding:4px 18px 8px}
+
+/* ---------- Arranque: el HUD se proyecta desde el botón de la barra, como un holograma ----------
+   ?anim=holo → la ventana de la app es transparente: solo se ve lo que va apareciendo (todo con CSS, fluido) */
+html.holo,.holo body{background:transparent !important}
+.holo .panel{border-radius:10px;border:1px solid rgba(63,216,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(63,216,255,.12)}
+#boot{display:none}
+.stark #boot{display:block;position:fixed;inset:0;z-index:10;pointer-events:none}
+.stark:not(.arranca) .panel{visibility:hidden}
+/* El punto de luz que sale del botón (abajo a la izquierda) */
+.stark #boot .punto{position:absolute;left:-7px;bottom:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#fff,var(--hud) 45%,transparent 70%);opacity:0}
+/* El contorno que se dibuja: un trazo sube por la izquierda y otro va por abajo, y se juntan arriba a la derecha */
+.stark #boot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stark #boot svg path{fill:none;stroke:var(--hud);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px var(--hud)) drop-shadow(0 0 10px var(--hud))}
+/* El borde de luz que sube rellenando el panel */
+.stark #boot .filo{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--hud) 12%,#fff 50%,var(--hud) 88%,transparent);box-shadow:0 0 14px 2px var(--hud);opacity:0;transform:translateY(100vh)}
+.stark #boot .filo::after{content:"";position:absolute;left:0;right:0;top:2px;height:110px;background:linear-gradient(180deg,rgba(63,216,255,.3),rgba(63,216,255,.07) 40%,transparent)}
+.stark #boot .pct{position:absolute;left:14px;top:10px;font:600 10.5px/1 var(--hud-f);letter-spacing:.2em;color:var(--hud);text-shadow:0 0 8px var(--hud)}
+.stark #boot .pct span{color:#fff}
+.arranca #boot .punto{animation:punto .5s ease-out forwards}
+.arranca #boot path{animation:traza .5s .08s cubic-bezier(.6,0,.3,1) forwards,trazaFin .4s 1s ease-out forwards}
+.arranca #boot .filo{animation:filo .55s .38s cubic-bezier(.45,0,.25,1) forwards}
+.arranca .panel{animation:proyecta .55s .38s cubic-bezier(.45,0,.25,1) backwards,holoIn .7s .38s ease-out backwards;transform-origin:50% 100%}
+.arranca .mat{animation:mater .42s var(--d,0ms) ease-out backwards}
+.arranca .esq{animation:esqIn .35s .9s cubic-bezier(.2,.9,.3,1.4) backwards}
+.arranca .esq.a{--ex:-14px;--ey:-14px}.arranca .esq.b{--ex:14px;--ey:-14px}.arranca .esq.c{--ex:-14px;--ey:14px}.arranca .esq.d{--ex:14px;--ey:14px}
+.arranca .ahora .a1{animation:llena .9s .95s cubic-bezier(.3,.8,.3,1) backwards}
+.listo #boot{display:none}
+@keyframes punto{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(2.2)}100%{opacity:0;transform:scale(1)}}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes trazaFin{to{opacity:0}}
+@keyframes filo{0%{opacity:1;transform:translateY(100vh)}90%{opacity:1}100%{opacity:0;transform:translateY(0)}}
+@keyframes proyecta{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes holoIn{0%{transform:perspective(900px) rotateX(14deg) scale(.96);filter:brightness(1.8) saturate(.6)}100%{transform:none;filter:none}}
+@keyframes esqIn{0%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(1.6)}}
+@keyframes mater{0%{opacity:0;transform:translateY(8px);filter:blur(3px) brightness(2.4)}45%{opacity:.8;filter:blur(0) brightness(1.8) drop-shadow(0 0 6px var(--hud))}100%{opacity:1;transform:none;filter:none}}
+@keyframes llena{from{stroke-dasharray:0 100}}
+@media (prefers-reduced-motion: reduce){.stark .panel::after,.stark .ahora .anillo::before,.stark .ahora .anillo::after{animation:none}.stark #boot{display:none}.stark:not(.arranca) .panel{visibility:visible}}
+
+
+/* ================= 🎨 El panel y el botón cambian con el estilo de la web ================= */
+/* GTA VI · Leonida: atardecer, rosa neón y letra estrecha */
+html.stark.estilo-gta{--w-text:#fff1e6;--w-sub:#d9b8d6;--w-acento:#ff6fae;--w-card:#1d1235;--w-card2:rgba(255,111,174,.06);--w-borde:rgba(255,160,200,.22);
+  --w-hover-b:rgba(255,111,174,.12);--w-pista:rgba(255,111,174,.16);--w-ok:#5ff0c0;--w-warn:#ffc46b;--w-ko:#ff6b7f;--hud:#ff6fae;--hud-d:rgba(255,111,174,.4)}
+html.stark.estilo-gta,.stark.estilo-gta body{background:#140c26}
+.stark.estilo-gta .panel{background:
+  radial-gradient(90% 40% at 80% 0%,rgba(255,138,92,.35),transparent 70%),
+  radial-gradient(70% 35% at 10% 0%,rgba(138,77,255,.35),transparent 70%),
+  linear-gradient(180deg,#3a1660 0%,#1d1235 38%,#140c26 100%)!important}
+.stark.estilo-gta .panel::after{background:repeating-linear-gradient(0deg,rgba(255,111,174,.03) 0 1px,transparent 1px 3px)!important}
+.stark.estilo-gta .ahora,.stark.estilo-gta .foco-p{border-radius:18px;clip-path:none;background:linear-gradient(135deg,rgba(255,111,174,.14),rgba(255,179,107,.06))}
+.stark.estilo-gta .esq{border-radius:6px}
+.stark.estilo-gta .sec::before{transform:none;border-radius:50%;background:#ffb36b;box-shadow:0 0 8px #ffb36b}
+.stark.estilo-gta .it .ic{clip-path:none;border-radius:12px;background:rgba(255,111,174,.15)}
+.stark.estilo-gta .ahora .t1{text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(180deg,#fffaf0,#ffb38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stark.estilo-gta .f-acc .go{background:linear-gradient(90deg,#ffb3d4,#ffc9a8);color:#2a1450}
+/* Sevilla FC: blanco y rojo, franjas y letra de estadio */
+html.stark.estilo-sevilla,html.estilo-sevilla{--rojo:#c8102e;--rojo2:#960a22;--oro:#c9a24a;--oro2:#f1d58a;--azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23c8102e'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23c9a24a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23c9a24a' stroke-width='1.6'/%3E%3C/svg%3E");--azulejoB:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='15' r='8'/%3E%3Ccircle cx='24' cy='33' r='8'/%3E%3Ccircle cx='15' cy='24' r='8'/%3E%3Ccircle cx='33' cy='24' r='8'/%3E%3Cpath d='M0 0h9L0 9zM48 0v9L39 0zM0 48v-9l9 9zM48 48h-9l9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23f1d58a'/%3E%3Cpath d='M0 12L12 0M36 0l12 12M48 36L36 48M12 48L0 36' stroke='%23f1d58a' stroke-width='1.6'/%3E%3C/svg%3E");--cenefa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Crect width='40' height='18' fill='%23c8102e'/%3E%3Crect width='40' height='2' fill='%23c9a24a'/%3E%3Crect y='16' width='40' height='2' fill='%23c9a24a'/%3E%3Cpath d='M20 4l5 5-5 5-5-5z' fill='%23fff'/%3E%3Ccircle cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='40' cy='9' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='9' r='1.4' fill='%23c9a24a'/%3E%3C/svg%3E");--arcos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 300' preserveAspectRatio='xMaxYMax meet'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M10 300V140A100 100 0 0 1 60.0 53.4A100 100 0 0 1 110 140V300'/%3E%3Cpath d='M130 300V140A100 100 0 0 1 180.0 53.4A100 100 0 0 1 230 140V300'/%3E%3Cpath d='M250 300V140A100 100 0 0 1 300.0 53.4A100 100 0 0 1 350 140V300'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M22 300V140A76 76 0 0 1 60.0 74.2A76 76 0 0 1 98 140V300'/%3E%3Cpath d='M142 300V140A76 76 0 0 1 180.0 74.2A76 76 0 0 1 218 140V300'/%3E%3Cpath d='M262 300V140A76 76 0 0 1 300.0 74.2A76 76 0 0 1 338 140V300'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='104' y='120' width='32' height='180' opacity='.0'/%3E%3C/g%3E%3C/svg%3E");--orna:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='14' viewBox='0 0 160 14'%3E%3Cpath d='M0 7h66M94 7h66' stroke='%23c9a24a' stroke-width='2'/%3E%3Cpath d='M80 1l6 6-6 6-6-6z' fill='%23c9a24a'/%3E%3Ccircle cx='70' cy='7' r='2' fill='%23c9a24a'/%3E%3Ccircle cx='90' cy='7' r='2' fill='%23c9a24a'/%3E%3C/svg%3E")}
+html.stark.estilo-sevilla{--w-text:#141414;--w-sub:#5c5656;--w-acento:#d8001d;--w-card:#ffffff;--w-card2:#f6f1f1;--w-borde:#e3dcdc;
+  --w-hover-b:rgba(216,0,29,.08);--w-pista:rgba(216,0,29,.12);--w-ok:#0f9d58;--w-warn:#c77700;--w-ko:#d8001d;--hud:#d8001d;--hud-d:rgba(216,0,29,.35);color-scheme:light}
+html.stark.estilo-sevilla,.stark.estilo-sevilla body{background:#f4f1f1}
+.stark.estilo-sevilla .panel{background:
+  var(--cenefa) 0 0/40px 18px repeat-x,
+  linear-gradient(rgba(251,249,247,.95),rgba(251,249,247,.95)),var(--azulejo) 0 0/56px 56px,#fbf9f7!important}
+.stark.estilo-sevilla .panel::after{background:none!important}
+.stark.estilo-sevilla .p-cab{padding-top:24px}.stark.estilo-sevilla .p-cab b{color:#c8102e;text-shadow:none;font-weight:700;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.06em}
+.stark.estilo-sevilla .p-cab{color:#121212}
+.stark.estilo-sevilla .ahora,.stark.estilo-sevilla .foco-p{clip-path:none;border-radius:3px;background:#fff;border:1px solid #e4dcd4;box-shadow:inset 0 3px 0 #c8102e,inset 0 5px 0 #fff,inset 0 6px 0 #c9a24a,0 8px 20px rgba(60,20,20,.08)}
+.stark.estilo-sevilla .ahora .t1{text-transform:uppercase;text-shadow:none;color:#c8102e;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif}
+.stark.estilo-sevilla .ahora .anillo::before{border-color:rgba(216,0,29,.4)}
+.stark.estilo-sevilla .sec{color:#121212}
+.stark.estilo-sevilla .sec::before{transform:none;width:12px;height:12px;border-radius:1px;background:var(--azulejo) center/24px 24px;box-shadow:0 0 0 1px #c9a24a}
+.stark.estilo-sevilla .sec::after{background:linear-gradient(90deg,#c9a24a,transparent)}
+.stark.estilo-sevilla .dia span{background:#fff;border-color:#e3dcdc;color:#5c5656}
+.stark.estilo-sevilla .dia span b,.stark.estilo-sevilla .dia span.ya{color:#121212}
+.stark.estilo-sevilla .it:hover{background:linear-gradient(90deg,rgba(216,0,29,.08),transparent 80%);box-shadow:inset 3px 0 0 #d8001d}
+.stark.estilo-sevilla .it .ic{clip-path:none;border-radius:3px;background:rgba(216,0,29,.1)}
+.stark.estilo-sevilla .esq{filter:none}
+.stark.estilo-sevilla .pie{background:#fff}
+.stark.estilo-sevilla .pie button{color:#5c5656;text-transform:uppercase;font-weight:700}
+.stark.estilo-sevilla .pie button:hover{color:#d8001d;background:rgba(216,0,29,.06);text-shadow:none}
+.stark.estilo-sevilla .f-acc .go{background:#d8001d;color:#fff;box-shadow:0 6px 14px -6px rgba(216,0,29,.6)}
+.stark.estilo-sevilla #boot .filo::after{background:linear-gradient(180deg,rgba(216,0,29,.22),transparent)}
+.stark.estilo-sevilla #boot .pct span{color:#121212}
+.stark.estilo-sevilla .online{color:#0f9d58}
+.stark.estilo-sevilla .p-cab .fecha,.stark.estilo-sevilla .p-cab .online{background:#fff;padding:2px 8px;border-radius:3px;box-shadow:0 2px 8px rgba(30,0,0,.18)}.stark.estilo-sevilla .p-cab .fecha{color:#121212;margin-left:6px}
+/* 🌙 Sevilla de noche: negro y rojo */
+html.stark.estilo-sevilla.modo-dark{--w-text:#f5f1f1;--w-sub:#b9aeae;--w-acento:#ff3348;--w-card:#18181a;--w-card2:#1f1d1e;--w-borde:#2f2a2b;
+  --w-hover-b:rgba(255,51,72,.1);--w-pista:rgba(255,51,72,.16);--w-ok:#2fd486;--w-warn:#ffb347;--w-ko:#ff4a5f;--hud:#ff3348;color-scheme:dark}
+html.stark.estilo-sevilla.modo-dark,.stark.estilo-sevilla.modo-dark body{background:#0d0d0e}
+.stark.estilo-sevilla.modo-dark .panel{background:
+  var(--cenefa) 0 0/40px 18px repeat-x,
+  linear-gradient(rgba(16,11,12,.96),rgba(16,11,12,.96)),var(--azulejo) 0 0/56px 56px,#100b0c!important}
+.stark.estilo-sevilla.modo-dark .p-cab,.stark.estilo-sevilla.modo-dark .ahora .t1,.stark.estilo-sevilla.modo-dark .sec,
+.stark.estilo-sevilla.modo-dark .dia span b,.stark.estilo-sevilla.modo-dark .dia span.ya,.stark.estilo-sevilla.modo-dark #boot .pct span{color:#f5f1f1}
+.stark.estilo-sevilla.modo-dark .ahora,.stark.estilo-sevilla.modo-dark .foco-p{background:#1b1415;border-color:#33282a;box-shadow:inset 0 3px 0 #c8102e,inset 0 5px 0 #1b1415,inset 0 6px 0 #c9a24a,0 8px 20px rgba(0,0,0,.4)}
+.stark.estilo-sevilla.modo-dark .dia span{background:#18181a;border-color:#2f2a2b;color:#b9aeae}
+.stark.estilo-sevilla.modo-dark .it .ic{background:rgba(255,51,72,.16)}
+.stark.estilo-sevilla.modo-dark .pie{background:#141415}
+.stark.estilo-sevilla.modo-dark .pie button{color:#b9aeae}
+.stark.estilo-sevilla.modo-dark .pie button:hover{color:#ff3348}
+.stark.estilo-sevilla.modo-dark .p-cab .fecha,.stark.estilo-sevilla.modo-dark .p-cab .online{background:#18181a;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.stark.estilo-sevilla.modo-dark .p-cab .fecha{color:#f5f1f1}
+.stark.estilo-sevilla.modo-dark .online{color:#2fd486}
+.stark.estilo-sevilla.modo-dark .p-cab b,.stark.estilo-sevilla.modo-dark .ahora .t1{color:#ff3b55}
+/* ☀ Vice City de día: cielo azul y arena */
+html.stark.estilo-gta.modo-light{--w-text:#2a1450;--w-sub:#6b4f80;--w-acento:#d92f78;--w-card:#ffffff;--w-card2:rgba(217,47,120,.05);--w-borde:rgba(138,77,255,.18);
+  --w-hover-b:rgba(217,47,120,.08);--w-pista:rgba(217,47,120,.14);--w-ok:#0c9c6e;--w-warn:#b86a00;--w-ko:#d63a55;--hud:#d92f78;--hud-d:rgba(217,47,120,.35);color-scheme:light}
+html.stark.estilo-gta.modo-light,.stark.estilo-gta.modo-light body{background:#fff4ec}
+.stark.estilo-gta.modo-light .panel{background:
+  radial-gradient(90% 40% at 80% 0%,rgba(255,228,138,.6),transparent 70%),
+  linear-gradient(180deg,#8fdcf7 0%,#ffd6e8 26%,#fff4ec 52%,#fff4ec 100%)!important}
+.stark.estilo-gta.modo-light .panel::after{background:none!important}
+.stark.estilo-gta.modo-light .ahora,.stark.estilo-gta.modo-light .foco-p{background:rgba(255,255,255,.75);box-shadow:0 10px 26px rgba(120,40,120,.1)}
+.stark.estilo-gta.modo-light .ahora .t1{background:linear-gradient(180deg,#3a1670,#d92f78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stark.estilo-gta.modo-light .p-cab,.stark.estilo-gta.modo-light .p-cab b,.stark.estilo-gta.modo-light .sec{color:#2a1450;text-shadow:none}
+.stark.estilo-gta.modo-light .dia span{background:#fff;border-color:rgba(138,77,255,.18);color:#6b4f80}
+.stark.estilo-gta.modo-light .dia span b,.stark.estilo-gta.modo-light .dia span.ya{color:#2a1450}
+.stark.estilo-gta.modo-light .pie{background:rgba(255,255,255,.85)}
+.stark.estilo-gta.modo-light .pie button{color:#6b4f80}
+.stark.estilo-gta.modo-light .pie button:hover{color:#d92f78;text-shadow:none}
+.stark.estilo-gta.modo-light #boot .pct span{color:#2a1450}
+.p-cab .cab-escudo{height:30px;width:auto;margin-right:8px;vertical-align:middle;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+.p-cab{display:flex;align-items:center}
+/* El botón de la barra: el anillo y el pulso con el color del estilo */
+.estilo-gta .btn .anillo .a1{stroke:#ff6fae}.estilo-gta .btn .anillo::after{border-color:#ff6fae}.estilo-gta .btn.pulso .anillo{filter:drop-shadow(0 0 5px #ff6fae)}
+.estilo-sevilla .btn .anillo .a1{stroke:#e0182d}.estilo-sevilla .btn .anillo::after{border-color:#e0182d}.estilo-sevilla .btn.pulso .anillo{filter:drop-shadow(0 0 5px #e0182d)}
+.estilo-gta .btn.abierto .marca{background:#ff6fae}.estilo-sevilla .btn.abierto .marca{background:#e0182d}
+/* Botón de la barra: pulso del reactor al pulsarlo */
+.btn .anillo::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #3fd8ff;opacity:0;pointer-events:none}
+.btn.pulso .anillo::after{animation:pulsoBtn .6s ease-out}
+.btn.pulso .anillo{filter:drop-shadow(0 0 5px #3fd8ff)}
+@keyframes pulsoBtn{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}
+</style>
+<script src="assets/fx.js?v=1796120584"></script>
+<script src="assets/iconos.js?v=1796120584" defer></script>
+</head>
+<body>
+  <div id="boot" aria-hidden="true"><svg><path pathLength="1"/><path pathLength="1"/></svg>
+    <i class="punto"></i><div class="filo"><div class="pct">J.A.R.V.I.S. · <span>0</span>%</div></div></div>
+  <div class="panel" role="dialog" aria-label="2º DAW">
+    <i class="esq a"></i><i class="esq b"></i><i class="esq c"></i><i class="esq d"></i>
+        <div class="p-cab"><b data-dec="2º DAW">2º DAW</b><span class="online">EN LÍNEA</span><span class="fecha">martes 1 de diciembre</span></div>
+    <div class="ahora" id="ahora">
+      <div class="anillo" id="anillo"><svg viewBox="0 0 36 36"><circle class="a0" cx="18" cy="18" r="15"/><circle class="a1" cx="18" cy="18" r="15" pathLength="100"/></svg><b id="min"></b></div>
+      <div><div class="t1" id="l1">Hoy</div><div class="t2" id="l2"></div></div>
+    </div>
+    <div class="foco-p" id="foco"></div>
+        <div class="sec">Hoy</div>
+    <div class="dia" id="dia"><span data-de="8:15" data-a="9:15" style="--c:#a9dbe6"><b>DIW</b><i>8:15</i></span><span data-de="9:15" data-a="10:15" style="--c:#888"><b>IPE II</b><i>9:15</i></span><span data-de="10:15" data-a="11:15" style="--c:#a39a5a"><b>CTOP</b><i>10:15</i></span><span data-de="11:45" data-a="12:45" style="--c:#d9d2a6"><b>DWES</b><i>11:45</i></span><span data-de="12:45" data-a="14:45" style="--c:#cbc5e6"><b>DWEC</b><i>12:45</i></span></div>
+            <div class="sec">Plan de hoy · ⚠️ no llegas a 2</div>
+    <div class="lista" style="flex:none">
+      <div class="it" data-ir="/repaso.php?id=assign443221"><span class="ic">🎯</span><div class="q"><div>Repasar: examen UD02_EX02 (12:45 – 14:45)</div><small>DIW</small></div><span class="cu">2 h</span></div>    </div>
+        <div class="sec">Lo próximo</div>
+    <div class="lista">
+                    <div class="it" data-ir="/tarjetas.php"><span class="ic">🃏</span><div class="q"><div>30 tarjetas para hoy</div><small>5 minutos de repaso</small></div><span class="cu">repasar</span></div>
+                    <div class="it" data-ir="/repaso.php?id=assign443221"><span class="ic">🎯</span><div class="q"><div>examen UD02_EX02 (12:45 – 14:45)</div><small>Examen de Diseño de interfaces web · Repasar</small></div><span class="cu warn">hoy</span></div>
+                    <div class="it" data-ir="/#entregas"><span class="ic">📤</span><div class="q"><div>3.2 Realización de la actividad desarrollada en el contenido 3.2 (Webmin)</div><small>DAWEB · cierra a las 23:59</small></div><span class="cu">mañana</span></div>
+              <div class="it" data-ir="/#entregas"><span class="ic">📤</span><div class="q"><div>PROYECTO - Revisión 1</div><small>PI · cierra a las 23:59</small></div><span class="cu">en 8 días</span></div>
+                </div>
+    <div class="ajustes">
+      <label><input type="checkbox" id="optBrief"> 🎙 Resumen hablado del día al abrir la app</label>
+      <label><input type="checkbox" id="optInicio"> ⚡ Abrir 2º DAW al encender el PC</label>
+      <label><input type="checkbox" id="optFondo"> 🟢 Al cerrar, seguir por detrás (Moodle siempre conectado)</label>
+    </div>
+    <div class="pie">
+      <button type="button" data-ir="/"><span>🏠</span>Inicio</button>
+      <button type="button" data-ir="/agenda.php"><span>📅</span>Agenda</button>
+      <button type="button" data-ir="/faltas.php"><span>📉</span>Faltas</button>
+      <button type="button" data-ir="/semana.php"><span>📊</span>Semana</button>
+      <button type="button" id="salir" title="Cerrar 2º DAW del todo (Moodle se desconectará)"><span>⏻</span>Salir</button>
+    </div>
+  </div>
+<script>
+(function () {
+  const PANEL = true;
+  const CL = [["8:15","9:15","DIW"],["9:15","10:15","IPE II"],["10:15","11:15","CTOP"],["11:45","12:45","DWES"],["12:45","14:45","DWEC"]], COL = {"DWES":"#d9d2a6","DWEC":"#cbc5e6","DIW":"#a9dbe6","CTOP":"#a39a5a","DAWEB":"#d9692c","PI":"#e8a2a6"}, LIN = [["Entrega mañana",""],["Examen DIW hoy","warn"]];
+  const m = h => { const [a, b] = String(h).split(':'); return +a * 60 + (+b || 0); };
+  const an = document.getElementById('anillo'), arc = an.querySelector('.a1'), mi = document.getElementById('min'), l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+  const api = () => window.pywebview && window.pywebview.api;
+  let clase = function () {
+    const d = new Date(), ahora = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    const act = CL.find(c => ahora >= m(c[0]) && ahora < m(c[1])), sig = CL.find(c => m(c[0]) > ahora);
+    const pon = c => { an.style.setProperty('--sc', COL[c] || ''); if (PANEL) document.getElementById('ahora').style.setProperty('--sc', COL[c] || ''); };
+    if (act) {
+      const tot = m(act[1]) - m(act[0]), q = Math.ceil(m(act[1]) - ahora);
+      pon(act[2]); arc.style.setProperty('--p', Math.round((tot - q) * 100 / tot)); mi.textContent = q;
+      if (PANEL) { l1.textContent = act[2]; l2.textContent = 'Quedan ' + q + ' min · hasta las ' + act[1] + (sig ? ' · luego ' + sig[2] : ''); }
+      else l1.textContent = act[2] + ' · ' + q + ' min';
+    } else if (sig) {
+      const f = Math.ceil(m(sig[0]) - ahora);
+      pon(sig[2]); arc.style.setProperty('--p', 0); mi.textContent = f <= 99 ? f : '';
+      if (PANEL) { l1.textContent = 'Luego ' + sig[2]; l2.textContent = 'Empieza a las ' + sig[0] + (f <= 99 ? ' · en ' + f + ' min' : ''); }
+      else l1.textContent = sig[2] + ' a las ' + sig[0];
+    } else {
+      arc.style.setProperty('--p', CL.length ? 100 : 0); mi.textContent = CL.length ? '✓' : '';
+      l1.textContent = CL.length ? 'Clases acabadas' : 'Sin clase hoy';
+      if (PANEL) l2.textContent = CL.length ? 'Hoy ya no tienes más clases' : 'Disfruta el día';
+    }
+    document.querySelectorAll('#linea .seg').forEach(s => {
+      const de = m(s.dataset.de), a = m(s.dataset.a);
+      s.className = 'seg' + (ahora >= a ? ' pasada' : (ahora >= de ? ' ya' : ''));
+      s.style.setProperty('--p', ahora >= de && ahora < a ? Math.round((ahora - de) * 100 / (a - de)) + '%' : '0%');
+    });
+    if (PANEL) document.querySelectorAll('#dia span').forEach(s => { s.className = ahora >= m(s.dataset.a) ? 'pasada' : (ahora >= m(s.dataset.de) ? 'ya' : ''); });
+  }
+  // ---------- Modo foco (pomodoro) ----------
+  const AS = {"DWES":"#d9d2a6","DWEC":"#cbc5e6","DIW":"#a9dbe6","CTOP":"#a39a5a","DAWEB":"#d9692c","PI":"#e8a2a6"};
+  let F = null, desfase = 0, avisando = false;
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const hm = mins => mins >= 60 ? Math.floor(mins / 60) + ' h ' + (mins % 60 ? mins % 60 + ' min' : '') : mins + ' min';
+  async function foco(cuerpo) {
+    try {
+      const r = await fetch('/foco.php', cuerpo ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(cuerpo)} : {cache: 'no-store'});
+      F = await r.json(); desfase = F.ahora * 1000 - Date.now();
+    } catch (e) {}
+    pintarFoco();
+    return F;
+  }
+  const quedaF = () => F && F.activo ? F.activo.inicio + F.activo.dur * 60 - (Date.now() + desfase) / 1000 : 0;
+  function pintarFoco() {
+    const a = F && F.activo, q = quedaF();
+    if (!PANEL) {
+      const btn = document.getElementById('btn');
+      btn.classList.toggle('foco', !!a && a.tipo === 'foco'); btn.classList.toggle('descanso', !!a && a.tipo === 'descanso');
+      if (a) {
+        arc.style.setProperty('--p', Math.round(100 - Math.max(0, q) * 100 / (a.dur * 60)));
+        mi.textContent = Math.max(0, Math.ceil(q / 60));
+        l1.textContent = (a.tipo === 'foco' ? 'Foco · ' + a.subj : 'Descanso') + ' · ' + mmss(Math.max(0, q));
+        const hoy = Object.values(F.hoy || {}).reduce((s, x) => s + x, 0);
+        l2.textContent = a.tipo === 'foco' ? 'Pomodoro ' + ((F.n_hoy || 0) + 1) + ' de hoy' + (hoy ? ' · ' + hm(hoy) + ' hoy' : '') : 'Levántate, bebe agua';
+        l2.className = 'l2';
+      }
+    } else {
+      const c = document.getElementById('foco');
+      if (a) {
+        c.innerHTML = '<div class="fh">' + (a.tipo === 'foco' ? '⏱ Modo foco · ' + a.subj : '☕ Descanso') + '<small>pomodoro ' + ((F.n_hoy || 0) + (a.tipo === 'foco' ? 1 : 0)) + ' de hoy</small></div>' +
+          '<div class="f-run"><b>' + mmss(Math.max(0, q)) + '</b><span>de ' + a.dur + ' min</span><button type="button" id="fParar">■ Parar</button></div>' +
+          '<div class="f-barra' + (a.tipo === 'descanso' ? ' desc' : '') + '"><i style="--p:' + Math.round(100 - Math.max(0, q) * 100 / (a.dur * 60)) + '%"></i></div>';
+        c.querySelector('#fParar').onclick = () => foco({accion: 'parar'});
+      } else if (!c.dataset.listo) {
+        c.dataset.listo = '1';
+        const hoy = Object.values((F && F.hoy) || {}).reduce((s, x) => s + x, 0);
+        let sel = (CL.find(x => { const d = new Date(), n = d.getHours() * 60 + d.getMinutes(); return n >= m(x[0]) && n < m(x[1]); }) || [])[2];
+        if (!AS[sel]) sel = Object.keys(AS)[0];
+        let dur = 25;
+        c.innerHTML = '<div class="fh">⏱ Modo foco<small>' + (hoy ? hm(hoy) + ' hoy' : 'Pomodoro de 25 min + 5 de descanso') + '</small></div>' +
+          '<div class="chips-f">' + Object.entries(AS).map(([k, col]) => '<button type="button" data-k="' + k + '" style="--c:' + col + '">' + k + '</button>').join('') + '</div>' +
+          '<div class="f-acc"><button type="button" data-d="25" class="on">25 min</button><button type="button" data-d="50">50 min</button><button type="button" class="go" id="fGo">▶ Empezar</button></div>';
+        const marcar = () => c.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === sel));
+        marcar();
+        c.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { sel = b.dataset.k; marcar(); });
+        c.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { dur = +b.dataset.d; c.querySelectorAll('[data-d]').forEach(x => x.classList.toggle('on', x === b)); });
+        c.querySelector('#fGo').onclick = async () => { c.dataset.listo = ''; if (window.FX) await FX.play('foco', c); await foco({accion: 'empezar', subj: sel, dur, tipo: 'foco'}); };
+      }
+      if (a) c.dataset.listo = '';
+    }
+  }
+  // Se acabó el tiempo: lo apunta, avisa y, tras un pomodoro, empieza el descanso
+  async function vigilarFoco() {
+    if (!F || !F.activo || quedaF() > 0 || avisando) return;
+    avisando = true;
+    const a = F.activo;
+    await foco({accion: 'terminar'});
+    if (window.FX && a.tipo === 'foco') FX.play('focoFin', document.body);
+    if (api() && api().avisar_foco) {
+      if (a.tipo === 'foco') api().avisar_foco('⏱ Pomodoro terminado · ' + a.subj, a.dur + ' minutos de ' + a.subj + '. Ahora 5 minutos de descanso.', 'Pomodoro terminado. Descansa cinco minutos.');
+      else api().avisar_foco('☕ Descanso terminado', 'Abre el botón de 2º DAW si quieres otro pomodoro.', 'Descanso terminado.');
+    }
+    if (a.tipo === 'foco') await foco({accion: 'empezar', subj: a.subj, dur: 5, tipo: 'descanso'});
+    avisando = false;
+  }
+  foco();
+  setInterval(() => { if (F && F.activo) { pintarFoco(); vigilarFoco(); } }, 1000);
+  setInterval(foco, PANEL ? 4000 : 5000);
+
+  const claseOriginal = clase;
+  clase = function () { claseOriginal(); if (F && F.activo) pintarFoco(); };
+  clase(); setInterval(clase, 30000);
+  if (!PANEL) {
+    let n = 0;
+    const linea = () => { if (F && F.activo) return; const [t, c] = LIN[n++ % LIN.length]; l2.classList.add('fuera'); setTimeout(() => { l2.textContent = t; l2.className = 'l2 ' + c; }, 250); };
+    linea(); if (LIN.length > 1) setInterval(linea, 6000);
+    const btn = document.getElementById('btn');
+    btn.addEventListener('click', async () => { btn.classList.remove('pulso'); void btn.offsetWidth; btn.classList.add('pulso'); setTimeout(() => btn.classList.remove('pulso'), 650); if (!api()) return; const r = await api().panel(); btn.classList.toggle('abierto', !!(r && r.abierto)); });
+    // Si el panel se cierra solo (clic fuera), se quita la marca de abierto
+    setInterval(async () => { if (api() && api().panel_abierto) btn.classList.toggle('abierto', !!(await api().panel_abierto())); }, 700);
+  } else {
+    const cerrar = () => { if (api()) api().panel(false); };
+    addEventListener('blur', () => setTimeout(cerrar, 80));
+    addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    document.querySelectorAll('[data-ir]').forEach(x => x.addEventListener('click', () => { if (api()) api().ir(x.dataset.ir); }));
+    // Ajustes: briefing y abrir con Windows (los cambias tú)
+    const ob = document.getElementById('optBrief'), oi = document.getElementById('optInicio');
+    const listo = () => new Promise(r => { if (api() && api().briefing_activo) r(); else addEventListener('pywebviewready', r, {once: true}); setTimeout(r, 3000); });
+    listo().then(async () => {
+      if (!api() || !api().briefing_activo) { ob.disabled = oi.disabled = true; return; }
+      ob.checked = (await api().briefing_activo()).activo; oi.checked = (await api().inicio_windows()).activo;
+      ob.onchange = async () => { ob.checked = (await api().briefing_activo(ob.checked)).activo; };
+      oi.onchange = async () => { oi.disabled = true; oi.checked = (await api().inicio_windows(oi.checked)).activo; oi.disabled = false; };
+      const of = document.getElementById('optFondo');
+      if (api().segundo_plano) {
+        of.checked = (await api().segundo_plano()).activo;
+        of.onchange = async () => { of.checked = (await api().segundo_plano(of.checked)).activo; };
+      } else { of.disabled = true; }
+      const sb = document.getElementById('salir');
+      if (api().salir) sb.onclick = () => { sb.disabled = true; api().salir(); }; else sb.hidden = true;
+    });
+  }
+})();
+</script>
+
+<script>
+/* Arranque del HUD: se proyecta desde el botón (todo con CSS, por eso va fluido).
+   La app abre la ventana transparente (?anim=holo) y llama a hudArranca() cuando ya está en su sitio. */
+(function () {
+  const H = document.documentElement;
+  if (new URLSearchParams(location.search).get('anim') === 'holo') H.classList.add('holo');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { H.classList.add('arranca', 'listo'); return; }
+  const GL = '▓▒░<>/\\|#%&@$01ΣΔΞ';
+  function descifra(el, t0, dur) {   // letras al azar que se van fijando, como los textos del casco
+    const fin = el.dataset.dec || el.textContent; const ini = performance.now() + t0;
+    (function paso(t) {
+      const k = Math.max(0, Math.min(1, (t - ini) / dur)), n = Math.floor(fin.length * k);
+      el.textContent = t < ini ? '' : fin.slice(0, n) + Array.from(fin.slice(n)).map(c => c === ' ' ? ' ' : GL[Math.random() * GL.length | 0]).join('');
+      if (k < 1) requestAnimationFrame(paso);
+    })(performance.now());
+  }
+  let ya = false;
+  window.hudArranca = function () {
+    if (ya) return; ya = true;
+    const alto = document.querySelector('.panel').getBoundingClientRect().height || innerHeight;
+    // Cada pieza se materializa cuando el borde de luz (que sube de .38s a .93s) pasa por ella
+    const piezas = document.querySelectorAll('.panel .p-cab, .panel .ahora, .panel .foco-p, .panel .sec, .panel .dia, .panel .lista .it, .panel .ajustes, .panel .pie button');
+    piezas.forEach(p => {
+      const sube = 1 - Math.min(1, p.getBoundingClientRect().bottom / alto);
+      p.style.setProperty('--d', Math.round(380 + 550 * Math.pow(sube, 0.8) - 30) + 'ms');
+      p.classList.add('mat');
+    });
+    // El contorno, a la medida real de la ventana: de abajo a la izquierda (el botón) hasta arriba a la derecha
+    const W = innerWidth, A = innerHeight, sv = document.querySelector('#boot svg'), [p1, p2] = sv.querySelectorAll('path');
+    sv.setAttribute('viewBox', '0 0 ' + W + ' ' + A);
+    p1.setAttribute('d', 'M1 ' + (A - 1) + 'V1H' + (W - 1));
+    p2.setAttribute('d', 'M1 ' + (A - 1) + 'H' + (W - 1) + 'V1');
+    H.classList.add('arranca');
+    // El % del borde, a la par que sube
+    const pct = document.querySelector('#boot .pct span'), t0 = performance.now() + 380;
+    (function cuenta(t) {
+      const k = Math.max(0, Math.min(1, (t - t0) / 550));
+      pct.textContent = Math.round((1 - Math.pow(1 - k, 2)) * 100);
+      if (k < 1) requestAnimationFrame(cuenta);
+    })(performance.now());
+    descifra(document.querySelector('.p-cab b'), 880, 380);
+    setTimeout(() => { H.classList.add('listo'); piezas.forEach(p => p.classList.remove('mat')); }, 1900);
+  };
+  // La app lo arranca en el momento justo; si no (página suelta o app antigua), arranca sola
+  const conApp = ['app', 'crece', 'holo'].includes(new URLSearchParams(location.search).get('anim'));
+  addEventListener('load', () => setTimeout(() => window.hudArranca(), conApp ? 2500 : 650));
+})();
+</script>
+<script>
+/* 🎨 Si cambias de estilo en la web, el botón de la barra (que está siempre abierto) se cambia solo */
+setInterval(function () {
+  var m = document.cookie.match(/(?:^|; )estilo=(\w+)/), e = m && (m[1] === 'gta' || m[1] === 'sevilla') ? m[1] : 'jarvis', H = document.documentElement;
+  if (!H.classList.contains('estilo-' + e)) { H.classList.remove('estilo-jarvis', 'estilo-gta', 'estilo-sevilla'); H.classList.add('estilo-' + e); }
+  var mm = document.cookie.match(new RegExp('(?:^|; )modo-' + e + '=(dark|light)')), mo = mm ? mm[1] : (e === 'sevilla' ? 'light' : 'dark');
+  if (!H.classList.contains('modo-' + mo)) { H.classList.remove('modo-dark', 'modo-light'); H.classList.add('modo-' + mo); }
+}, 3000);
+</script>
+</body>
+</html>
