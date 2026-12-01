@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Entrada a la app</title>
+<style>
+  html,body{margin:0;height:100%;background:#050912;color:#e9fbff;font:15px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+  :root{--disp:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+  /* Estilos de la entrada, los mismos que en la app */
+  .hiper{position:fixed;inset:0;z-index:200;background:#03050c;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+  .hiper canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hiper-c{position:relative;text-align:center;color:#e8f9ff;font-family:var(--disp)}
+  .hiper-t{font-size:clamp(46px,10vw,96px);font-weight:600;letter-spacing:.08em;text-shadow:0 0 30px rgba(79,227,255,.75),0 0 80px rgba(79,227,255,.35)}
+  .hiper-s{font:500 12px/1.4 "Segoe UI",system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#7fb8cc;margin-top:4px}
+  .hiper-m{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;min-height:30px}
+  .hiper-m span{font:600 13px/1 var(--disp);letter-spacing:.06em;padding:7px 11px;border-radius:6px;border:1px solid var(--c);color:#fff;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:0 0 16px -2px var(--c);animation:modOn .3s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes modOn{from{opacity:0;transform:translateY(8px) scale(.9)}}
+  .hiper.sale{animation:hiperSale .42s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes hiperSale{0%{opacity:1;clip-path:circle(150% at 50% 50%)}100%{opacity:1;clip-path:circle(0% at 50% 50%)}}
+  /* Lo que se ve detrás: un inicio de ejemplo */
+  .fondo{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(80% 60% at 50% 30%,#0b2034,#050912)}
+  .fondo h1{margin:0;font:600 clamp(26px,5vw,44px)/1.1 "Segoe UI Variable Display","Segoe UI",system-ui;letter-spacing:.02em}
+  .fondo p{margin:10px 0 22px;color:#8fb3c7}
+  .fondo button{font:600 12px/1 "Segoe UI",system-ui;letter-spacing:.2em;text-transform:uppercase;color:#04101c;background:#4fe3ff;border:0;padding:14px 22px;cursor:pointer;
+    clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .fondo button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+</style>
+</head>
+<body>
+<div class="fondo"><div><h1>Buenos días</h1><p>Hoy: 2 clases · 1 entrega · repaso de 10 tarjetas (ejemplo)</p><button type="button">Ver la entrada otra vez</button></div></div>
+<script src="comun.js"></script>
+<script src="hud.js"></script>
+<script>
+  // Asignaturas de ejemplo con sus colores (en la app salen de la configuración del curso)
+  const ASIGS = [
+    {k: 'DWES', c: '#e3b341'}, {k: 'DWEC', c: '#a78bfa'}, {k: 'DIW', c: '#5ad1e6'},
+    {k: 'DAWEB', c: '#f08a4b'}, {k: 'CTOP', c: '#9bbd5a'}, {k: 'PI', c: '#f472b6'},
+  ];
+  const demo = () => HUD.hiperespacio(ASIGS);
+  document.querySelector('.fondo button').onclick = demo;
+  alVerse(demo);
+</script>
+</body>
+</html>

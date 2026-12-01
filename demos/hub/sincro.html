@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Sincronización con Moodle</title>
+<style>
+  html,body{margin:0;height:100%;background:#050912;color:#cfefff;font:15px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+  .otra{position:fixed;inset:0;display:grid;place-items:center;text-align:center}
+  .otra button{font:600 12px/1 "Segoe UI",system-ui;letter-spacing:.2em;text-transform:uppercase;color:#04101c;background:#4fe3ff;border:0;padding:14px 22px;cursor:pointer;
+    clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+  .otra button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .otra p{margin:0 0 16px;opacity:.7;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="otra" hidden><div><p>Demo con datos de ejemplo</p><button type="button">Ver la sincronización otra vez</button></div></div>
+<script src="comun.js"></script>
+<script src="hud.js"></script>
+<script>
+  // Lo que escribe el robot mientras sincroniza (inventado: en la app real lo manda Python)
+  const PASOS = [
+    [600, 'Abriendo el aula virtual del instituto'],
+    [1400, 'Sesión iniciada como alumno'],
+    [2300, 'DWES · 2 recursos nuevos en la UD5'],
+    [3100, 'DIW · tarea «Guía de estilo» con entrega el jueves'],
+    [3900, 'Descargando apuntes y ejemplos (3 archivos)'],
+    [4800, 'Ordenando en carpetas por asignatura y unidad'],
+    [5600, 'Agenda actualizada · 2 entregas esta semana'],
+  ];
+  const otra = document.querySelector('.otra');
+  function demo() {
+    otra.hidden = true;
+    const s = HUD.sincro('moodle');
+    PASOS.forEach(([ms, t]) => setTimeout(() => s.abierto && s.linea(t), ms));
+    setTimeout(() => s.abierto && s.fin(true, 'Moodle al día · 5 novedades', [['Ver otra vez', () => setTimeout(demo, 450), true]]), 6600);
+    const vigila = setInterval(() => { if (!s.abierto) { clearInterval(vigila); if (!document.querySelector('.sx')) otra.hidden = false; } }, 400);
+  }
+  otra.querySelector('button').onclick = demo;
+  alVerse(demo);
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darío García Gallego · Desarrollador web junior</title>
+<meta name="description" content="Portfolio de Darío García Gallego, desarrollador web junior en Sevilla. Frontend con HTML, CSS, JavaScript y React; backend con PHP, Node.js y Python.">
+<meta name="author" content="Darío García Gallego">
+<meta name="theme-color" content="#0e1526">
+<link rel="canonical" href="https://dario4bsanroque-cell.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darío García Gallego · Desarrollador web junior">
+<meta property="og:description" content="Proyectos, trayectoria y contacto. Sevilla · remoto o presencial.">
+<meta property="og:image" content="https://dario4bsanroque-cell.github.io/img/og.png">
+<meta property="og:url" content="https://dario4bsanroque-cell.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido</a>
+
+<header class="cab">
+  <div class="cab-in">
+    <a class="marca" href="#inicio" aria-label="Darío García Gallego, inicio">
+      <span class="monograma" aria-hidden="true">DG</span>
+      <span class="marca-nombre">Darío García Gallego</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#hub" data-i18n="nav.proyectos">Proyectos</a>
+      <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
+      <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+      <button type="button" class="idioma" id="idioma" aria-label="Cambiar idioma: English">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ Presentación ============ -->
+  <section class="inicio" id="inicio" aria-labelledby="titulo">
+    <div class="envoltura inicio-in">
+      <div class="inicio-texto">
+        <p class="rol" data-i18n="rol">Desarrollador web junior · Sevilla</p>
+        <h1 id="titulo" data-i18n="titulo">Construyo herramientas web que se usan todos los días.</h1>
+        <p class="entradilla" data-i18n-html="entradilla">Estudio 2º de Desarrollo de Aplicaciones Web. Mi fuerte es el <strong>frontend</strong> (HTML, CSS, JavaScript y React) y me defiendo en <strong>backend</strong> con PHP, Node.js y Python. La mejor prueba es la app con la que estudio cada día: la diseñé y la programé yo.</p>
+        <div class="acciones">
+          <a class="boton boton-pri" href="/2daw-hub/menu.html" target="_blank" rel="noopener" data-i18n="cta.proyecto">Probar mi app de estudio</a>
+          <a class="boton" href="cv/cv-es.pdf" id="cv-boton" download data-i18n="cta.cv">Descargar CV (PDF)</a>
+        </div>
+      </div>
+      <dl class="ahora" aria-label="Ahora mismo">
+        <div><dt data-i18n="ahora.estudio.t">Estudio</dt><dd data-i18n="ahora.estudio.d">2º DAW en el IES Isidro de Arcenegui</dd></div>
+        <div><dt data-i18n="ahora.busco.t">Busco</dt><dd data-i18n="ahora.busco.d">Prácticas o primer empleo, en remoto o en Sevilla</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Proyecto principal ============ -->
+  <section class="proyecto" id="hub" aria-labelledby="hub-titulo">
+    <div class="envoltura">
+      <header class="proyecto-cab">
+        <p class="seccion" data-i18n="hub.seccion">Proyecto principal</p>
+        <h2 id="hub-titulo" data-i18n="hub.titulo">Mi centro de estudio de 2º DAW</h2>
+        <p class="proyecto-resumen" data-i18n="hub.resumen">Una web en PHP y una app de escritorio en Python que reúnen todo el curso: asignaturas, ejercicios, entregas, faltas, apuntes y repaso. Se sincroniza con el aula virtual del instituto y me dice qué toca cada día.</p>
+      </header>
+
+      <figure class="pantalla">
+        <div class="pantalla-barra">
+          <div class="pestanas" role="tablist" aria-label="Pantallas de la app">
+            <button type="button" role="tab" aria-selected="true" aria-controls="demo" data-src="/2daw-hub/index.html" data-i18n="demo.inicio">Inicio</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="/2daw-hub/dwes.html" data-i18n="demo.asig">Asignatura</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="/2daw-hub/agenda.html" data-i18n="demo.agenda">Agenda</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="/2daw-hub/biblioteca.html" data-i18n="demo.biblio">Biblioteca</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="/2daw-hub/tarjetas.html" data-i18n="demo.tarjetas">Repaso</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="demos/hub/sincro.html" data-i18n="demo.sincro">Sincronización con Moodle</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="demo" data-src="demos/hub/entrada.html" data-i18n="demo.entrada">Entrada a la app</button>
+          </div>
+          <a class="pantalla-abrir" id="demo-abrir" href="/2daw-hub/menu.html" target="_blank" rel="noopener" data-i18n="demo.abrir">Abrir la demo completa</a>
+        </div>
+        <div class="pantalla-marco">
+          <iframe id="demo" title="Demo: inicio de la app" src="/2daw-hub/index.html" loading="lazy"></iframe>
+        </div>
+        <figcaption data-i18n="demo.pie">Es la app de verdad: puedes hacer clic, navegar entre páginas, buscar y cambiar de tema con el botón 🎨. Los datos personales están quitados, y lo que en la app necesita el servidor o el PC (guardar, abrir archivos, ejecutar pruebas) aquí muestra un aviso.</figcaption>
+      </figure>
+
+      <div class="tres">
+        <div>
+          <h3 data-i18n="hub.p.t">El problema</h3>
+          <p data-i18n="hub.p.d">Seis asignaturas, cada una con su aula virtual, sus PDF, sus entregas y sus fechas. Perdía tiempo buscando cosas y se me pasaban plazos.</p>
+        </div>
+        <div>
+          <h3 data-i18n="hub.s.t">Lo que hice</h3>
+          <p data-i18n="hub.s.d">Una herramienta que lo junta todo y lo ordena: abre cada ejercicio con su enunciado, me avisa de lo que vence, comprueba mis prácticas de PHP y Laravel y lleva la cuenta de las faltas.</p>
+        </div>
+        <div>
+          <h3 data-i18n="hub.c.t">Cómo está hecho</h3>
+          <p data-i18n="hub.c.d">Más de 17.000 líneas propias. PHP sin frameworks para la web, JavaScript y CSS para la interfaz y las animaciones, Python con pywebview para la app de escritorio y Git para tenerla igual en dos ordenadores.</p>
+        </div>
+      </div>
+
+      <h3 class="sub" data-i18n="hub.funciones">Lo que hace</h3>
+      <ul class="funciones">
+        <li><b data-i18n="f1.t">Sincroniza con Moodle.</b> <span data-i18n="f1.d">Inicio sesión yo; la app descarga lo nuevo, lo coloca en la carpeta de su unidad y actualiza la agenda.</span></li>
+        <li><b data-i18n="f2.t">Prueba y revisa ejercicios.</b> <span data-i18n="f2.d">Lanza casos de prueba contra mis prácticas de PHP y Laravel y me dice qué falla, sin darme la solución.</span></li>
+        <li><b data-i18n="f3.t">Planifica la semana.</b> <span data-i18n="f3.d">Agenda de clases, entregas y exámenes, plan de estudio diario y tarjetas de repaso espaciado.</span></li>
+        <li><b data-i18n="f4.t">Ordena los apuntes.</b> <span data-i18n="f4.d">Biblioteca con todos los PDF y ejemplos del curso, clasificados por tipo, con buscador y sin duplicados.</span></li>
+        <li><b data-i18n="f5.t">Vive en la barra de tareas.</b> <span data-i18n="f5.d">Un panel de Windows con la clase actual, un temporizador de estudio y lo próximo que vence.</span></li>
+        <li><b data-i18n="f6.t">Cambia de aspecto.</b> <span data-i18n="f6.d">Tres temas visuales completos, cada uno con su modo claro y oscuro y sus propias animaciones.</span></li>
+      </ul>
+
+      <p class="tecnologias"><span class="tec-titulo" data-i18n="tec">Tecnologías</span>
+        <span class="tec">PHP 8</span><span class="tec">JavaScript</span><span class="tec">CSS</span><span class="tec">Python</span><span class="tec">pywebview</span><span class="tec">Node.js</span><span class="tec">Laravel</span><span class="tec">Git</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ Forja Gym ============ -->
+  <section class="proyecto proyecto-2" id="forja" aria-labelledby="forja-titulo">
+    <div class="envoltura dos">
+      <div>
+        <p class="seccion" data-i18n="forja.seccion">Otro proyecto</p>
+        <h2 id="forja-titulo">Forja Gym</h2>
+        <p class="proyecto-resumen" data-i18n="forja.resumen">Una app de gimnasio que uso con dos amigos, cada uno desde su móvil (iPhone y Android). Se instala desde el navegador como una app más y guarda los datos en la nube, así que el progreso es el mismo en el móvil y en el PC.</p>
+        <ul class="lista">
+          <li data-i18n="forja.l1">Cuenta para cada uno, test inicial y plan de entreno propio.</li>
+          <li data-i18n="forja.l2">Temporizador de descansos, registro de series y peso.</li>
+          <li data-i18n="forja.l3">Mapa de calor de los músculos trabajados.</li>
+          <li data-i18n="forja.l4">Niveles, logros y un ranking para competir entre nosotros.</li>
+        </ul>
+        <p class="tecnologias"><span class="tec-titulo" data-i18n="tec">Tecnologías</span>
+          <span class="tec">JavaScript</span><span class="tec">PWA</span><span class="tec">Service Worker</span><span class="tec">Supabase</span><span class="tec">PostgreSQL</span>
+        </p>
+        <p class="nota" data-i18n="forja.nota">Es de uso privado; puedo enseñarla en una entrevista.</p>
+      </div>
+      <div class="movil" aria-hidden="true">
+        <div class="movil-pantalla">
+          <div class="m-cab"><span>Martes</span><b>Pecho · hombro · tríceps</b></div>
+          <div class="m-crono"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="m-arco" cx="60" cy="60" r="52" pathLength="100"/></svg><div><b>1:24</b><span>descanso</span></div></div>
+          <div class="m-serie"><span>Press banca</span><b>4 × 8</b></div>
+          <div class="m-barras"><i style="--v:.55"></i><i style="--v:.7"></i><i style="--v:.62"></i><i style="--v:.85"></i><i style="--v:.9"></i><i style="--v:.78"></i><i style="--v:1"></i></div>
+          <div class="m-musc"><span>Pecho</span><i style="--v:.82"></i><span>Hombro</span><i style="--v:.64"></i><span>Tríceps</span><i style="--v:.48"></i></div>
+          <div class="m-rank"><span>1º</span><span>2º</span><span>3º</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Trayectoria ============ -->
+  <section class="trayectoria" id="trayectoria" aria-labelledby="tray-titulo">
+    <div class="envoltura dos dos-tray">
+      <div>
+        <h2 id="tray-titulo" data-i18n="tray.titulo">Trayectoria</h2>
+        <p data-i18n="tray.intro">Empecé por los sistemas y las redes y me pasé al desarrollo web. Estoy acostumbrado a compaginar estudios y trabajo.</p>
+      </div>
+      <ol class="linea">
+        <li><span class="fecha" data-i18n="t2.f">May 2026 – hoy</span><b data-i18n="t2.t">Repartidor · El Quijote</b><span data-i18n="t2.d">Reparto a domicilio en moto, compaginado con el ciclo.</span></li>
+        <li><span class="fecha" data-i18n="t3.f">2025 – hoy</span><b data-i18n="t3.t">CFGS Desarrollo de Aplicaciones Web</b><span data-i18n="t3.d">IES Isidro de Arcenegui, Sevilla. En curso.</span></li>
+        <li><span class="fecha">2025</span><b data-i18n="t4.t">Técnico informático (prácticas)</b><span data-i18n="t4.d">IES Isidro de Arcenegui. Mantenimiento y reparación de equipos, soporte a usuarios e incidencias de red.</span></li>
+        <li><span class="fecha">2023 – 2025</span><b data-i18n="t5.t">CFGM Sistemas Microinformáticos y Redes</b><span data-i18n="t5.d">IES Isidro de Arcenegui, Sevilla.</span></li>
+      </ol>
+    </div>
+    <div class="envoltura habilidades">
+      <h3 class="sub" data-i18n="hab.titulo">Habilidades</h3>
+      <dl class="hab">
+        <div><dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, React</dd></div>
+        <div><dt data-i18n="hab.back">Backend</dt><dd>PHP (PDO, sesiones, Laravel), Node.js, Python</dd></div>
+        <div><dt data-i18n="hab.diseno">Diseño</dt><dd data-i18n="hab.diseno.d">Figma, guías de estilo, color y contraste accesible</dd></div>
+        <div><dt data-i18n="hab.herr">Herramientas</dt><dd>Git, GitHub, VS Code, XAMPP, MySQL</dd></div>
+        <div><dt data-i18n="hab.sis">Sistemas</dt><dd data-i18n="hab.sis.d">Montaje de equipos, Windows y Linux, redes</dd></div>
+        <div><dt data-i18n="hab.idiomas">Idiomas</dt><dd data-i18n="hab.idiomas.d">Español nativo, inglés básico</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Contacto ============ -->
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="envoltura">
+      <h2 id="contacto-titulo" data-i18n="contacto.titulo">¿Hablamos?</h2>
+      <p class="contacto-txt" data-i18n="contacto.txt">Estoy abierto a prácticas y a un primer empleo.</p>
+      <div class="acciones">
+        <button type="button" class="boton boton-pri" id="email" data-i18n="contacto.email">Mostrar mi email</button>
+        <a class="boton boton-claro" href="https://github.com/dario4bsanroque-cell" target="_blank" rel="noopener">GitHub</a>
+        <a class="boton boton-claro" href="cv/cv-es.pdf" id="cv-boton-2" download data-i18n="cta.cv">Descargar CV (PDF)</a>
+      </div>
+      <p class="aviso" id="email-aviso" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie-in">
+    <span>© 2026 Darío García Gallego</span>
+    <span data-i18n="pie">Hecho a mano con HTML, CSS y JavaScript</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
