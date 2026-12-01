@@ -13,23 +13,21 @@ Es una página estática (HTML, CSS y JavaScript, sin frameworks ni dependencias
 | `css/estilos.css` | Estilos |
 | `js/main.js` | Cambio de idioma, demos y botón del email |
 | `demos/hub/` | Animaciones de mi centro de estudio (código real de la app, datos de ejemplo) |
-
-La demo navegable de la app completa está en otro repositorio: [`2daw-hub`](https://github.com/dario4bsanroque-cell/2daw-hub) → https://dario4bsanroque-cell.github.io/2daw-hub/. El portfolio la enseña dentro de la pantalla del proyecto principal.
+| `2daw-hub/` | Demo navegable de la app completa, con los datos personales quitados. Es una copia del repositorio [`2daw-hub`](https://github.com/dario4bsanroque-cell/2daw-hub) |
 | `cv/cv-es.pdf`, `cv/cv-en.pdf` | CV en español e inglés (sus fuentes: `cv-es.html`, `cv-en.html`) |
 | `fonts/` | Archivo y Source Sans 3 (licencia SIL OFL, incluida) |
 | `img/` | Icono e imagen para cuando se comparte el enlace |
+| `404.html` | Página para enlaces que no existen |
 
 ## Verla en local
 
 Con XAMPP encendido: http://localhost/portfolio/
 
-## Publicarla (GitHub Pages)
+## Publicarla
 
-1. GitHub Desktop → **File → Add local repository…** → elige esta carpeta → **create a repository** → **Create repository**.
-2. **Publish repository**: nombre **`dario4bsanroque-cell.github.io`** y **quita** la marca de *Keep this code private*.
-3. En unos minutos está en https://dario4bsanroque-cell.github.io/ (en GitHub: *Settings → Pages* debe decir *Deploy from a branch · main · / (root)*).
+Está publicada con GitHub Pages desde la rama `main`. Para cambiar algo: edítalo, haz *Commit* y *Push origin* en GitHub Desktop; la web se actualiza sola en un minuto.
 
-Para cambiar algo: edítalo, haz *Commit* y *Push origin*; la web se actualiza sola.
+Si cambias la demo, copia la carpeta `2daw-hub` aquí también, porque esta es la copia que se ve en la web.
 
 ## Actualizar el CV
 

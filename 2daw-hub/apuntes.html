@@ -866,9 +866,7 @@ opacity:.9!important;filter:drop-shadow(0 0 40px rgba(255,170,90,.55))!important
     const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>')
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="#" data-demo="accion" rel="noopener">$1</a>');
     src.split('\n').forEach(l => {
-      if (/^```/.test(l)) { if (enCodigo) { out.push('<pre>&#x27; + esc(cod.join(&#x27;\n&#x27;)) + &#x27; …
-
-[En la demo solo se ve el principio del enunciado: el texto completo es material del instituto.]</pre>'); cod = []; } enCodigo = !enCodigo; return; }
+      if (/^```/.test(l)) { if (enCodigo) { out.push('<pre>' + esc(cod.join('\n')) + '</pre>'); cod = []; } enCodigo = !enCodigo; return; }
       if (enCodigo) { cod.push(l); return; }
       const li = l.match(/^\s*[-*]\s+(.*)/);
       if (li) { if (!lista) { out.push('<ul>'); lista = true; } out.push('<li>' + inline(li[1]) + '</li>'); return; }
@@ -879,9 +877,7 @@ opacity:.9!important;filter:drop-shadow(0 0 40px rgba(255,170,90,.55))!important
       else if (l.trim()) out.push('<p>' + inline(l) + '</p>');
     });
     if (lista) out.push('</ul>');
-    if (enCodigo) out.push('<pre>&#x27; + esc(cod.join(&#x27;\n&#x27;)) + &#x27; …
-
-[En la demo solo se ve el principio del enunciado: el texto completo es material del instituto.]</pre>');
+    if (enCodigo) out.push('<pre>' + esc(cod.join('\n')) + '</pre>');
     return out.join('');
   }
   const modo = ver => {

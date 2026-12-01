@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dario4bsanroque-cell.github.io/sitemap.xml
