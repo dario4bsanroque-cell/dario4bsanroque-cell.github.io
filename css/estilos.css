@@ -124,6 +124,8 @@ p{margin:0}
 .lista{margin:24px 0 28px;padding-left:20px;color:var(--tinta-2)}
 .lista li{margin:6px 0}
 .lista li::marker{color:var(--senal)}
+.forja-acciones{margin-top:28px}
+.forja-acciones + .nota{margin-top:14px}
 .nota{margin-top:20px;color:var(--tinta-2);font-style:italic}
 
 /* Forja Gym: dibujo de un móvil (ilustración, no captura) */

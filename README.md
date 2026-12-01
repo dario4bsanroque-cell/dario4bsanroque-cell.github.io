@@ -14,6 +14,7 @@ Es una página estática (HTML, CSS y JavaScript, sin frameworks ni dependencias
 | `js/main.js` | Cambio de idioma, demos y botón del email |
 | `demos/hub/` | Animaciones de mi centro de estudio (código real de la app, datos de ejemplo) |
 | `2daw-hub/` | Demo navegable de la app completa, con los datos personales quitados. Es una copia del repositorio [`2daw-hub`](https://github.com/dario4bsanroque-cell/2daw-hub) |
+| `forja-demo/` | Demo de Forja Gym: la app real con un usuario de ejemplo y sin nube (se genera desde el repositorio [`forja`](https://github.com/dario4bsanroque-cell/forja)) |
 | `cv/cv-es.pdf`, `cv/cv-en.pdf` | CV en español e inglés (sus fuentes: `cv-es.html`, `cv-en.html`) |
 | `fonts/` | Archivo y Source Sans 3 (licencia SIL OFL, incluida) |
 | `img/` | Icono e imagen para cuando se comparte el enlace |
