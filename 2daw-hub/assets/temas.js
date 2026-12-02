@@ -211,7 +211,7 @@
         en.target.classList.add('leo-v');
         io.unobserve(en.target);
       });
-    }, {rootMargin: '0px 0px -6% 0px', threshold: .08});
+    }, {rootMargin: '0px 0px -6% 0px', threshold: 0});
     document.querySelectorAll(SEL).forEach(el => {
       if (el.classList.contains('leo-r') || el.closest('.hero') || el.closest('[hidden]')) return;
       const r = el.getBoundingClientRect();
