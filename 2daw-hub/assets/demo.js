@@ -1,3 +1,9 @@
+// Enlace «Volver al portfolio»: la demo vive en <portfolio>/2daw-hub/ (en GitHub Pages y en PROYECTOS\portfolio)
+function volverA() {
+  var p = location.pathname, i = p.indexOf('/2daw-hub/');
+  var base = i >= 0 ? p.slice(0, i + 1) : '/';
+  return /\/PROYECTOS\/$/.test(base) ? base + 'portfolio/' : base;
+}
 /*
  * Demo pública de mi centro de estudio de 2º DAW.
  * Son las páginas reales de la app, guardadas como HTML estático: aquí no hay servidor PHP,
@@ -90,7 +96,7 @@
     const d = document.createElement('div');
     d.className = 'demo-franja';
     d.innerHTML = '<span><b>Demo</b> <span class="largo">· app real con datos personales quitados</span></span>' +
-      '<a href="' + (/github\.io$/.test(location.hostname) ? '../' : '/portfolio/') + '">Volver al portfolio</a><button type="button" aria-label="Ocultar esta franja">✕</button>';
+      '<a href="' + volverA() + '">Volver al portfolio</a><button type="button" aria-label="Ocultar esta franja">✕</button>';
     d.querySelector('button').onclick = () => { d.remove(); try { sessionStorage.setItem('demo-sin-franja', '1'); } catch (e) {} };
     document.body.appendChild(d);
   }

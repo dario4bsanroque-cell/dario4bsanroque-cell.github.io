@@ -107,7 +107,7 @@
     pest.forEach(x => x.setAttribute('aria-selected', String(x === b)));
     marco.src = b.dataset.src;
     marco.title = 'Demo: ' + b.textContent;
-    abrir.href = b.dataset.src.startsWith('/2daw-hub/') ? '/2daw-hub/menu.html' : b.dataset.src;
+    abrir.href = b.dataset.src.startsWith('2daw-hub/') ? '2daw-hub/menu.html' : b.dataset.src;
   }));
   // Flechas para moverse entre pestañas
   $('.pestanas').addEventListener('keydown', e => {
