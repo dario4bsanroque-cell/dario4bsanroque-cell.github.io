@@ -188,3 +188,7 @@ p{margin:0}
 
 .pie{background:var(--tinta);color:#8792a8;font-size:15px;border-top:1px solid #222c42}
 .pie-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+
+/* Barbería: móvil con la demo real dentro */
+.movil-vivo .movil-pantalla{padding:0;position:relative;background:#fff}
+.movil-vivo iframe{position:absolute;left:0;top:0;width:390px;max-width:none;height:calc(100% / var(--kb,.7));border:0;transform-origin:0 0;transform:scale(var(--kb,.7))}

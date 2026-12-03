@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16233A">
+  <title>Entrar · Panel Contrapelo</title>
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<main id="contenido" class="contenedor login pila" tabindex="-1">
+  <h1 class="titulo-pantalla"><span class="marca marca--grande">Contrapelo</span><span class="sr"> · </span><span class="login__sub">Panel de la barbería</span></h1>
+
+  
+  <form method="post" action="login.php" data-demo-accion="panel/login.php" class="formulario pila" novalidate>
+    <input type="hidden" name="csrf" value="95967e9408fa5467b37bc1c614f3670b5a517655aeee25757774c58e93770311">    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"
+             maxlength="40" required value=""
+             >
+    </div>
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <div class="campo__con-boton">
+        <input id="clave" name="clave" type="password" autocomplete="current-password" maxlength="200" required>
+        <button type="button" class="btn btn--fantasma btn--ver" data-ver-clave aria-controls="clave" aria-pressed="false" hidden>Ver</button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn--principal" data-ocupado="Entrando…">Entrar</button>
+  </form>
+  <p><a class="enlace-grande" href="../index.html">Volver a la web</a></p>
+</main>
+<div class="toasts">
+  <div class="toasts__pila" role="alert">
+      </div>
+  <div class="toasts__pila" role="status" aria-live="polite">
+      </div>
+</div>
+<script src="../assets/demo-mapa.js"></script><script src="../assets/demo.js" data-raiz="../"></script>
+</body>
+</html>

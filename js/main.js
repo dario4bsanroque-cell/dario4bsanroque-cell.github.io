@@ -29,6 +29,15 @@
     'f5.t': 'Lives in the taskbar.', 'f5.d': 'A Windows panel with the current class, a study timer and what’s due next.',
     'f6.t': 'Changes its look.', 'f6.d': 'Three complete visual themes, each with its own light and dark mode and its own animations.',
     'tec': 'Tech',
+    'barb.seccion': 'Built with my AI agents',
+    'barb.resumen': 'A booking app for a neighbourhood barber shop (the business is made up). Customers book in four steps from their phone and the shop runs its schedule, takings and clients from a dashboard. I built it with my “web factory”: five Claude Code agents that design, code, test, check privacy and prepare the release. I set them up and directed the process.',
+    'barb.l1': 'Four-step booking with real free slots and no double bookings.',
+    'barb.l2': 'Dashboard with daily and weekly schedule, daily takings and client records.',
+    'barb.l3': 'WhatsApp notice and an appointment you can add to your calendar.',
+    'barb.l4': 'Security: CSRF, prepared statements, hashed passwords and rate limiting.',
+    'barb.demo': 'Try the demo',
+    'barb.codigo': 'View the code',
+    'barb.nota': 'The demo shows the real screens with made-up data. You can book and open the dashboard, but nothing is saved.',
     'forja.seccion': 'Another project',
     'forja.resumen': 'A gym app I use with two friends, each on our own phone (iPhone and Android). It installs from the browser like any other app and stores data in the cloud, so progress is the same on phone and PC. I designed it and built it with the help of Claude.',
     'forja.l1': 'An account for each of us, an initial assessment and a personal plan.',
@@ -133,4 +142,11 @@
     if (navigator.clipboard) navigator.clipboard.writeText(e).then(fin, () => { fin(); $('#email-aviso').lastChild.remove(); });
     else { fin(); $('#email-aviso').lastChild.remove(); }
   });
+})();
+
+// Demo de la barbería dentro del móvil: el iframe se dibuja a 390 px y se escala al ancho de la pantalla
+(function () {
+  var p = document.querySelector('.movil-vivo .movil-pantalla');
+  if (!p || !('ResizeObserver' in window)) return;
+  new ResizeObserver(function () { p.style.setProperty('--kb', (p.clientWidth / 390).toFixed(4)); }).observe(p);
 })();
