@@ -44,7 +44,7 @@
     'forja.l2': 'Rest timer, set logging and body weight.',
     'forja.l3': 'Heat map of the muscles worked.',
     'forja.l4': 'Levels, achievements and a leaderboard to compete with each other.',
-    'forja.l5': 'Strength ranks for every exercise: compound lifts count the weight, isolation lifts mix strength and consistency 50/50.',
+    'forja.l5': 'Strength ranks for every exercise: compound lifts count the weight, isolation lifts mix strength and consistency in the ratio each one needs.',
     'forja.demo': 'Try the demo',
     'forja.codigo': 'View the code',
     'forja.nota': 'The demo is the real app with a sample user and no cloud connection: whatever you do stays in your browser.',
